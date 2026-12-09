@@ -2,7 +2,7 @@
 
 # ✈ travel-recap
 
-**Seu ano de viagens num mapa só.**
+**Seu ano (e sua vida) de viagens num mapa só.**
 Digite a rota, veja os arcos se desenhando no mapa-múndi e exporte o recap pra postar.
 
 ![HTML](https://img.shields.io/badge/HTML-single%20file-0b0b10?style=flat-square)
@@ -29,6 +29,7 @@ Você escreve isso, ele devolve:
 - **Números da viagem:** km, trechos, cidades, países, continentes, horas de voo, "% da volta ao mundo" e "% do caminho até a Lua"
 - **Destaques:** trecho mais longo e mais curto, pontos mais ao norte e ao sul
 - **Recap do ano:** junta todas as viagens do ano num mapa só
+- **Lifetime recap:** todas as viagens de todos os anos, com um resumo *ano a ano* (km, viagens e países por ano; clique num ano para abrir o recap dele)
 - **Exportar PNG** 1080×1350, no formato de post
 - **Modo claro e escuro**, com a escolha lembrada
 - **Viagens salvas** no navegador, cada uma com seu ano
@@ -50,7 +51,7 @@ Você escreve isso, ele devolve:
 
 O botão **Exportar PNG** gera esta imagem, na proporção 4:5 do feed do Instagram.
 
-No recap do ano o card mostra:
+No recap do ano e no lifetime, o card mostra:
 - o mapa com todas as rotas
 - os km do ano numa faixa verde
 - número de viagens, países, continentes e horas de voo

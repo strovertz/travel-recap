@@ -115,6 +115,13 @@ footer{font-size:13px;color:var(--mut)}
 .toast button{background:none;border:0;color:var(--acc);font-weight:600}
 dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,520px)}dialog img{width:100%;border-radius:10px;display:block}dialog::backdrop{background:rgba(0,0,0,.6)}
 </style>
+<style>
+#yearsS{border-top:1px solid var(--line)}.yrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;min-height:52px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;text-align:left;background:none}
+.yrow:hover .ybar i{filter:brightness(1.1)}.yrow b{font:600 20px "Space Grotesk",sans-serif}.ybar{height:12px;border-radius:6px;background:var(--mist);overflow:hidden}.ybar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.yrow span{font-size:14px;color:var(--mut);text-align:right;white-space:nowrap}.yrow span strong{color:var(--ink);font-weight:600}
+@media(max-width:600px){.yrow{grid-template-columns:52px minmax(0,1fr)}.yrow span{grid-column:2;text-align:left}}
+</style>
+<section class="band" id="yearsS" hidden><div class="wrap"><h2>Ano a ano</h2><div id="years"></div></div></section>
 <section class="band ins" id="insS" hidden><div class="wrap">
   <h2>Curiosidades da rota</h2>
   <div class="insb"><button id="insBtn">Gerar com Claude</button><span class="small mut">Fatos rápidos sobre cada parada, escritos pelo Claude. Confira antes de postar.</span></div>
@@ -242,17 +249,21 @@ function render(){
   $('#ctry').innerHTML=Object.keys(g).length?Object.entries(g).map(([k,a])=>`<div class="cont"><h3><span>${esc(CONT[k]||k)}</span><span>${a.length}</span></h3><div class="cl">${a.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>`).join(''):'<p class="mut">Os países aparecem aqui.</p>';
   const m=$('#msg');m.innerHTML=unresolved.length?`<b>Não reconheci:</b> ${unresolved.map(esc).join(', ')}. Use o código IATA (3 letras)${sample?' ou <button id="geoBtn" style="min-height:34px;font-size:13px">Localizar com Claude</button>':'.'}`:'';
   $('#geoBtn')?.addEventListener('click',geocode);
-  $('#cap').textContent=yearSel?`${T.count} ${T.count===1?'viagem':'viagens'} de ${yearSel} num mapa só`:cur?.sample?'Exemplo pré-carregado: troque a rota acima pela sua.':'';
+  $('#cap').textContent=yearSel?`${T.count} ${T.count===1?'viagem':'viagens'} de ${yearSel==='all'?spanTxt(T):yearSel} num mapa só`:cur?.sample?'Exemplo pré-carregado: troque a rota acima pela sua.':'';
   $('#insOut').innerHTML='';
+  $('#yearsS').hidden=yearSel!=='all';
+  if(yearSel==='all'){const ys=[...new Set(trips.map(t=>t.year||NOW_Y))].sort((a,b)=>b-a).map(y=>{const ts=yearTrips(y),b=build(ts.map(t=>t.route).join('\n'));return {y,km:b.km,n:ts.length,c:b.isos.length}}),mx=Math.max(1,...ys.map(r=>r.km));
+    $('#years').innerHTML=ys.map(r=>`<button class="yrow" data-year="${esc(r.y)}"><b>${esc(r.y)}</b><div class="ybar"><i style="width:${(r.km/mx*100).toFixed(1)}%"></i></div><span><strong>${nf.format(r.km)} km</strong> · ${r.n} ${r.n===1?'viagem':'viagens'} · ${r.c} ${r.c===1?'país':'países'}</span></button>`).join('')}
 }
-function yearTrips(y){return trips.filter(t=>(t.year||NOW_Y)==y)}
-function go(anim=true){if(yearSel){const ts=yearTrips(yearSel);trip=build(ts.map(t=>t.route).join('\n'));trip.count=ts.length;trip.names=ts.map(t=>t.name)}else trip=build($('#route').value);render();bgKey='';if(anim)animate();else{prog=1;draw()}}
+function yearTrips(y){return y==='all'?trips.slice():trips.filter(t=>(t.year||NOW_Y)==y)}
+const spanTxt=T=>T.span[0]===T.span[1]?`${T.span[0]}`:`${T.span[0]}–${T.span[1]}`;
+function go(anim=true){if(yearSel){const ts=yearTrips(yearSel);trip=build(ts.map(t=>t.route).join('\n'));trip.count=ts.length;trip.names=ts.map(t=>t.name);const yy=ts.map(t=>t.year||NOW_Y);trip.span=[Math.min(...yy),Math.max(...yy)]}else trip=build($('#route').value);render();bgKey='';if(anim)animate();else{prog=1;draw()}}
 
 function saveTrips(){ls.set('recap.trips.v1',trips)}
-function drawTrips(){const ys=[...new Set(trips.map(t=>t.year||NOW_Y))].sort((a,b)=>b-a);$('#trips').innerHTML=ys.map(y=>`<span class="chip yc${yearSel==y?' on':''}"><button data-year="${esc(y)}">Recap ${esc(y)}</button></span>`).join('')+trips.map(t=>`<span class="chip${!yearSel&&t.id===cur?.id?' on':''}"><button data-id="${esc(t.id)}">${esc(t.name||'Sem nome')}</button><button class="x" data-del="${esc(t.id)}" aria-label="Remover ${esc(t.name)}">×</button></span>`).join('')+`<button class="add" id="addT">+ Nova viagem</button>`}
+function drawTrips(){const ys=[...new Set(trips.map(t=>t.year||NOW_Y))].sort((a,b)=>b-a);$('#trips').innerHTML=`<span class="chip yc${yearSel==='all'?' on':''}"><button data-year="all">Lifetime</button></span>`+ys.map(y=>`<span class="chip yc${yearSel==y?' on':''}"><button data-year="${esc(y)}">Recap ${esc(y)}</button></span>`).join('')+trips.map(t=>`<span class="chip${!yearSel&&t.id===cur?.id?' on':''}"><button data-id="${esc(t.id)}">${esc(t.name||'Sem nome')}</button><button class="x" data-del="${esc(t.id)}" aria-label="Remover ${esc(t.name)}">×</button></span>`).join('')+`<button class="add" id="addT">+ Nova viagem</button>`}
 function mode(y){yearSel=y;$('#editor').hidden=!!y;$('#yrL').hidden=!!y;$('#name').readOnly=!!y}
 function open(t){mode(null);cur=t;$('#name').value=t.name;$('#year').value=t.year||NOW_Y;$('#route').value=t.route;fit();drawTrips();go()}
-function openYear(y){mode(+y);$('#name').value=`Recap de ${y}`;drawTrips();go()}
+function openYear(y){mode(y==='all'?'all':+y);$('#name').value=y==='all'?'Lifetime recap':`Recap de ${y}`;drawTrips();go();if(y!=='all')scrollTo({top:0,behavior:'smooth'})}
 function commit(){if(!cur)return;cur.name=$('#name').value.trim()||'Sem nome';cur.route=$('#route').value;cur.year=+$('#year').value||NOW_Y;delete cur.sample;if(!trips.includes(cur))trips.unshift(cur);saveTrips();drawTrips()}
 function fit(){const r=$('#route');r.style.height='auto';r.style.height=Math.min(160,r.scrollHeight+2)+'px'}
 function toast(txt,act,fn){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.innerHTML=`<span>${esc(txt)}</span>`+(act?`<button>${esc(act)}</button>`:'');document.body.appendChild(d);d.querySelector('button')?.addEventListener('click',()=>{fn();d.remove()});setTimeout(()=>d.remove(),5000)}
@@ -266,6 +277,7 @@ $('#trips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(b.id==='addT'){open({id:'t'+Date.now(),name:'Nova viagem',route:''});$('#year').value=NOW_Y;$('#route').focus();return}
   if(b.dataset.del){const i=trips.findIndex(t=>t.id===b.dataset.del),t=trips[i];trips.splice(i,1);saveTrips();if(yearSel&&yearTrips(yearSel).length)openYear(yearSel);else if(yearSel||cur===t)open(trips[0]||{id:'t'+Date.now(),name:'Nova viagem',route:''});else drawTrips();toast(`“${t.name}” removida`,'Desfazer',()=>{trips.splice(i,0,t);saveTrips();if(yearSel)openYear(yearSel);else drawTrips()});return}
   const t=trips.find(t=>t.id===b.dataset.id);if(t)open(t)});
+$('#years').addEventListener('click',e=>{const b=e.target.closest('[data-year]');if(b)openYear(b.dataset.year)});
 $('#presets').innerHTML=PRESETS.map((p,i)=>`<button data-p="${i}">${esc(p[0])}</button>`).join('');
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [n,r]=PRESETS[b.dataset.p];if(yearSel)mode(null);if(!cur||trips.includes(cur))cur={id:'t'+Date.now()};cur.sample=false;$('#name').value=n;$('#year').value=NOW_Y;$('#route').value=r;fit();commit();go()});
 const setView=v=>{view=v;$('#vRoute').setAttribute('aria-pressed',v==='route');$('#vWorld').setAttribute('aria-pressed',v==='world');bgKey='';animate()};
@@ -283,7 +295,7 @@ function card(){
   c.drawImage(dotLayer(W,MH,p,1,10),0,0);scene(c,W,MH,p,1,{lw:3.2,fs:20});
   c.fillStyle=C.mut;c.font='500 24px Inter, sans-serif';c.textBaseline='alphabetic';c.fillText('recap de viagem',64,64);
   c.fillStyle=C.ink;c.font='600 60px "Space Grotesk", sans-serif';c.fillText(($('#name').value||'Minha viagem').slice(0,28),64,830);
-  const rt=yearSel?`${T.count} ${T.count===1?'viagem':'viagens'}  ·  ${T.names.join('  ·  ')}`:T.chunks.map(ch=>ch.map(s=>s.code||s.city).join(' › ')).join('  ·  ');
+  const rt=yearSel==='all'?`${spanTxt(T)}  ·  ${T.count} ${T.count===1?'viagem':'viagens'}  ·  ${T.names.join('  ·  ')}`:yearSel?`${T.count} ${T.count===1?'viagem':'viagens'}  ·  ${T.names.join('  ·  ')}`:T.chunks.map(ch=>ch.map(s=>s.code||s.city).join(' › ')).join('  ·  ');
   c.fillStyle=C.mut;c.font='500 26px Inter, sans-serif';let r=rt;while(c.measureText(r).width>W-128&&r.length>4)r=r.slice(0,-2);c.fillText(r===rt?r:r+'…',64,880);
   c.fillStyle=C.band;c.fillRect(0,920,W,190);c.fillStyle='#fff';c.font='600 120px "Space Grotesk", sans-serif';const kt=nf.format(T.km);c.fillText(kt,64,1060);
   const kw=c.measureText(kt).width;c.font='600 46px "Space Grotesk", sans-serif';c.fillText('km',64+kw+14,1060);
