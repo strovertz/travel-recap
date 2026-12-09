@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recap de viagem</title>
+<meta name="claude:search" content="Um app de recap de viagem: você digita códigos de aeroporto ou nomes de cidades e ele traça as rotas em arco num mapa-múndi de pontos, com quilômetros percorridos, países, continentes e horas de voo. Visual limpo e tecnológico, com países visitados acesos em verde. Salva várias viagens e exporta o recap como imagem PNG. Parecido com um flight tracker ou mapa de voos pessoal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: preciso, calmo, de instrumento — um painel de voo pessoal.
+   IDEA: o mapa de rotas do encarte de revista de bordo, redesenhado como tela de radar.
+   PICTURE: mapa-múndi de pontos, países visitados acesos, arcos de voo desenhando-se.
+   COLOUR and TYPE: branco/ noite verde-preta, tinta quase preta, verde-sinal como faixa do número principal; Space Grotesk + Inter.
+   LAYOUT: entrada da rota no topo, mapa a toda largura, faixa verde com os km, régua de números, trechos e países lado a lado. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e7f2ec);--mut:light-dark(#5d636a,#88a597);--line:light-dark(#e5e8ea,#17301f);--dot:light-dark(#d3d8dc,#1d3a2a);--acc:light-dark(#00a862,#2fd68b);--mist:light-dark(#eafaf2,#0c2218);--band:light-dark(#00a862,#0f6e43);--onband:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.01em}
+.band{padding:clamp(20px,3.4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 16px}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.mut{color:var(--mut)}.small{font-size:13px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--mut);font-size:13px}td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<style>
+.top{padding-bottom:12px}.hd{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:6px}.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--mist)}
+#name{font:600 clamp(32px,5vw,52px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);background:none;border:0;padding:0;width:100%;max-width:22ch;border-bottom:1px dashed transparent}
+#name:hover{border-bottom-color:var(--line)}#name[readonly]{border-bottom-color:transparent}
+.yr{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}.yr input{font:500 16px Inter,sans-serif;width:88px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.yc{background:var(--ink);border-color:var(--ink)}.yc button{color:var(--bg);font-weight:600;padding-right:14px}.chip.yc.on{background:var(--acc);border-color:var(--acc)}.chip.yc.on button{color:#fff}
+.trips{display:flex;gap:8px;margin-top:16px;padding-bottom:4px}
+.chip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding-left:14px;white-space:nowrap;flex:none}
+.chip button{border:0;background:none;min-height:38px;padding:0 10px 0 0}.chip .x{color:var(--mut);padding:0 12px 0 4px}
+.chip.on{border-color:var(--acc);background:var(--mist)}.add{border-radius:999px;min-height:40px;flex:none}
+.inp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:18px}
+textarea{font:500 16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:11px 14px;resize:vertical;min-height:48px;width:100%}
+.ex{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px}.ex button{min-height:34px;border-radius:999px;font-size:13px;padding:0 12px}
+#msg{margin-top:10px;font-size:14px;min-height:22px}#msg b{color:#d0442b}
+@media(max-width:600px){.inp{grid-template-columns:1fr}}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="brand"><i></i>Recap de viagem</div>
+  <div class="hd"><input id="name" aria-label="Nome da viagem" value="Europa de verão" maxlength="60"><label class="yr" id="yrL">Ano <input id="year" type="number" min="1950" max="2100" inputmode="numeric"></label></div>
+  <div class="trips scroll" id="trips" aria-label="Viagens salvas"></div>
+  <div id="editor"><form class="inp" id="form">
+    <textarea id="route" rows="1" aria-label="Rota" placeholder="GRU > LIS > MAD > CDG > GRU   ou   São Paulo > Lisboa > Paris"></textarea>
+    <button class="pri" type="submit">Traçar rota</button>
+  </form>
+  <div class="ex"><span class="mut">Use &gt; entre paradas e uma linha nova para um trecho separado. Exemplos:</span><span id="presets" style="display:contents"></span></div>
+  <div id="msg" role="status"></div></div>
+</div></header>
+
+<style>
+.mapw{position:relative;border-block:1px solid var(--line);background:var(--bg)}
+#fig{height:clamp(340px,60vh,660px)}
+.ctl{position:absolute;top:12px;right:max(5vw,16px);display:flex;gap:8px;z-index:2;flex-wrap:wrap;justify-content:flex-end}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}.seg button{border:0;border-radius:0;min-height:40px;padding:0 14px;font-size:14px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl>button{min-height:40px;font-size:14px;background:var(--bg)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
+.cap{position:absolute;left:max(5vw,16px);bottom:6px;font-size:13px;color:var(--mut);background:var(--bg);padding:2px 8px 2px 0}
+</style>
+<section class="mapw" aria-label="Mapa da viagem">
+  <div class="fig" id="fig"><canvas id="map"></canvas><div id="load">Carregando mapa…</div></div>
+  <div class="ctl">
+    <div class="seg" role="group" aria-label="Enquadramento"><button id="vRoute" aria-pressed="true">Rota</button><button id="vWorld" aria-pressed="false">Mundo</button></div>
+    <button id="replay" title="Animar de novo">Replay</button>
+    <button id="export">Exportar PNG</button>
+  </div>
+  <div class="cap" id="cap"></div>
+</section>
+
+<style>
+.kmb{background:var(--band);color:var(--onband)}
+.kmg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:clamp(16px,4vw,56px);align-items:end}
+.km{font:600 clamp(52px,9vw,112px)/.95 "Space Grotesk",sans-serif;letter-spacing:-.03em;white-space:nowrap}.km small{font-size:.38em;margin-left:.15em;opacity:.85}
+.kml{font-size:15px;opacity:.9;margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid rgba(255,255,255,.55)}
+.facts div{padding:12px 12px 4px 0}.facts b{display:block;font:600 clamp(24px,3vw,34px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}.facts span{font-size:13px;opacity:.88}
+.hl{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:14px;opacity:.95}
+@media(max-width:760px){.kmg{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band kmb"><div class="wrap kmg">
+  <div><div class="km" id="km">0<small>km</small></div><div class="kml" id="kml"></div></div>
+  <div><div class="facts" id="facts"></div></div>
+</div><div class="wrap hl" id="hl"></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+h2{font-size:22px;margin:0 0 12px}
+.leg b{font-family:"Space Grotesk",sans-serif;font-weight:600}.leg .mut{font-size:13px;display:block}
+.cont{margin-bottom:18px}.cont h3{font-size:13px;font-weight:500;color:var(--mut);margin:0 0 8px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px}
+.cl{display:flex;flex-wrap:wrap;gap:6px}.cl span{background:var(--mist);border-radius:8px;padding:4px 10px;font-size:14px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}@media(max-width:600px){#legs tr>:first-child{display:none}}
+</style>
+<section class="band"><div class="wrap two">
+  <div><h2>Trechos</h2><table id="legs"><thead><tr><th>#</th><th>Trecho</th><th class="r">Distância</th><th class="r">Voo aprox.</th></tr></thead><tbody></tbody></table></div>
+  <div><h2>Países e continentes</h2><div id="ctry"></div></div>
+</div></section>
+
+<style>
+.ins{border-top:1px solid var(--line)}.insb{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#insOut{margin-top:16px;max-width:760px}#insOut h3{font:600 24px/1.2 "Space Grotesk",sans-serif;margin:0 0 6px}
+#insOut ul{padding:0;list-style:none;margin:14px 0 0}#insOut li{padding:10px 0;border-bottom:1px solid var(--line)}#insOut li b{display:block;font-weight:600}
+footer{font-size:13px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 6px 6px 16px;display:flex;gap:10px;align-items:center;z-index:9;font-size:14px}
+.toast button{background:none;border:0;color:var(--acc);font-weight:600}
+dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,520px)}dialog img{width:100%;border-radius:10px;display:block}dialog::backdrop{background:rgba(0,0,0,.6)}
+</style>
+<section class="band ins" id="insS" hidden><div class="wrap">
+  <h2>Curiosidades da rota</h2>
+  <div class="insb"><button id="insBtn">Gerar com Claude</button><span class="small mut">Fatos rápidos sobre cada parada, escritos pelo Claude. Confira antes de postar.</span></div>
+  <div id="insOut"></div>
+</div></section>
+<footer class="band"><div class="wrap">Dados de aeroportos: OurAirports (domínio público). Mapa: Natural Earth via world-atlas. Distâncias em linha de grande círculo; horas de voo são estimativas (≈ 820 km/h + 25 min por trecho). Suas viagens ficam salvas só neste navegador.</div></footer>
+<dialog id="dlg"><img id="dlgImg" alt="Recap exportado"><p class="small mut">Toque e segure (ou clique com o botão direito) na imagem para salvar.</p><button id="dlgX">Fechar</button></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}), nf1=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const CONT={SA:'América do Sul',NA:'América do Norte',EU:'Europa',AF:'África',AS:'Ásia',OC:'Oceania',AN:'Antártida'};
+const ALIAS={'sao paulo':'GRU','sp':'GRU','rio':'GIG','rio de janeiro':'GIG','nova york':'JFK','nova iorque':'JFK','new york':'JFK','londres':'LHR','london':'LHR','paris':'CDG','toquio':'HND','tokyo':'HND','milao':'MXP','milan':'MXP','roma':'FCO','rome':'FCO','buenos aires':'EZE','chicago':'ORD','washington':'IAD','moscou':'SVO','pequim':'PEK','xangai':'PVG','istambul':'IST','lisboa':'LIS','madri':'MAD','madrid':'MAD','munique':'MUC','veneza':'VCE','florenca':'FLR','cidade do mexico':'MEX','atenas':'ATH','amsterda':'AMS','amsterdam':'AMS','bruxelas':'BRU','genebra':'GVA','zurique':'ZRH','viena':'VIE','praga':'PRG','varsovia':'WAW','copenhague':'CPH','estocolmo':'ARN','berlim':'BER','edimburgo':'EDI','dublin':'DUB','cairo':'CAI','cidade do cabo':'CPT','nova delhi':'DEL','seul':'ICN','singapura':'SIN','bangkok':'BKK','bancoc':'BKK','dubai':'DXB','santiago':'SCL','lima':'LIM','bogota':'BOG','montevideu':'MVD','assuncao':'ASU','miami':'MIA','orlando':'MCO','los angeles':'LAX','sao francisco':'SFO','toronto':'YYZ','montreal':'YUL','sydney':'SYD','melbourne':'MEL','porto':'OPO','barcelona':'BCN','frankfurt':'FRA','doha':'DOH','joanesburgo':'JNB','marrakech':'RAK','havana':'HAV','cancun':'CUN','belo horizonte':'CNF','brasilia':'BSB','salvador':'SSA','recife':'REC','fortaleza':'FOR','manaus':'MAO','belem':'BEL','curitiba':'CWB','porto alegre':'POA','florianopolis':'FLN','natal':'NAT','foz do iguacu':'IGU','hong kong':'HKG','osaka':'KIX','kyoto':'KIX','bali':'DPS','nice':'NCE','napoles':'NAP','sevilha':'SVQ','bariloche':'BRC','cusco':'CUZ'};
+const PRESETS=[['Europa de verão','GRU > LIS > MAD > BCN > CDG > AMS > GRU'],['Volta ao mundo','GRU > JFK > LAX > HND > SIN > DXB > IST > GRU'],['Brasil de ponta a ponta','POA > FLN > GRU > CNF > SSA > REC > FOR > MAO'],['Por cidades','São Paulo > Buenos Aires > Santiago > Lima > Bogotá > Cidade do México']];
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let AP=new Map(),CITY=new Map(),CTRY={},FEAT=[],BYID=new Map(),LANDFC=null,GEO=ls.get('recap.geo.v1',{});
+const NOW_Y=new Date().getFullYear();let yearSel=null,trips=ls.get('recap.trips.v1',[]),cur=null,trip=null,view='route',prog=1,bg=null,bgKey='',raf=0,unresolved=[],sample=null,downloads=null;
+const cv=$('#map'),fig=$('#fig');
+
+async function getJSON(url,label){
+  const r=await fetch(url);if(!r.ok)throw new Error(url);
+  const rd=r.body.getReader();const parts=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('#load').textContent=`Carregando ${label}… ${nf.format(n/1024)} KB`}
+  return JSON.parse(await new Blob(parts).text());
+}
+function place(a){return a&&{code:a[0],apt:a[1],city:(a[2]||a[1]).split(/[(/]/)[0].trim(),iso:a[3],lat:a[4],lon:a[5]}}
+function resolve(tok){
+  const u=tok.trim().toUpperCase();if(/^[A-Z]{3}$/.test(u)&&AP.has(u))return place(AP.get(u));
+  const n=norm(tok);if(!n)return null;
+  if(ALIAS[n]&&AP.has(ALIAS[n]))return place(AP.get(ALIAS[n]));
+  if(CITY.has(n))return place(CITY.get(n));
+  if(GEO[n])return GEO[n];
+  if(n.length>=4){let best=null;for(const [k,a] of CITY)if(k.startsWith(n)&&(!best||a[6]>best[6]))best=a;if(best)return place(best)}
+  return null;
+}
+function parse(text){
+  return text.split(/\n|\|/).map(l=>l.trim()).filter(Boolean).map(l=>l.split(/\s*(?:->|=>|>|→|,|;|\s-\s|\s–\s)\s*/).map(s=>s.trim()).filter(Boolean)
+    .flatMap(p=>/^[a-z]{3}([\s-]+[a-z]{3})+$/i.test(p)?p.split(/[\s-]+/):[p]));
+}
+const hav=(a,b)=>{const r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*6371*Math.asin(Math.sqrt(x))};
+const key=p=>p.code||norm(p.city);
+function build(text){
+  unresolved=[];const chunks=parse(text).map(ch=>ch.map(t=>{const p=resolve(t);if(!p)unresolved.push(t);return p}).filter(Boolean));
+  const legs=[],stops=new Map(),ch2=chunks.filter(c=>c.length);
+  for(const ch of chunks){ch.forEach(p=>stops.set(key(p),p));for(let i=1;i<ch.length;i++){const a=ch[i-1],b=ch[i];if(key(a)===key(b))continue;const km=hav(a,b);legs.push({a,b,km,h:km/820+25/60})}}
+  const S=[...stops.values()],isos=[...new Set(S.map(s=>s.iso).filter(Boolean))];
+  return {chunks:ch2,legs,stops:S,isos,km:legs.reduce((s,l)=>s+l.km,0),h:legs.reduce((s,l)=>s+l.h,0),cities:new Set(S.map(s=>norm(s.city))).size,conts:[...new Set(isos.map(i=>CTRY[i]?.[2]).filter(Boolean))]};
+}
+function colors(){const cs=getComputedStyle(document.documentElement);const g=v=>cs.getPropertyValue(v).trim();
+  const c=v=>{const el=document.createElement('i');el.style.color=`var(${v})`;document.body.appendChild(el);const x=getComputedStyle(el).color;el.remove();return x};
+  return {bg:c('--bg'),ink:c('--ink'),mut:c('--mut'),dot:c('--dot'),acc:c('--acc'),band:c('--band'),mist:c('--mist')}}
+let C=null;
+function proj(W,H,pad,mode,top){
+  const p=d3.geoNaturalEarth1();
+  if(mode==='world'||!trip||!trip.stops.length){p.rotate([-10,0]).fitExtent([[pad,pad],[W-pad,H-pad]],LANDFC);return p}
+  const pts=trip.stops.map(s=>[s.lon,s.lat]),c=d3.geoCentroid({type:'MultiPoint',coordinates:pts});
+  const fc={type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'MultiPoint',coordinates:pts}},...trip.legs.map(l=>({type:'Feature',geometry:{type:'LineString',coordinates:[[l.a.lon,l.a.lat],[l.b.lon,l.b.lat]]}}))]};
+  let best=null;for(let k=0;k<12;k++){const r=-c[0]+k*30,q=d3.geoNaturalEarth1().rotate([r,0]).fitExtent([[0,0],[W,H]],LANDFC);
+    let w=0;trip.legs.forEach(l=>{const gi=d3.geoInterpolate([l.a.lon,l.a.lat],[l.b.lon,l.b.lat]);let pr=null;for(let j=0;j<=40;j++){const z=q(gi(j/40));if(pr&&Math.abs(z[0]-pr[0])>W/3)w++;pr=z}});
+    const sc=w*100+Math.min(k,12-k);if(!best||sc<best[0])best=[sc,r]}
+  p.rotate([best[1],0]);const T=top||pad;
+  p.fitExtent([[pad,T],[W-pad,H-pad-20]],fc);
+  const max=Math.max(W,H)*1.1;if(!(p.scale()<=max)){p.scale(max).translate([W/2,(H+T)/2]);const [x,y]=p(c);p.translate([W-x,H+T-y])}
+  return p;
+}
+function dotLayer(W,H,p,dpr,step){
+  const m=document.createElement('canvas');m.width=W;m.height=H;const mc=m.getContext('2d',{willReadFrequently:true}),path=d3.geoPath(p,mc);
+  mc.fillStyle='#000';mc.beginPath();FEAT.forEach(f=>path(f));mc.fill();
+  const vis=new Set((trip?.isos||[]).map(i=>CTRY[i]?.[1]));mc.globalCompositeOperation='source-over';mc.fillStyle='#f00';mc.beginPath();FEAT.forEach(f=>{if(vis.has(f.id))path(f)});mc.fill();
+  const d=mc.getImageData(0,0,W,H).data,o=document.createElement('canvas');o.width=W*dpr;o.height=H*dpr;const c=o.getContext('2d');c.scale(dpr,dpr);
+  const r=step*.33;
+  for(let y=step/2,row=0;y<H;y+=step,row++)for(let x=(row%2?step/2:0)+step/4;x<W;x+=step){const i=((y|0)*W+(x|0))*4;if(d[i+3]<128)continue;c.fillStyle=d[i]>128&&d[i+1]<60?C.acc:C.dot;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+  return o;
+}
+function legScreen(l,p,W){
+  if(!l.gi)l.gi=d3.geoInterpolate([l.a.lon,l.a.lat],[l.b.lon,l.b.lat]);
+  const n=80,pts=[];let wrap=false;for(let k=0;k<=n;k++){const q=p(l.gi(k/n));pts.push(q);if(k&&q&&pts[k-1]&&Math.abs(q[0]-pts[k-1][0])>W/3)wrap=true}
+  if(!wrap){const [a,b]=[pts[0],pts[n]],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;let nx=-dy/len,ny=dx/len;if(ny>0){nx=-nx;ny=-ny}const top=Math.min(...pts.map(q=>q[1])),h=Math.max(0,Math.min(len*.14,80,(top-8)/Math.max(.2,-ny)));
+    pts.forEach((q,k)=>{const s=Math.sin(Math.PI*k/n)*h;q[0]+=nx*s;q[1]+=ny*s})}
+  return {pts,wrap};
+}
+function scene(c,W,H,p,f,opt={}){
+  const per=trip?trip.legs.map(l=>Math.min(1600,500+l.km*.08)):[],tot=per.reduce((a,b)=>a+b,0)||1;let t=f*tot;
+  const seen=new Set();const heads=[];
+  c.lineCap='round';c.lineJoin='round';
+  (trip?.legs||[]).forEach((l,i)=>{const g=Math.max(0,Math.min(1,t/per[i]));t-=per[i];if(g<=0)return;
+    const {pts,wrap}=legScreen(l,p,W),m=Math.round(g*(pts.length-1));
+    for(const [lw,al] of [[opt.lw?opt.lw*3:6,.14],[opt.lw||1.8,1]]){c.globalAlpha=al;c.strokeStyle=C.acc;c.lineWidth=lw;c.beginPath();let pr=null;
+      for(let k=0;k<=m;k++){const q=pts[k];if(!q){pr=null;continue}if(!pr||(wrap&&Math.abs(q[0]-pr[0])>W/3))c.moveTo(q[0],q[1]);else c.lineTo(q[0],q[1]);pr=q}c.stroke()}
+    c.globalAlpha=1;seen.add(key(l.a));if(g>=1)seen.add(key(l.b));else if(pts[m])heads.push(pts[m]);
+  });
+  if(f>=1)trip?.stops.forEach(s=>seen.add(key(s)));
+  const fs=opt.fs||11,boxes=[];c.font=`600 ${fs}px Inter, sans-serif`;c.textBaseline='middle';
+  trip?.stops.forEach(s=>{if(!seen.has(key(s)))return;const q=p([s.lon,s.lat]);if(!q)return;
+    c.fillStyle=C.bg;c.strokeStyle=C.acc;c.lineWidth=fs/5;c.beginPath();c.arc(q[0],q[1],fs*.36,0,7);c.fill();c.stroke();
+    const txt=s.code||s.city.slice(0,14),w=c.measureText(txt).width;let bx=q[0]+fs*.8,by=q[1]-fs*.9;
+    const hit=b=>boxes.some(o=>b[0]<o[0]+o[2]&&b[0]+b[2]>o[0]&&b[1]<o[1]+o[3]&&b[1]+b[3]>o[1]);
+    if(bx+w>W-4)bx=q[0]-fs*.8-w;let b=[bx,by-fs*.6,w,fs*1.2];if(hit(b)){bx=q[0]-fs*.8-w;b=[bx,by-fs*.6,w,fs*1.2]}if(hit(b)){by=q[1]+fs*1.1;b=[bx,by-fs*.6,w,fs*1.2]}if(hit(b))return;
+    boxes.push(b);c.lineWidth=fs*.35;c.strokeStyle=C.bg;c.strokeText(txt,bx,by);c.fillStyle=C.ink;c.fillText(txt,bx,by)});
+  heads.forEach(q=>{c.fillStyle=C.acc;c.globalAlpha=.25;c.beginPath();c.arc(q[0],q[1],fs*.9,0,7);c.fill();c.globalAlpha=1;c.beginPath();c.arc(q[0],q[1],fs*.38,0,7);c.fill()});
+}
+function draw(){
+  if(!FEAT.length)return;const W=fig.clientWidth,H=fig.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
+  const p=proj(W,H,Math.max(16,W*.04),view,W<600?84:64),k=[W,H,view,dpr,(trip?.isos||[]).join(),trip?.stops.length,C.acc,C.dot].join('|');
+  if(k!==bgKey){bg=dotLayer(W,H,p,dpr,Math.max(4.5,Math.min(9,W/150)));bgKey=k}
+  const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(bg,0,0);c.setTransform(dpr,0,0,dpr,0,0);
+  scene(c,W,H,p,prog,{});
+}
+function animate(){cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches||!trip?.legs.length){prog=1;draw();return}
+  const tot=trip.legs.reduce((s,l)=>s+Math.min(1600,500+l.km*.08),0),t0=performance.now();
+  const step=now=>{prog=Math.min(1,(now-t0)/tot);draw();if(prog<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+
+function render(){
+  const T=trip,km=T.km,L0=T.legs.length;$('#km').innerHTML=`${nf.format(km)}<small>km</small>`;
+  $('#kml').textContent=km?`${nf1.format(km/40075*100)}% de uma volta ao mundo · ${nf1.format(km/384400*100)}% do caminho até a Lua`:'Digite uma rota para começar';
+  const F=[[T.legs.length,'trechos'],[T.cities,'cidades'],[T.isos.length,T.isos.length===1?'país':'países'],[T.conts.length,T.conts.length===1?'continente':'continentes'],[`${nf.format(T.h)} h`,'de voo, aprox.'],yearSel?[T.count,T.count===1?'viagem':'viagens']:[L0?nf.format(km/L0):0,'km por trecho, média'],[nf.format(T.stops.length),'aeroportos/paradas'],[`${nf1.format(km/40075)}×`,'a volta na Terra']];
+  $('#facts').innerHTML=F.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  const L=T.legs,lo=L.length?L.reduce((a,b)=>b.km>a.km?b:a):null,sh=L.length?L.reduce((a,b)=>b.km<a.km?b:a):null,S=T.stops;
+  const N=S.length?S.reduce((a,b)=>b.lat>a.lat?b:a):null,So=S.length?S.reduce((a,b)=>b.lat<a.lat?b:a):null,lab=s=>s.code?`${s.code} (${s.city})`:s.city;
+  $('#hl').innerHTML=lo?[`Mais longo: <b>${esc(lo.a.code||lo.a.city)} → ${esc(lo.b.code||lo.b.city)}</b> · ${nf.format(lo.km)} km`,`Mais curto: <b>${esc(sh.a.code||sh.a.city)} → ${esc(sh.b.code||sh.b.city)}</b> · ${nf.format(sh.km)} km`,`Ponto mais ao norte: <b>${esc(lab(N))}</b>`,`Mais ao sul: <b>${esc(lab(So))}</b>`].map(x=>`<span>${x}</span>`).join(''):'';
+  $('#legs tbody').innerHTML=L.length?L.map((l,i)=>`<tr class="leg"><td>${i+1}</td><td><b>${esc(l.a.code||l.a.city)} → ${esc(l.b.code||l.b.city)}</b><span class="mut">${esc(l.a.city)} → ${esc(l.b.city)}</span></td><td class="r">${nf.format(l.km)} km</td><td class="r">${Math.floor(l.h)}h${String(Math.round(l.h%1*60)).padStart(2,'0')}</td></tr>`).join(''):`<tr><td colspan="4" class="mut">Nenhum trecho ainda. Use pelo menos duas paradas, como GRU &gt; LIS.</td></tr>`;
+  const g={};T.isos.forEach(i=>{const k=CTRY[i]?.[2]||'?';(g[k]=g[k]||[]).push(CTRY[i]?.[0]||i)});
+  $('#ctry').innerHTML=Object.keys(g).length?Object.entries(g).map(([k,a])=>`<div class="cont"><h3><span>${esc(CONT[k]||k)}</span><span>${a.length}</span></h3><div class="cl">${a.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>`).join(''):'<p class="mut">Os países aparecem aqui.</p>';
+  const m=$('#msg');m.innerHTML=unresolved.length?`<b>Não reconheci:</b> ${unresolved.map(esc).join(', ')}. Use o código IATA (3 letras)${sample?' ou <button id="geoBtn" style="min-height:34px;font-size:13px">Localizar com Claude</button>':'.'}`:'';
+  $('#geoBtn')?.addEventListener('click',geocode);
+  $('#cap').textContent=yearSel?`${T.count} ${T.count===1?'viagem':'viagens'} de ${yearSel} num mapa só`:cur?.sample?'Exemplo pré-carregado: troque a rota acima pela sua.':'';
+  $('#insOut').innerHTML='';
+}
+function yearTrips(y){return trips.filter(t=>(t.year||NOW_Y)==y)}
+function go(anim=true){if(yearSel){const ts=yearTrips(yearSel);trip=build(ts.map(t=>t.route).join('\n'));trip.count=ts.length;trip.names=ts.map(t=>t.name)}else trip=build($('#route').value);render();bgKey='';if(anim)animate();else{prog=1;draw()}}
+
+function saveTrips(){ls.set('recap.trips.v1',trips)}
+function drawTrips(){const ys=[...new Set(trips.map(t=>t.year||NOW_Y))].sort((a,b)=>b-a);$('#trips').innerHTML=ys.map(y=>`<span class="chip yc${yearSel==y?' on':''}"><button data-year="${esc(y)}">Recap ${esc(y)}</button></span>`).join('')+trips.map(t=>`<span class="chip${!yearSel&&t.id===cur?.id?' on':''}"><button data-id="${esc(t.id)}">${esc(t.name||'Sem nome')}</button><button class="x" data-del="${esc(t.id)}" aria-label="Remover ${esc(t.name)}">×</button></span>`).join('')+`<button class="add" id="addT">+ Nova viagem</button>`}
+function mode(y){yearSel=y;$('#editor').hidden=!!y;$('#yrL').hidden=!!y;$('#name').readOnly=!!y}
+function open(t){mode(null);cur=t;$('#name').value=t.name;$('#year').value=t.year||NOW_Y;$('#route').value=t.route;fit();drawTrips();go()}
+function openYear(y){mode(+y);$('#name').value=`Recap de ${y}`;drawTrips();go()}
+function commit(){if(!cur)return;cur.name=$('#name').value.trim()||'Sem nome';cur.route=$('#route').value;cur.year=+$('#year').value||NOW_Y;delete cur.sample;if(!trips.includes(cur))trips.unshift(cur);saveTrips();drawTrips()}
+function fit(){const r=$('#route');r.style.height='auto';r.style.height=Math.min(160,r.scrollHeight+2)+'px'}
+function toast(txt,act,fn){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.innerHTML=`<span>${esc(txt)}</span>`+(act?`<button>${esc(act)}</button>`:'');document.body.appendChild(d);d.querySelector('button')?.addEventListener('click',()=>{fn();d.remove()});setTimeout(()=>d.remove(),5000)}
+
+$('#form').addEventListener('submit',e=>{e.preventDefault();commit();go()});
+$('#route').addEventListener('input',fit);
+$('#route').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#form').requestSubmit()}});
+$('#name').addEventListener('change',()=>{if(!yearSel&&cur&&trips.includes(cur))commit()});$('#year').addEventListener('change',()=>{if(cur&&trips.includes(cur))commit()});
+$('#trips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.year){openYear(b.dataset.year);return}
+  if(b.id==='addT'){open({id:'t'+Date.now(),name:'Nova viagem',route:''});$('#year').value=NOW_Y;$('#route').focus();return}
+  if(b.dataset.del){const i=trips.findIndex(t=>t.id===b.dataset.del),t=trips[i];trips.splice(i,1);saveTrips();if(yearSel&&yearTrips(yearSel).length)openYear(yearSel);else if(yearSel||cur===t)open(trips[0]||{id:'t'+Date.now(),name:'Nova viagem',route:''});else drawTrips();toast(`“${t.name}” removida`,'Desfazer',()=>{trips.splice(i,0,t);saveTrips();if(yearSel)openYear(yearSel);else drawTrips()});return}
+  const t=trips.find(t=>t.id===b.dataset.id);if(t)open(t)});
+$('#presets').innerHTML=PRESETS.map((p,i)=>`<button data-p="${i}">${esc(p[0])}</button>`).join('');
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [n,r]=PRESETS[b.dataset.p];if(yearSel)mode(null);if(!cur||trips.includes(cur))cur={id:'t'+Date.now()};cur.sample=false;$('#name').value=n;$('#year').value=NOW_Y;$('#route').value=r;fit();commit();go()});
+const setView=v=>{view=v;$('#vRoute').setAttribute('aria-pressed',v==='route');$('#vWorld').setAttribute('aria-pressed',v==='world');bgKey='';animate()};
+$('#vRoute').onclick=()=>setView('route');$('#vWorld').onclick=()=>setView('world');$('#replay').onclick=animate;
+const ro=new ResizeObserver(()=>{bgKey='';draw()});ro.observe(fig);
+const recolor=()=>{C=colors();bgKey='';draw()};new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolor);
+
+function card(){
+  const W=1080,H=1350,o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d'),T=trip;
+  c.fillStyle=C.bg;c.fillRect(0,0,W,H);const MH=740,p=proj(W,MH,90,view,100);
+  c.drawImage(dotLayer(W,MH,p,1,10),0,0);scene(c,W,MH,p,1,{lw:3.2,fs:20});
+  c.fillStyle=C.mut;c.font='500 24px Inter, sans-serif';c.textBaseline='alphabetic';c.fillText('recap de viagem',64,64);
+  c.fillStyle=C.ink;c.font='600 60px "Space Grotesk", sans-serif';c.fillText(($('#name').value||'Minha viagem').slice(0,28),64,830);
+  const rt=yearSel?`${T.count} ${T.count===1?'viagem':'viagens'}  ·  ${T.names.join('  ·  ')}`:T.chunks.map(ch=>ch.map(s=>s.code||s.city).join(' › ')).join('  ·  ');
+  c.fillStyle=C.mut;c.font='500 26px Inter, sans-serif';let r=rt;while(c.measureText(r).width>W-128&&r.length>4)r=r.slice(0,-2);c.fillText(r===rt?r:r+'…',64,880);
+  c.fillStyle=C.band;c.fillRect(0,920,W,190);c.fillStyle='#fff';c.font='600 120px "Space Grotesk", sans-serif';const kt=nf.format(T.km);c.fillText(kt,64,1060);
+  const kw=c.measureText(kt).width;c.font='600 46px "Space Grotesk", sans-serif';c.fillText('km',64+kw+14,1060);
+  c.font='500 24px Inter, sans-serif';c.textAlign='right';c.fillText(`${nf1.format(T.km/40075*100)}% da volta ao mundo`,W-64,1060);c.textAlign='left';
+  [yearSel?[T.count,T.count===1?'viagem':'viagens']:[T.legs.length,'trechos'],[T.isos.length,'países'],[T.conts.length,'continentes'],[`${nf.format(T.h)}h`,'de voo']].forEach(([v,l],i)=>{const x=64+i*240;
+    c.fillStyle=C.ink;c.font='600 56px "Space Grotesk", sans-serif';c.fillText(String(v),x,1210);c.fillStyle=C.mut;c.font='500 24px Inter, sans-serif';c.fillText(l,x,1248)});
+  c.fillStyle=C.line||C.dot;c.fillRect(64,1280,W-128,2);c.fillStyle=C.mut;c.font='500 22px Inter, sans-serif';
+  const cn=T.isos.map(i=>CTRY[i]?.[0]||i).join(' · ');let s=cn;while(c.measureText(s).width>W-128&&s.length>4)s=s.slice(0,-2);c.fillText(s===cn?s:s+'…',64,1318);
+  return o;
+}
+$('#export').onclick=async()=>{if(!trip)return;await document.fonts.ready;const o=card();
+  const blob=await new Promise(r=>o.toBlob(r,'image/png')),fn=(($('#name').value||'recap').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'recap')+'.png';
+  if(downloads){try{await downloads.save({filename:fn,data:blob});toast('Imagem salva');return}catch(e){if(e?.code==='declined'){return}}}
+  $('#dlgImg').src=o.toDataURL('image/png');$('#dlg').showModal()};
+$('#dlgX').onclick=()=>$('#dlg').close();
+
+async function ask(prompt){const r=await sample.json(prompt);return typeof r==='string'?JSON.parse(r):r}
+async function geocode(){const b=$('#geoBtn');if(b){b.disabled=true;b.textContent='Localizando…'}
+  try{const res=await ask(`Para cada lugar abaixo, dê a cidade (nome em português), o código ISO 3166-1 alfa-2 do país e latitude/longitude aproximadas do centro da cidade. Lugares: ${JSON.stringify(unresolved)}. Responda só com JSON: [{"q":"texto original","city":"...","iso":"BR","lat":0,"lon":0}] e use null no lugar do objeto se não souber.`);
+    (Array.isArray(res)?res:[]).forEach(r=>{if(r&&typeof r.q==='string'&&isFinite(r.lat)&&isFinite(r.lon))GEO[norm(r.q)]={code:'',city:String(r.city||r.q).slice(0,40),iso:String(r.iso||'').toUpperCase().slice(0,2),lat:+r.lat,lon:+r.lon}});
+    ls.set('recap.geo.v1',GEO);go()}catch(e){$('#msg').innerHTML+=' <span class="mut">Não deu para localizar agora.</span>'}}
+$('#insBtn').onclick=async()=>{const b=$('#insBtn'),out=$('#insOut');if(!trip?.stops.length)return;b.disabled=true;b.textContent='Pensando…';
+  try{const r=await ask(`Você escreve recaps de viagem curtos e animados em português do Brasil. Rota: ${trip.stops.map(s=>`${s.city} (${CTRY[s.iso]?.[0]||s.iso})`).join(' > ')}. Total ${nf.format(trip.km)} km em ${trip.legs.length} trechos. Responda só com JSON: {"titulo":"até 8 palavras","resumo":"2 frases sobre a viagem como um todo","paradas":[{"cidade":"...","fato":"1 curiosidade real e verificável, até 25 palavras"}]} com no máximo 10 paradas.`);
+    out.innerHTML=`<h3></h3><p></p><ul></ul>`;out.querySelector('h3').textContent=r.titulo||'';out.querySelector('p').textContent=r.resumo||'';
+    const ul=out.querySelector('ul');(r.paradas||[]).forEach(x=>{const li=document.createElement('li'),bb=document.createElement('b');bb.textContent=x.cidade;li.append(bb,document.createTextNode(x.fato||''));ul.append(li)})}
+  catch(e){out.textContent=e?.code==='rate_limited'?'Muitos pedidos agora; tente de novo em um minuto.':'Não foi possível gerar agora.';if(e?.code==='not_granted')$('#insS').hidden=true}
+  b.disabled=false;b.textContent='Gerar de novo'};
+
+(async()=>{
+  try{
+    const [A,Wd]=await Promise.all([getJSON('airports.json','aeroportos'),getJSON('world.json','mapa')]);
+    CTRY=A.countries;for(const a of A.airports){AP.set(a[0],a);for(const k of new Set([norm(a[2]),norm(String(a[2]).split(/[(/,]/)[0])]))if(k){const o=CITY.get(k);if(!o||a[6]>o[6]||(a[6]===o[6]&&/International/.test(a[1])&&!/International/.test(o[1])))CITY.set(k,a)}}
+    FEAT=topojson.feature(Wd,Wd.objects.countries).features.filter(f=>f.id!=='010');LANDFC={type:'FeatureCollection',features:FEAT};
+    $('#load').remove();await document.fonts.ready;C=colors();
+    if(trips.length)open(trips[0]);else{cur={id:'t'+Date.now(),name:PRESETS[0][0],route:PRESETS[0][1],sample:true};$('#route').value=cur.route;$('#year').value=NOW_Y;fit();drawTrips();go()}
+  }catch(e){$('#load').textContent='Não consegui carregar os dados do mapa. Recarregue a página.'}
+  if(window.claude?.use){claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});
+    claude.use('sample').then(s=>{sample=s;if(s){$('#insS').hidden=false;if(unresolved.length&&trip)render()}}).catch(()=>{})}
+})();
+}
+</script>
+</body>
+</html>
