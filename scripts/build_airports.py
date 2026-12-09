@@ -1,4 +1,4 @@
-"""Gera airports.json a partir do OurAirports (airports.csv) e do i18n-iso-countries.
+"""Gera data/airports.js a partir do OurAirports (airports.csv) e do i18n-iso-countries.
 
 Uso: DATA_DIR=./data/ python3 scripts/build_airports.py
 """
@@ -30,5 +30,5 @@ for iso,c in cont.items():
 if 'XK' in C: C['XK'][1]='XK'  # Kosovo não tem código numérico ISO; world.json usa id 'XK'
 out={'cols':['iata','name','city','iso','lat','lon','rank'],'airports':rows,'countries':C}
 s=json.dumps(out,ensure_ascii=False,separators=(',',':'))
-open('airports.json','w').write(s)
+open('data/airports.js','w').write('window.RECAP_AIRPORTS='+s.replace('<','\\u003c')+';\n')
 print(len(rows),len(s))

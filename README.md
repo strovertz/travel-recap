@@ -1,54 +1,142 @@
-# Recap de viagem
+<div align="center">
 
-App web para gerar o recap das suas viagens: você digita a rota com códigos IATA ou nomes de cidades (`GRU > LIS > MAD > CDG > GRU`) e ele traça os arcos num mapa-múndi de pontos, com países visitados acesos.
+# ✈ travel-recap
 
-## Funcionalidades
+**Seu ano de viagens num mapa só.**
+Digite a rota, veja os arcos se desenhando no mapa-múndi e exporte o recap pra postar.
 
-- Rotas em arco (grande círculo) com animação; enquadramento automático da rota ou mapa-múndi inteiro
-- Km totais, trechos, cidades, países, continentes, horas de voo estimadas, trecho mais longo/curto, extremos norte/sul
-- Várias viagens salvas (localStorage), cada uma com ano
-- **Recap do ano**: todas as rotas do ano num mapa só
-- Exporta o recap como PNG 1080×1350 (formato de post)
-- Linha nova na rota = trecho separado (ex.: um deslocamento por terra)
+![HTML](https://img.shields.io/badge/HTML-single%20file-0b0b10?style=flat-square)
+![d3](https://img.shields.io/badge/d3-7.9-00a862?style=flat-square)
+![Build](https://img.shields.io/badge/build-nenhum-0b0b10?style=flat-square)
+![Aeroportos](https://img.shields.io/badge/aeroportos-5.336-00a862?style=flat-square)
 
-## Rodando local
+<img src="docs/hero.png" alt="Recap do ano com quatro viagens traçadas num mapa-múndi de pontos" width="100%">
 
-É um site estático, sem build:
+</div>
 
-```bash
-git clone https://github.com/strovertz/travel-recap.git && cd travel-recap
-python3 -m http.server 8000
-# abra http://localhost:8000
+---
+
+## O que ele faz
+
+```
+GRU > LIS > MAD > BCN > CDG > AMS > GRU
 ```
 
-Precisa ser servido por HTTP (não `file://`), porque o app carrega `airports.json` e `world.json` via `fetch`.
+Você escreve isso, ele devolve:
+
+- **Rotas em arco** pelo caminho de grande círculo, animadas trecho a trecho
+- **Mapa de pontos** com os países visitados acesos
+- **Números da viagem:** km, trechos, cidades, países, continentes, horas de voo, "% da volta ao mundo" e "% do caminho até a Lua"
+- **Destaques:** trecho mais longo e mais curto, pontos mais ao norte e ao sul
+- **Recap do ano:** junta todas as viagens do ano num mapa só
+- **Exportar PNG** 1080×1350, no formato de post
+- **Modo claro e escuro**, com a escolha lembrada
+- **Viagens salvas** no navegador, cada uma com seu ano
+
+<table>
+<tr>
+<td width="62%"><img src="docs/viagem.png" alt="Uma viagem no modo claro"></td>
+<td width="38%"><img src="docs/mobile.png" alt="O app no celular, modo escuro"></td>
+</tr>
+<tr>
+<td align="center"><sub>Uma viagem, modo claro</sub></td>
+<td align="center"><sub>No celular, modo escuro</sub></td>
+</tr>
+</table>
+
+## O card exportado
+
+<img src="docs/card-ano.png" alt="Card PNG do recap do ano" width="420" align="right">
+
+O botão **Exportar PNG** gera esta imagem, na proporção 4:5 do feed do Instagram.
+
+No recap do ano o card mostra:
+- o mapa com todas as rotas
+- os km do ano numa faixa verde
+- número de viagens, países, continentes e horas de voo
+- a lista de países visitados
+
+O card segue o tema da tela: no modo claro sai claro, no escuro sai escuro.
+
+<br clear="right">
+
+## Como escrever a rota
+
+| Você digita | O que acontece |
+|---|---|
+| `GRU > LIS > MAD` | Códigos IATA, separados por `>` |
+| `São Paulo > Lisboa > Paris` | Nomes de cidades, em português ou inglês |
+| `GRU-LIS-MAD` ou `GRU LIS MAD` | Atalho só para códigos de 3 letras |
+| `GRU > LIS` ⏎ `MAD > CDG` | Linha nova começa um trecho separado (ex.: Lisboa→Madri de trem, sem arco) |
+
+Também valem `->`, `→`, `,` e `;` como separadores. Quando a cidade tem mais de um aeroporto, o app usa o principal: São Paulo vira GRU, Nova York vira JFK e Londres vira LHR.
+
+## Rodando
+
+Não tem build nem dependências pra instalar.
+
+```bash
+git clone https://github.com/strovertz/travel-recap.git
+cd travel-recap
+open index.html          # macOS · ou dê dois cliques no arquivo
+```
+
+Também roda servido por qualquer servidor estático (`python3 -m http.server`) ou pelo **GitHub Pages**: Settings → Pages → branch `main`, pasta `/`.
 
 ## Estrutura
 
-| Arquivo | O quê |
-|---|---|
-| `index.html` | App inteiro (HTML, CSS e JS); usa d3 e topojson via cdnjs |
-| `airports.json` | ~5.300 aeroportos comerciais com código IATA, cidade, país, coordenadas + tabela de países (nome em pt-BR, código numérico ISO, continente) |
-| `world.json` | Fronteiras dos países (Natural Earth 1:50m, via world-atlas) |
-| `scripts/build_airports.py` | Regera `airports.json` |
-
-### Regenerando os dados de aeroportos
-
-```bash
-mkdir -p data && cd data
-curl -LO https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
-npm pack i18n-iso-countries@7.11.0 && mkdir i18n-iso-countries-7.11.0 && tar xzf i18n-iso-countries-7.11.0.tgz -C i18n-iso-countries-7.11.0
-cd .. && DATA_DIR=./data/ python3 scripts/build_airports.py
+```
+travel-recap/
+├── index.html              app inteiro: HTML, CSS e JS
+├── data/
+│   ├── airports.js         5.336 aeroportos comerciais + países (nome pt-BR, ISO, continente)
+│   └── world.js            fronteiras dos países, Natural Earth 1:50m
+├── scripts/
+│   └── build_airports.py   regera data/airports.js
+└── docs/                   imagens deste README
 ```
 
-## Recursos do claude.ai
+As dependências de runtime são só [d3](https://d3js.org) e [topojson-client](https://github.com/topojson/topojson-client), carregadas via cdnjs. O mapa é desenhado em `<canvas>`: os países viram uma grade de pontos e as rotas usam `d3.geoInterpolate` com uma leve curva pra cima. O app gira a projeção automaticamente pra rota não ficar cortada na borda do mapa.
 
-Quando aberto como artifact no claude.ai, o app usa duas capacidades opcionais: `downloads` (salvar o PNG direto) e `sample` (curiosidades sobre as paradas e localizar cidades fora da base, via Claude). Fora do claude.ai elas ficam desligadas e o app funciona normalmente: o PNG abre numa janela para salvar com clique direito.
+<details>
+<summary><b>Regenerando a base de aeroportos</b></summary>
 
-## Créditos dos dados
+```bash
+mkdir -p data-src && cd data-src
+curl -LO https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+npm pack i18n-iso-countries@7.11.0
+mkdir i18n-iso-countries-7.11.0 && tar xzf i18n-iso-countries-7.11.0.tgz -C i18n-iso-countries-7.11.0
+cd .. && DATA_DIR=./data-src/ python3 scripts/build_airports.py
+```
 
-- Aeroportos: [OurAirports](https://ourairports.com/data/) (domínio público)
+O script fica com os aeroportos `large` e `medium` que têm código IATA, mais os `small` que têm voo regular. Para cada país, guarda o nome em português, o código numérico ISO (que liga o país ao polígono do mapa) e o continente.
+
+</details>
+
+<details>
+<summary><b>Extras quando aberto no claude.ai</b></summary>
+
+Rodando como artifact no claude.ai, o app liga dois recursos opcionais:
+
+- **`downloads`:** o PNG é salvo direto, sem a janela de "clique direito para salvar"
+- **`sample`:** o botão *Gerar com Claude* escreve curiosidades sobre cada parada, e o app consegue localizar cidades que não estão na base
+
+Fora do claude.ai esses recursos simplesmente não aparecem, e todo o resto funciona igual.
+
+</details>
+
+## Números e estimativas
+
+| Métrica | Como é calculada |
+|---|---|
+| Distância | Haversine (grande círculo), raio da Terra de 6.371 km |
+| Horas de voo | `km / 820 + 25 min` por trecho |
+| Volta ao mundo | km totais ÷ 40.075 km |
+| Até a Lua | km totais ÷ 384.400 km |
+
+## Créditos
+
+- Aeroportos: [OurAirports](https://ourairports.com/data/), domínio público
 - Mapa: [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas)
 - Nomes de países: [i18n-iso-countries](https://github.com/michaelwittig/node-i18n-iso-countries)
-
-Distâncias em linha de grande círculo. Horas de voo são estimativas (≈ 820 km/h + 25 min por trecho).
+- Tipografia: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) e [Inter](https://rsms.me/inter/)
