@@ -24,7 +24,7 @@ GRU > LIS > MAD > BCN > CDG > AMS > GRU
 
 Você escreve isso, ele devolve:
 
-- **Rotas em arco** pelo caminho de grande círculo, animadas trecho a trecho
+- **Rotas em arco** pelo caminho de grande círculo, animadas trecho a trecho; ida e volta ficam em lados opostos, e trechos repetidos se empilham
 - **Mapa de pontos** com os países visitados acesos
 - **Números da viagem:** km, trechos, cidades, países, continentes, horas de voo, "% da volta ao mundo" e "% do caminho até a Lua"
 - **Destaques:** trecho mais longo e mais curto, pontos mais ao norte e ao sul
@@ -68,9 +68,10 @@ O card segue o tema da tela: no modo claro sai claro, no escuro sai escuro.
 | `GRU > LIS > MAD` | Códigos IATA, separados por `>` |
 | `São Paulo > Lisboa > Paris` | Nomes de cidades, em português ou inglês |
 | `GRU-LIS-MAD` ou `GRU LIS MAD` | Atalho só para códigos de 3 letras |
+| `Valencia (Espanha)` ou `Santiago (CL)` | País entre parênteses para desfazer cidades homônimas |
 | `GRU > LIS` ⏎ `MAD > CDG` | Linha nova começa um trecho separado (ex.: Lisboa→Madri de trem, sem arco) |
 
-Também valem `->`, `→`, `,` e `;` como separadores. Quando a cidade tem mais de um aeroporto, o app usa o principal: São Paulo vira GRU, Nova York vira JFK e Londres vira LHR.
+Também valem `->`, `→`, `,` e `;` como separadores. Quando a cidade tem mais de um aeroporto, o app usa o principal: São Paulo vira GRU, Nova York vira JFK e Londres vira LHR. Se o nome existe em mais de um país (Santiago, Valencia, San José…), o app escolhe o mais próximo das paradas vizinhas; a tabela de trechos mostra o país de cada parada pra você conferir.
 
 ## Rodando
 

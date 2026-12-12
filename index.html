@@ -139,7 +139,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const nf=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}), nf1=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const CONT={SA:'América do Sul',NA:'América do Norte',EU:'Europa',AF:'África',AS:'Ásia',OC:'Oceania',AN:'Antártida'};
-const ALIAS={'sao paulo':'GRU','sp':'GRU','rio':'GIG','rio de janeiro':'GIG','nova york':'JFK','nova iorque':'JFK','new york':'JFK','londres':'LHR','london':'LHR','paris':'CDG','toquio':'HND','tokyo':'HND','milao':'MXP','milan':'MXP','roma':'FCO','rome':'FCO','buenos aires':'EZE','chicago':'ORD','washington':'IAD','moscou':'SVO','pequim':'PEK','xangai':'PVG','istambul':'IST','lisboa':'LIS','madri':'MAD','madrid':'MAD','munique':'MUC','veneza':'VCE','florenca':'FLR','cidade do mexico':'MEX','atenas':'ATH','amsterda':'AMS','amsterdam':'AMS','bruxelas':'BRU','genebra':'GVA','zurique':'ZRH','viena':'VIE','praga':'PRG','varsovia':'WAW','copenhague':'CPH','estocolmo':'ARN','berlim':'BER','edimburgo':'EDI','dublin':'DUB','cairo':'CAI','cidade do cabo':'CPT','nova delhi':'DEL','seul':'ICN','singapura':'SIN','bangkok':'BKK','bancoc':'BKK','dubai':'DXB','santiago':'SCL','lima':'LIM','bogota':'BOG','montevideu':'MVD','assuncao':'ASU','miami':'MIA','orlando':'MCO','los angeles':'LAX','sao francisco':'SFO','toronto':'YYZ','montreal':'YUL','sydney':'SYD','melbourne':'MEL','porto':'OPO','barcelona':'BCN','frankfurt':'FRA','doha':'DOH','joanesburgo':'JNB','marrakech':'RAK','havana':'HAV','cancun':'CUN','belo horizonte':'CNF','brasilia':'BSB','salvador':'SSA','recife':'REC','fortaleza':'FOR','manaus':'MAO','belem':'BEL','curitiba':'CWB','porto alegre':'POA','florianopolis':'FLN','natal':'NAT','foz do iguacu':'IGU','hong kong':'HKG','osaka':'KIX','kyoto':'KIX','bali':'DPS','nice':'NCE','napoles':'NAP','sevilha':'SVQ','bariloche':'BRC','cusco':'CUZ'};
+const ALIAS={'sao paulo':'GRU','sp':'GRU','rio':'GIG','rio de janeiro':'GIG','nova york':'JFK','nova iorque':'JFK','new york':'JFK','londres':'LHR','london':'LHR','paris':'CDG','toquio':'HND','tokyo':'HND','milao':'MXP','milan':'MXP','roma':'FCO','rome':'FCO','buenos aires':'EZE','chicago':'ORD','washington':'IAD','moscou':'SVO','pequim':'PEK','xangai':'PVG','istambul':'IST','lisboa':'LIS','madri':'MAD','madrid':'MAD','munique':'MUC','veneza':'VCE','florenca':'FLR','cidade do mexico':'MEX','atenas':'ATH','amsterda':'AMS','amsterdam':'AMS','bruxelas':'BRU','genebra':'GVA','zurique':'ZRH','viena':'VIE','praga':'PRG','varsovia':'WAW','copenhague':'CPH','estocolmo':'ARN','berlim':'BER','edimburgo':'EDI','dublin':'DUB','cairo':'CAI','cidade do cabo':'CPT','nova delhi':'DEL','seul':'ICN','singapura':'SIN','bangkok':'BKK','bancoc':'BKK','dubai':'DXB','santiago':'SCL','lima':'LIM','bogota':'BOG','montevideu':'MVD','assuncao':'ASU','miami':'MIA','orlando':'MCO','los angeles':'LAX','sao francisco':'SFO','toronto':'YYZ','montreal':'YUL','sydney':'SYD','melbourne':'MEL','porto':'OPO','barcelona':'BCN','frankfurt':'FRA','doha':'DOH','joanesburgo':'JNB','marrakech':'RAK','havana':'HAV','cancun':'CUN','belo horizonte':'CNF','brasilia':'BSB','salvador':'SSA','recife':'REC','fortaleza':'FOR','manaus':'MAO','belem':'BEL','curitiba':'CWB','porto alegre':'POA','florianopolis':'FLN','natal':'NAT','foz do iguacu':'IGU','hong kong':'HKG','osaka':'KIX','kyoto':'KIX','bali':'DPS','nice':'NCE','napoles':'NAP','sevilha':'SVQ','bariloche':'BRC','cusco':'CUZ','caracas':'CCS','cidade do panama':'PTY','panama':'PTY','quito':'UIO','guayaquil':'GYE','la paz':'LPB','medellin':'MDE','cartagena':'CTG','punta cana':'PUJ','san juan':'SJU','mendoza':'MDZ','ushuaia':'USH','el calafate':'FTE','punta del este':'PDP','cuiaba':'CGB','joao pessoa':'JPA','maceio':'MCZ','sao luis':'SLZ','vitoria':'VIX','goiania':'GYN','aracaju':'AJU','teresina':'THE','porto seguro':'BPS','campinas':'VCP','tel aviv':'TLV','mumbai':'BOM','kuala lumpur':'KUL','jacarta':'CGK','manila':'MNL','taipei':'TPE','abu dhabi':'AUH','oslo':'OSL','helsinque':'HEL','reykjavik':'KEF','budapeste':'BUD','funchal':'FNC','tenerife':'TFS','mykonos':'JMK','santorini':'JTR','dubrovnik':'DBV','nairobi':'NBO','casablanca':'CMN','luanda':'LAD','zanzibar':'ZNZ','auckland':'AKL','honolulu':'HNL','atlanta':'ATL','dallas':'DFW','houston':'IAH','denver':'DEN','seattle':'SEA','boston':'BOS','las vegas':'LAS','nova orleans':'MSY','filadelfia':'PHL','vancouver':'YVR','londres heathrow':'LHR','cidade da guatemala':'GUA','san salvador':'SAL','montego bay':'MBJ','aruba':'AUA','curacao':'CUR','fernando de noronha':'FEN','santiago de compostela':'SCQ','tunis':'TUN','lagos':'LOS','acra':'ACC','maputo':'MPM','phuket':'HKT','hanoi':'HAN','ho chi minh':'SGN','delhi':'DEL','katmandu':'KTM','male':'MLE','maldivas':'MLE','mauricio':'MRU','seychelles':'SEZ'};
 const PRESETS=[['Europa de verão','GRU > LIS > MAD > BCN > CDG > AMS > GRU'],['Volta ao mundo','GRU > JFK > LAX > HND > SIN > DXB > IST > GRU'],['Brasil de ponta a ponta','POA > FLN > GRU > CNF > SSA > REC > FOR > MAO'],['Por cidades','São Paulo > Buenos Aires > Santiago > Lima > Bogotá > Cidade do México']];
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let AP=new Map(),CITY=new Map(),CTRY={},FEAT=[],BYID=new Map(),LANDFC=null,GEO=ls.get('recap.geo.v1',{});
@@ -149,15 +149,25 @@ const cv=$('#map'),fig=$('#fig');
 function getData(src,v,label){return new Promise((ok,no)=>{if(window[v])return ok(window[v]);const el=document.createElement('script');el.src=src;
   el.onload=()=>window[v]?ok(window[v]):no(new Error(src));el.onerror=()=>no(new Error(src));document.body.appendChild(el)})}
 function place(a){return a&&{code:a[0],apt:a[1],city:(a[2]||a[1]).split(/[(/]/)[0].trim(),iso:a[3],lat:a[4],lon:a[5]}}
-function resolve(tok){
-  const u=tok.trim().toUpperCase();if(/^[A-Z]{3}$/.test(u)&&AP.has(u))return place(AP.get(u));
-  const n=norm(tok);if(!n)return null;
-  if(ALIAS[n]&&AP.has(ALIAS[n]))return place(AP.get(ALIAS[n]));
-  if(CITY.has(n))return place(CITY.get(n));
-  if(GEO[n])return GEO[n];
-  if(n.length>=4){let best=null;for(const [k,a] of CITY)if(k.startsWith(n)&&(!best||a[6]>best[6]))best=a;if(best)return place(best)}
-  return null;
+// devolve {p} (resolvido) ou {cands} (cidade com vários aeroportos possíveis) ou null
+function lookup(tok){
+  const m=tok.trim().match(/^(.*?)\s*\(([^)]+)\)\s*$/),name=m?m[1]:tok,hint=m?m[2].trim():'';
+  const u=name.trim().toUpperCase();if(/^[A-Z]{3}$/.test(u)&&AP.has(u))return {p:place(AP.get(u))};
+  const n=norm(name);if(!n)return null;
+  let iso='';if(hint){const h=norm(hint);iso=/^[a-z]{2}$/.test(h)?h.toUpperCase():(Object.entries(CTRY).find(([k,v])=>norm(v[0])===h)||[''])[0]}
+  const al=ALIAS[n]&&AP.get(ALIAS[n]);
+  let cs=(CITY.get(n)||[]).slice();if(al&&!cs.includes(al))cs.push(al);
+  if(iso)cs=cs.filter(a=>a[3]===iso);
+  if(!cs.length&&n.length>=4){for(const [k,a] of CITY)if(k.startsWith(n))cs=cs.concat(a);if(iso)cs=cs.filter(a=>a[3]===iso)}
+  if(!cs.length)return GEO[norm(tok)]?{p:GEO[norm(tok)]}:null;
+  const best=a=>a.reduce((x,y)=>y[6]>x[6]||(y[6]===x[6]&&/International/.test(y[1])&&!/International/.test(x[1]))?y:x);
+  const top=al&&cs.includes(al)?al:best(cs);
+  if(cs.every(a=>hav({lat:a[4],lon:a[5]},{lat:top[4],lon:top[5]})<300))return {p:place(top)};
+  return {cands:cs,top};
 }
+// escolhe, entre homônimos, o aeroporto mais perto da parada vizinha
+function pickNear(cs,ref,top){const d=a=>hav({lat:a[4],lon:a[5]},ref),near=cs.reduce((x,y)=>d(y)<d(x)?y:x),pool=cs.filter(a=>d(a)<d(near)+300);
+  return place(pool.includes(top)?top:pool.reduce((x,y)=>y[6]>x[6]?y:x))}
 function parse(text){
   return text.split(/\n|\|/).map(l=>l.trim()).filter(Boolean).map(l=>l.split(/\s*(?:->|=>|>|→|,|;|\s-\s|\s–\s)\s*/).map(s=>s.trim()).filter(Boolean)
     .flatMap(p=>/^[a-z]{3}([\s-]+[a-z]{3})+$/i.test(p)?p.split(/[\s-]+/):[p]));
@@ -165,9 +175,13 @@ function parse(text){
 const hav=(a,b)=>{const r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*6371*Math.asin(Math.sqrt(x))};
 const key=p=>p.code||norm(p.city);
 function build(text){
-  unresolved=[];const chunks=parse(text).map(ch=>ch.map(t=>{const p=resolve(t);if(!p)unresolved.push(t);return p}).filter(Boolean));
+  unresolved=[];const chunks=parse(text).map(ch=>{const r=ch.map(t=>{const x=lookup(t);if(!x)unresolved.push(t);return x});
+    r.forEach((x,i)=>{if(!x||x.p)return;let ref=null;for(let j=1;j<r.length&&!ref;j++)ref=(r[i-j]?.p)||(r[i+j]?.p)||null;x.p=ref?pickNear(x.cands,ref,x.top):place(x.top)});
+    return r.filter(Boolean).map(x=>x.p)});
   const legs=[],stops=new Map(),ch2=chunks.filter(c=>c.length);
   for(const ch of chunks){ch.forEach(p=>stops.set(key(p),p));for(let i=1;i<ch.length;i++){const a=ch[i-1],b=ch[i];if(key(a)===key(b))continue;const km=hav(a,b);legs.push({a,b,km,h:km/820+25/60})}}
+  const seenDir=new Map();legs.forEach(l=>{const ka=key(l.a),kb=key(l.b);l.pk=ka<kb?ka+'|'+kb:kb+'|'+ka;l.dir=ka<kb?1:-1;const k2=l.pk+l.dir;l.k=seenDir.get(k2)||0;seenDir.set(k2,l.k+1)});
+  const both=new Set(legs.filter(l=>legs.some(o=>o.pk===l.pk&&o.dir!==l.dir)).map(l=>l.pk));legs.forEach(l=>{l.side=both.has(l.pk)?l.dir:1});
   const S=[...stops.values()],isos=[...new Set(S.map(s=>s.iso).filter(Boolean))];
   return {chunks:ch2,legs,stops:S,isos,km:legs.reduce((s,l)=>s+l.km,0),h:legs.reduce((s,l)=>s+l.h,0),cities:new Set(S.map(s=>norm(s.city))).size,conts:[...new Set(isos.map(i=>CTRY[i]?.[2]).filter(Boolean))]};
 }
@@ -197,10 +211,11 @@ function dotLayer(W,H,p,dpr,step){
   for(let y=step/2,row=0;y<H;y+=step,row++)for(let x=(row%2?step/2:0)+step/4;x<W;x+=step){const i=((y|0)*W+(x|0))*4;if(d[i+3]<128)continue;c.fillStyle=d[i]>128&&d[i+1]<60?C.acc:C.dot;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
   return o;
 }
-function legScreen(l,p,W){
+function legScreen(l,p,W,H){
   if(!l.gi)l.gi=d3.geoInterpolate([l.a.lon,l.a.lat],[l.b.lon,l.b.lat]);
   const n=80,pts=[];let wrap=false;for(let k=0;k<=n;k++){const q=p(l.gi(k/n));pts.push(q);if(k&&q&&pts[k-1]&&Math.abs(q[0]-pts[k-1][0])>W/3)wrap=true}
-  if(!wrap){const [a,b]=[pts[0],pts[n]],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;let nx=-dy/len,ny=dx/len;if(ny>0){nx=-nx;ny=-ny}const top=Math.min(...pts.map(q=>q[1])),h=Math.max(0,Math.min(len*.14,80,(top-8)/Math.max(.2,-ny)));
+  if(!wrap){const [a,b]=[pts[0],pts[n]],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;let nx=-dy/len,ny=dx/len;if(ny>0){nx=-nx;ny=-ny}if(l.side<0){nx=-nx;ny=-ny}
+    const ys=pts.map(q=>q[1]),room=l.side<0?(H-Math.max(...ys)-8)/Math.max(.2,ny):(Math.min(...ys)-8)/Math.max(.2,-ny),h=Math.max(0,Math.min(len*.14*(1+.4*Math.min(l.k||0,4)),80+30*(l.k||0),room));
     pts.forEach((q,k)=>{const s=Math.sin(Math.PI*k/n)*h;q[0]+=nx*s;q[1]+=ny*s})}
   return {pts,wrap};
 }
@@ -209,19 +224,25 @@ function scene(c,W,H,p,f,opt={}){
   const seen=new Set();const heads=[];
   c.lineCap='round';c.lineJoin='round';
   (trip?.legs||[]).forEach((l,i)=>{const g=f>=1?1:Math.max(0,Math.min(1,t/per[i]));t-=per[i];if(g<=0)return;
-    const {pts,wrap}=legScreen(l,p,W),m=Math.round(g*(pts.length-1));
+    const {pts,wrap}=legScreen(l,p,W,H),m=Math.round(g*(pts.length-1));
     for(const [lw,al] of [[opt.lw?opt.lw*3:6,.14],[opt.lw||1.8,1]]){c.globalAlpha=al;c.strokeStyle=C.acc;c.lineWidth=lw;c.beginPath();let pr=null;
       for(let k=0;k<=m;k++){const q=pts[k];if(!q){pr=null;continue}if(!pr||(wrap&&Math.abs(q[0]-pr[0])>W/3))c.moveTo(q[0],q[1]);else c.lineTo(q[0],q[1]);pr=q}c.stroke()}
     c.globalAlpha=1;seen.add(key(l.a));if(g>=1)seen.add(key(l.b));else if(pts[m])heads.push(pts[m]);
   });
   if(f>=1)trip?.stops.forEach(s=>seen.add(key(s)));
-  const fs=opt.fs||11,boxes=[];c.font=`600 ${fs}px Inter, sans-serif`;c.textBaseline='middle';
-  trip?.stops.forEach(s=>{if(!seen.has(key(s)))return;const q=p([s.lon,s.lat]);if(!q)return;
-    c.fillStyle=C.bg;c.strokeStyle=C.acc;c.lineWidth=fs/5;c.beginPath();c.arc(q[0],q[1],fs*.36,0,7);c.fill();c.stroke();
-    const txt=s.code||s.city.slice(0,14),w=c.measureText(txt).width;let bx=q[0]+fs*.8,by=q[1]-fs*.9;
-    const hit=b=>boxes.some(o=>b[0]<o[0]+o[2]&&b[0]+b[2]>o[0]&&b[1]<o[1]+o[3]&&b[1]+b[3]>o[1]);
-    if(bx+w>W-4)bx=q[0]-fs*.8-w;let b=[bx,by-fs*.6,w,fs*1.2];if(hit(b)){bx=q[0]-fs*.8-w;b=[bx,by-fs*.6,w,fs*1.2]}if(hit(b)){by=q[1]+fs*1.1;b=[bx,by-fs*.6,w,fs*1.2]}if(hit(b))return;
-    boxes.push(b);c.lineWidth=fs*.35;c.strokeStyle=C.bg;c.strokeText(txt,bx,by);c.fillStyle=C.ink;c.fillText(txt,bx,by)});
+  const fs=opt.fs||11,rr=fs*.36;c.font=`600 ${fs}px Inter, sans-serif`;c.textBaseline='middle';
+  const vis=(trip?.stops||[]).filter(s=>seen.has(key(s))).map(s=>({s,q:p([s.lon,s.lat])})).filter(o=>o.q);
+  vis.forEach(({q})=>{c.fillStyle=C.bg;c.strokeStyle=C.acc;c.lineWidth=fs/5;c.beginPath();c.arc(q[0],q[1],rr,0,7);c.fill();c.stroke()});
+  const boxes=vis.map(({q})=>[q[0]-rr-1,q[1]-rr-1,2*rr+2,2*rr+2]),hit=b=>b[0]<2||b[1]<2||b[0]+b[2]>W-2||b[1]+b[3]>H-2||boxes.some(o=>b[0]<o[0]+o[2]&&b[0]+b[2]>o[0]&&b[1]<o[1]+o[3]&&b[1]+b[3]>o[1]);
+  const DIRS=[[1,-1],[1,1],[-1,-1],[-1,1],[1,0],[-1,0],[0,-1],[0,1]];
+  // maior hub primeiro: ganha a melhor posição
+  const deg=new Map();(trip?.legs||[]).forEach(l=>{deg.set(key(l.a),(deg.get(key(l.a))||0)+1);deg.set(key(l.b),(deg.get(key(l.b))||0)+1)});
+  vis.sort((x,y)=>(deg.get(key(y.s))||0)-(deg.get(key(x.s))||0)).forEach(({s,q})=>{
+    const txt=s.code||s.city.slice(0,14),w=c.measureText(txt).width,hh=fs*1.15;
+    for(const r of [1,2.4])for(const [dx,dy] of DIRS){const g=fs*.55*r,cx=q[0]+dx*(rr+g)+(dx<0?-w:dx===0?-w/2:0),cy=q[1]+dy*(rr+g+(dx===0?hh/2:0))-(dy===0?0:dy<0?hh*.35:-hh*.35),b=[cx,cy-hh/2,w,hh];
+      if(hit(b))continue;boxes.push(b);
+      if(r>1){c.strokeStyle=C.mut;c.globalAlpha=.6;c.lineWidth=1;c.beginPath();c.moveTo(q[0]+dx*rr,q[1]+dy*rr);c.lineTo(Math.min(Math.max(q[0],cx),cx+w),cy);c.stroke();c.globalAlpha=1}
+      c.lineWidth=fs*.35;c.strokeStyle=C.bg;c.strokeText(txt,cx,cy);c.fillStyle=C.ink;c.fillText(txt,cx,cy);return}});
   heads.forEach(q=>{c.fillStyle=C.acc;c.globalAlpha=.25;c.beginPath();c.arc(q[0],q[1],fs*.9,0,7);c.fill();c.globalAlpha=1;c.beginPath();c.arc(q[0],q[1],fs*.38,0,7);c.fill()});
 }
 function draw(){
@@ -244,7 +265,7 @@ function render(){
   const L=T.legs,lo=L.length?L.reduce((a,b)=>b.km>a.km?b:a):null,sh=L.length?L.reduce((a,b)=>b.km<a.km?b:a):null,S=T.stops;
   const N=S.length?S.reduce((a,b)=>b.lat>a.lat?b:a):null,So=S.length?S.reduce((a,b)=>b.lat<a.lat?b:a):null,lab=s=>s.code?`${s.code} (${s.city})`:s.city;
   $('#hl').innerHTML=lo?[`Mais longo: <b>${esc(lo.a.code||lo.a.city)} → ${esc(lo.b.code||lo.b.city)}</b> · ${nf.format(lo.km)} km`,`Mais curto: <b>${esc(sh.a.code||sh.a.city)} → ${esc(sh.b.code||sh.b.city)}</b> · ${nf.format(sh.km)} km`,`Ponto mais ao norte: <b>${esc(lab(N))}</b>`,`Mais ao sul: <b>${esc(lab(So))}</b>`].map(x=>`<span>${x}</span>`).join(''):'';
-  $('#legs tbody').innerHTML=L.length?L.map((l,i)=>`<tr class="leg"><td>${i+1}</td><td><b>${esc(l.a.code||l.a.city)} → ${esc(l.b.code||l.b.city)}</b><span class="mut">${esc(l.a.city)} → ${esc(l.b.city)}</span></td><td class="r">${nf.format(l.km)} km</td><td class="r">${Math.floor(l.h)}h${String(Math.round(l.h%1*60)).padStart(2,'0')}</td></tr>`).join(''):`<tr><td colspan="4" class="mut">Nenhum trecho ainda. Use pelo menos duas paradas, como GRU &gt; LIS.</td></tr>`;
+  $('#legs tbody').innerHTML=L.length?L.map((l,i)=>`<tr class="leg"><td>${i+1}</td><td><b>${esc(l.a.code||l.a.city)} → ${esc(l.b.code||l.b.city)}</b><span class="mut">${esc(l.a.city)}${l.a.iso?' · '+esc(l.a.iso):''} → ${esc(l.b.city)}${l.b.iso?' · '+esc(l.b.iso):''}</span></td><td class="r">${nf.format(l.km)} km</td><td class="r">${Math.floor(l.h)}h${String(Math.round(l.h%1*60)).padStart(2,'0')}</td></tr>`).join(''):`<tr><td colspan="4" class="mut">Nenhum trecho ainda. Use pelo menos duas paradas, como GRU &gt; LIS.</td></tr>`;
   const g={};T.isos.forEach(i=>{const k=CTRY[i]?.[2]||'?';(g[k]=g[k]||[]).push(CTRY[i]?.[0]||i)});
   $('#ctry').innerHTML=Object.keys(g).length?Object.entries(g).map(([k,a])=>`<div class="cont"><h3><span>${esc(CONT[k]||k)}</span><span>${a.length}</span></h3><div class="cl">${a.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>`).join(''):'<p class="mut">Os países aparecem aqui.</p>';
   const m=$('#msg');m.innerHTML=unresolved.length?`<b>Não reconheci:</b> ${unresolved.map(esc).join(', ')}. Use o código IATA (3 letras)${sample?' ou <button id="geoBtn" style="min-height:34px;font-size:13px">Localizar com Claude</button>':'.'}`:'';
@@ -327,7 +348,7 @@ $('#insBtn').onclick=async()=>{const b=$('#insBtn'),out=$('#insOut');if(!trip?.s
 (async()=>{
   try{
     const [A,Wd]=await Promise.all([getData('data/airports.js','RECAP_AIRPORTS'),getData('data/world.js','RECAP_WORLD')]);
-    CTRY=A.countries;for(const a of A.airports){AP.set(a[0],a);for(const k of new Set([norm(a[2]),norm(String(a[2]).split(/[(/,]/)[0])]))if(k){const o=CITY.get(k);if(!o||a[6]>o[6]||(a[6]===o[6]&&/International/.test(a[1])&&!/International/.test(o[1])))CITY.set(k,a)}}
+    CTRY=A.countries;for(const a of A.airports){AP.set(a[0],a);for(const k of new Set([norm(a[2]),norm(String(a[2]).split(/[(/,]/)[0])]))if(k){if(!CITY.has(k))CITY.set(k,[]);CITY.get(k).push(a)}}
     FEAT=topojson.feature(Wd,Wd.objects.countries).features.filter(f=>f.id!=='010');LANDFC={type:'FeatureCollection',features:FEAT};
     $('#load').remove();await document.fonts.ready;C=colors();
     if(trips.length)open(trips[0]);else{cur={id:'t'+Date.now(),name:PRESETS[0][0],route:PRESETS[0][1],sample:true};$('#route').value=cur.route;$('#year').value=NOW_Y;fit();drawTrips();go()}
