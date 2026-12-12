@@ -52,6 +52,12 @@ textarea{font:500 16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--mi
 .ex{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px}.ex button{min-height:34px;border-radius:999px;font-size:13px;padding:0 12px}
 #msg{margin-top:10px;font-size:14px;min-height:22px}#msg b{color:#d0442b}
 @media(max-width:600px){.inp{grid-template-columns:1fr}}
+.pk{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:40px;border-radius:999px;border:1.5px dashed var(--acc);color:var(--ink);background:var(--mist);font-size:14px;font-weight:500}.pk svg{width:16px;height:16px;color:var(--acc)}
+.pkp{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 12px 40px rgba(0,0,0,.12);padding:12px;max-width:640px}
+.pkh{display:flex;gap:8px}.pkh input{flex:1;font:500 16px Inter,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--mist);color:var(--ink)}
+#pkL{list-style:none;margin:8px 0 0;padding:0;max-height:min(50vh,360px);overflow:auto}#pkL li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;cursor:pointer}
+#pkL li[aria-selected=true],#pkL li:hover{background:var(--mist)}#pkL b{font:600 17px "Space Grotesk",sans-serif;color:var(--acc)}#pkL span{line-height:1.3}#pkL small{display:block;color:var(--mut);font-size:13px}#pkL em{font-style:normal;color:var(--mut);font-size:13px;text-align:right}
+#pkN{margin:8px 2px 0}
 </style>
 <header class="band top"><div class="wrap">
   <div class="bar"><div class="brand"><svg class="mk" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="13" y="0" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="11" y="4" width="1" height="1" fill="var(--acc)" opacity=".7"/><rect x="13" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1" fill="var(--acc)" opacity=".7"/><rect x="3" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1" fill="var(--acc)"/><rect x="6" y="7" width="1" height="1" fill="var(--acc)"/><rect x="9" y="7" width="1" height="1" fill="var(--acc)"/><rect x="10" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1" fill="var(--acc)"/><rect x="4" y="8" width="1" height="1" fill="var(--acc)"/><rect x="8" y="8" width="1" height="1" fill="var(--acc)"/><rect x="11" y="8" width="1" height="1" fill="var(--acc)"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1" fill="var(--acc)"/><rect x="7" y="9" width="1" height="1" fill="var(--acc)"/><rect x="10" y="9" width="1" height="1" fill="var(--acc)"/><rect x="11" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1" fill="var(--acc)"/><rect x="9" y="10" width="1" height="1" fill="var(--acc)"/><rect x="11" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1" fill="var(--acc)"/><rect x="8" y="11" width="1" height="1" fill="var(--acc)"/><rect x="11" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="4" y="12" width="1" height="1" fill="var(--acc)"/><rect x="7" y="12" width="1" height="1" fill="var(--acc)"/><rect x="11" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="3" y="13" width="1" height="1" fill="var(--acc)"/><rect x="6" y="13" width="1" height="1" fill="var(--acc)"/><rect x="10" y="13" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1" fill="var(--acc)"/><rect x="9" y="14" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/></svg><span><b>travel</b>.spoolnet.dev</span></div><div class="bar-r"><div class="lang" role="group" data-ia="lang" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN-US</button><button type="button" data-lang="pt" aria-pressed="false">PT-BR</button></div><button id="wrB" type="button" hidden>Wrapped</button><button id="theme" type="button" aria-label="Alternar tema"></button></div></div>
@@ -63,6 +69,11 @@ textarea{font:500 16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--mi
     <button class="pri" type="submit" data-i="draw">Draw route</button>
   </form>
   <div class="ex"><span class="mut" data-i="hint">Use &gt; between stops and a new line for a separate leg. Examples:</span><span id="presets" style="display:contents"></span></div>
+  <button type="button" class="pk" id="pkB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-i="pkB">Don’t know the airport code? Pick a city</span></button>
+  <div class="pkp" id="pkP" hidden role="dialog" data-ia="pkTitle" aria-label="Find an airport">
+    <div class="pkh"><input id="pkQ" type="search" autocomplete="off" data-ip="pkPh" placeholder="City, airport or country: Lisbon, Heathrow, Japan…" role="combobox" aria-expanded="true" aria-controls="pkL" aria-autocomplete="list"><button type="button" id="pkX" data-i="done">Done</button></div>
+    <ul id="pkL" role="listbox"></ul><p class="small mut" id="pkN" data-i="pkHint">Click a result to add it to the route. You can add several in a row.</p>
+  </div>
   <div id="msg" role="status"></div></div>
 </div></header>
 
@@ -120,7 +131,7 @@ h2{font-size:22px;margin:0 0 12px}
 footer{font-size:13px;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 6px 6px 16px;display:flex;gap:10px;align-items:center;z-index:9;font-size:14px}
 .toast button{background:none;border:0;color:var(--acc);font-weight:600}
-dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,520px)}dialog img{width:100%;border-radius:10px;display:block}dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,520px)}dialog img{width:100%;border-radius:10px;display:block}dialog::backdrop{background:rgba(0,0,0,.6)}.seqd{max-width:min(94vw,720px)}.seqd h3{font:600 22px "Space Grotesk",sans-serif;margin:0 0 4px}.seqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:14px 0;max-height:56vh;overflow:auto}.seqg button{padding:0;border:0;border-radius:8px;overflow:hidden;min-height:0;background:none;position:relative}.seqg img{width:100%;display:block;aspect-ratio:9/16;object-fit:cover}.seqg span{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:6px;padding:1px 6px}.dlga{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;margin:12px 0 0;text-decoration:none;font-weight:600;background:var(--ink);color:var(--bg)}
 </style>
 <style>
 #achS{border-top:1px solid var(--line)}.achh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}.achh h2{margin:0}
@@ -153,7 +164,7 @@ dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(-
 .wrtop .r{display:flex;justify-content:space-between;align-items:center}.wrtop span{font-size:13px;opacity:.85}
 .wr button{pointer-events:auto;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:inherit;padding:0 16px;font-size:14px}
 .wrs{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.wrs::-webkit-scrollbar{display:none}
-.sl{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:center;padding:84px max(6vw,20px) 96px;overflow:hidden}
+.sl{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:safe center;padding:84px max(6vw,20px) 96px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 .sl .in{width:100%;max-width:980px;margin:0 auto}
 .sl.g{background:#00a862;color:#fff}.sl.d{background:#07130d;color:#e7f2ec}.sl.w{background:#fff;color:#0b0b10}
 .kick{font-size:clamp(17px,2.2vw,24px);opacity:.85;margin:0 0 10px}
@@ -163,21 +174,24 @@ dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(-
 .wchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.wchips span{border-radius:999px;padding:6px 14px;font-size:15px;background:rgba(127,127,127,.18)}
 .wmap{position:relative;height:min(46vh,440px);margin-top:20px}.wmap canvas{position:absolute;inset:0;width:100%;height:100%}
 .wach{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:22px}.wach span{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500;background:rgba(255,255,255,.16);border-radius:10px;padding:8px 10px}.wach svg{width:26px;height:26px;flex:none}
-.wfin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,48px);align-items:center}.wfin img,.wfin video{width:100%;border-radius:14px;display:block;box-shadow:0 20px 60px rgba(0,0,0,.45);background:#000}.wsh button{display:inline-flex;align-items:center;gap:8px;font-weight:600}.wsh svg{width:18px;height:18px}.wsh .wa{background:#25d366;border-color:#25d366;color:#06170d}.wsh .ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7);border:0;color:#fff}
+.wfin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,48px);align-items:center}.wfin img,.wfin video{width:100%;border-radius:14px;display:block;box-shadow:0 20px 60px rgba(0,0,0,.45);background:#000}.wsh button{display:inline-flex;align-items:center;gap:8px;font-weight:600}.wsh svg{width:18px;height:18px}.seq{font-weight:600;border-style:dashed!important}.wsh .wa{background:#25d366;border-color:#25d366;color:#06170d}.wsh .ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7);border:0;color:#fff}
 .wbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.wfin .pri{background:#2fd68b;color:#07130d;border:0;font-weight:600}
 .wr.lt .wrbar i{background:rgba(0,0,0,.15)}.wr.lt .wrbar i.on{background:#0b0b10}.wr.lt .wrtop,.wr.lt .wrnav{color:#0b0b10}.wr.lt button{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.6)}
 .wrnav{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:2;pointer-events:none}
-@media(max-width:700px){.wfin{grid-template-columns:1fr}.wfin img,.wfin video{max-width:min(220px,100%);max-height:40vh;width:auto}.wach{grid-template-columns:1fr 1fr}.wach span{font-size:13px;padding:7px 8px}.wach svg{width:20px;height:20px}}
+@media(max-width:700px){.wfin{grid-template-columns:1fr;gap:18px}.wfin .wprev{order:-1;display:flex;justify-content:center}.wfin img,.wfin video{max-width:min(170px,46vw);max-height:32vh;width:auto}.sl.fin .mid{font-size:30px!important}.sl.fin{padding-bottom:140px}.wbtn button{min-height:42px;padding:0 14px;font-size:14px}.wach{grid-template-columns:1fr 1fr}.wach span{font-size:13px;padding:7px 8px}.wach svg{width:20px;height:20px}}
 </style>
 <div class="wr" id="wr" hidden role="dialog" aria-modal="true" data-ia="wrA" aria-label="Travel Wrapped">
   <div class="wrtop"><div class="wrbar" id="wrbar"></div><div class="r"><span id="wrL"></span><button id="wrX" data-i="close">Close</button></div></div>
   <div class="wrs" id="wrs" tabindex="-1"></div>
   <div class="wrnav"><button id="wrP" data-ia="prevA" aria-label="Previous screen" data-i="prev">Previous</button><button id="wrN" data-ia="nextA" aria-label="Next screen">Next</button></div>
 </div>
+<dialog id="seqD" class="seqd"><h3 data-i="seqH">Story sequence</h3><p class="small mut" id="seqT"></p><div class="seqg" id="seqG"></div>
+<div class="wbtn"><button class="pri" id="seqShare" data-i="seqShare">Share all</button><button id="seqZip" data-i="seqZip">Download all (.zip)</button><button id="seqX" data-i="close">Close</button></div></dialog>
 <dialog id="dlg"><img id="dlgImg" data-ialt="dlgImg" alt="Exported recap"><p class="small mut" id="dlgT">Press and hold (or right-click) the image to save it.</p><button id="dlgX" data-i="close">Close</button></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -215,7 +229,7 @@ en:{tripName:'Trip name',year:'Year',saved:'Saved trips',route:'Route',routePh:'
  vidSaved:'Video saved',fileSaved:'File saved',imgSaved:'Image saved',bkSaved:'Backup saved',dlErr:'Couldn’t download here',imported:n=>`${n} ${P(n,'trip','trips')} imported`,badBk:'This file doesn’t look like a travel backup',
  lifetime:'Lifetime',recapY:y=>`Recap ${y}`,untitled:'Untitled',remove:n=>`Remove ${n}`,newTrip:'+ New trip',newTripName:'New trip',lifeTitle:'Lifetime recap',yearTitle:y=>`Recap ${y}`,
  removed:n=>`“${n}” removed`,undo:'Undo',myTrip:'My trip',around:p=>`${p}% of a trip around the world`,cLegs:'legs',cCountries:'countries',cConts:'continents',cFlight:'in flight',
- thinking:'Thinking…',saveVid:'Save video',vidReady:'Video ready. Save it or share it below.',shareK:'Share',shareMore:'More…',saved:'Downloaded',shareText:(k,c,y)=>`${y?`My ${y}`:'My travels'} by air: ${k} km and ${c} ${P(c,'country','countries')}. Make yours at https://travel.spoolnet.dev`,waHint:'The file was downloaded: attach it in the WhatsApp chat that just opened.',igHint:'The file was downloaded. On your phone, open Instagram › Story or Post › pick it from your gallery. Instagram doesn’t accept posts straight from websites.',again:'Generate again',rate:'Too many requests right now; try again in a minute.',insErr:'Couldn’t generate right now.',loadErr:m=>`Couldn’t load the map data (${m}). Reload the page.`,
+ thinking:'Thinking…',seqB:'Story sequence (9 images)',seqH:'Story sequence',seqShare:'Share all',seqZip:'Download all (.zip)',seqWait:'Making the images…',seqHintShare:n=>`${n} images, one per screen. Tap Share all and pick Instagram › Stories (or save them and select all ${n} in Stories). Tap one to share just that one.`,seqHintDl:n=>`${n} images, one per screen. Download all as .zip, or tap one to save it. In Instagram Stories you can select several photos at once.`,pkB:'Don’t know the airport code? Pick a city',pkTitle:'Find an airport',pkPh:'City, airport or country: Lisbon, Heathrow, Japan…',done:'Done',pkHint:'Click a result to add it to the route. You can add several in a row.',pkNone:'Nothing found. Try another spelling or the country name.',pkAdded:(c,n)=>`Added ${c} (${n}). Search the next stop, or press Done.`,dlFail:c=>`The download didn’t go through (${c}).`,openFile:'Open file to save',openHint:'It opens in a new tab: save it from there (right-click › Save as, or Share › Save on a phone).',saveVid:'Save video',vidReady:'Video ready. Save it or share it below.',shareK:'Share',shareMore:'More…',saved:'Downloaded',shareText:(k,c,y)=>`${y?`My ${y}`:'My travels'} by air: ${k} km and ${c} ${P(c,'country','countries')}. Make yours at https://travel.spoolnet.dev`,waHint:'The file was downloaded: attach it in the WhatsApp chat that just opened.',igHint:'The file was downloaded. On your phone, open Instagram › Story or Post › pick it from your gallery. Instagram doesn’t accept posts straight from websites.',again:'Generate again',rate:'Too many requests right now; try again in a minute.',insErr:'Couldn’t generate right now.',loadErr:m=>`Couldn’t load the map data (${m}). Reload the page.`,
  promptLang:'in US English',cityLang:'English',
  cont:{SA:'South America',NA:'North America',EU:'Europe',AF:'Africa',AS:'Asia',OC:'Oceania',AN:'Antarctica'},
  presets:[['European summer','GRU > LIS > MAD > BCN > CDG > AMS > GRU'],['Around the world','JFK > LAX > HND > SIN > DXB > IST > JFK'],['Brazil end to end','POA > FLN > GRU > CNF > SSA > REC > FOR > MAO'],['By city name','New York > London > Paris > Rome > Cairo > Cape Town']],
@@ -250,7 +264,7 @@ pt:{tripName:'Nome da viagem',year:'Ano',saved:'Viagens salvas',route:'Rota',rou
  vidSaved:'Vídeo salvo',fileSaved:'Arquivo salvo',imgSaved:'Imagem salva',bkSaved:'Backup salvo',dlErr:'Não deu pra baixar aqui',imported:n=>`${n} ${P(n,'viagem importada','viagens importadas')}`,badBk:'Esse arquivo não parece um backup do travel',
  lifetime:'Lifetime',recapY:y=>`Recap ${y}`,untitled:'Sem nome',remove:n=>`Remover ${n}`,newTrip:'+ Nova viagem',newTripName:'Nova viagem',lifeTitle:'Lifetime recap',yearTitle:y=>`Recap de ${y}`,
  removed:n=>`“${n}” removida`,undo:'Desfazer',myTrip:'Minha viagem',around:p=>`${p}% da volta ao mundo`,cLegs:'trechos',cCountries:'países',cConts:'continentes',cFlight:'de voo',
- thinking:'Pensando…',saveVid:'Salvar vídeo',vidReady:'Vídeo pronto. Salve ou compartilhe aqui embaixo.',shareK:'Compartilhar',shareMore:'Mais…',saved:'Baixado',shareText:(k,c,y)=>`${y?`Meu ${y}`:'Minhas viagens'} em voos: ${k} km e ${c} ${P(c,'país','países')}. Faça o seu em https://travel.spoolnet.dev`,waHint:'O arquivo foi baixado: anexe na conversa do WhatsApp que abriu.',igHint:'O arquivo foi baixado. No celular, abra o Instagram › Story ou Post › escolha na galeria. O Instagram não aceita posts direto de sites.',again:'Gerar de novo',rate:'Muitos pedidos agora; tente de novo em um minuto.',insErr:'Não foi possível gerar agora.',loadErr:m=>`Não consegui carregar os dados do mapa (${m}). Recarregue a página.`,
+ thinking:'Pensando…',seqB:'Sequência de stories (9 imagens)',seqH:'Sequência de stories',seqShare:'Compartilhar todas',seqZip:'Baixar todas (.zip)',seqWait:'Gerando as imagens…',seqHintShare:n=>`${n} imagens, uma por tela. Toque em Compartilhar todas e escolha Instagram › Stories (ou salve e selecione as ${n} nos Stories). Toque numa para compartilhar só ela.`,seqHintDl:n=>`${n} imagens, uma por tela. Baixe todas em .zip ou toque numa para salvar. Nos Stories do Instagram dá pra selecionar várias fotos de uma vez.`,pkB:'Não sabe o código do aeroporto? Escolha a cidade',pkTitle:'Buscar aeroporto',pkPh:'Cidade, aeroporto ou país: Lisboa, Heathrow, Japão…',done:'Pronto',pkHint:'Clique num resultado para adicionar à rota. Dá pra adicionar vários seguidos.',pkNone:'Nada encontrado. Tente outra grafia ou o nome do país.',pkAdded:(c,n)=>`${c} (${n}) adicionado. Busque a próxima parada ou clique em Pronto.`,dlFail:c=>`O download não foi (${c}).`,openFile:'Abrir arquivo para salvar',openHint:'Abre numa nova aba: salve por lá (botão direito › Salvar como, ou Compartilhar › Salvar no celular).',saveVid:'Salvar vídeo',vidReady:'Vídeo pronto. Salve ou compartilhe aqui embaixo.',shareK:'Compartilhar',shareMore:'Mais…',saved:'Baixado',shareText:(k,c,y)=>`${y?`Meu ${y}`:'Minhas viagens'} em voos: ${k} km e ${c} ${P(c,'país','países')}. Faça o seu em https://travel.spoolnet.dev`,waHint:'O arquivo foi baixado: anexe na conversa do WhatsApp que abriu.',igHint:'O arquivo foi baixado. No celular, abra o Instagram › Story ou Post › escolha na galeria. O Instagram não aceita posts direto de sites.',again:'Gerar de novo',rate:'Muitos pedidos agora; tente de novo em um minuto.',insErr:'Não foi possível gerar agora.',loadErr:m=>`Não consegui carregar os dados do mapa (${m}). Recarregue a página.`,
  promptLang:'em português do Brasil',cityLang:'português',
  cont:{SA:'América do Sul',NA:'América do Norte',EU:'Europa',AF:'África',AS:'Ásia',OC:'Oceania',AN:'Antártida'},
  presets:[['Europa de verão','GRU > LIS > MAD > BCN > CDG > AMS > GRU'],['Volta ao mundo','GRU > JFK > LAX > HND > SIN > DXB > IST > GRU'],['Brasil de ponta a ponta','POA > FLN > GRU > CNF > SSA > REC > FOR > MAO'],['Por cidades','São Paulo > Buenos Aires > Santiago > Lima > Bogotá > Cidade do México']],
@@ -284,7 +298,7 @@ function lookup(tok){
   if(iso)cs=cs.filter(a=>a[3]===iso);
   if(!cs.length&&n.length>=4){for(const [k,a] of CITY)if(k.startsWith(n))cs=cs.concat(a);if(iso)cs=cs.filter(a=>a[3]===iso)}
   if(!cs.length)return GEO[norm(tok)]?{p:GEO[norm(tok)]}:null;
-  const best=a=>a.reduce((x,y)=>y[6]>x[6]||(y[6]===x[6]&&/International/.test(y[1])&&!/International/.test(x[1]))?y:x);
+  const best=a=>a.reduce((x,y)=>y[6]>x[6]||(y[6]===x[6]&&/Intl|International/.test(y[1])&&!/Intl|International/.test(x[1]))?y:x);
   const top=al&&cs.includes(al)?al:best(cs);
   if(cs.every(a=>hav({lat:a[4],lon:a[5]},{lat:top[4],lon:top[5]})<300))return {p:place(top)};
   return {cands:cs,top};
@@ -462,9 +476,9 @@ function wrapped(){const T=trip;if(!T?.legs.length)return;const A=T.ach||achieve
    ['g',`<p class="kick">${t('achK')}</p><p class="big">${on.length}<span style="font-size:.4em">/${A.length}</span></p><div class="wach">${on.slice(0,8).map(a=>`<span>${badge(a.g,true,'rgba(255,255,255,.22)')}${esc(a.n)}</span>`).join('')||`<span>${t('none')}</span>`}${on.length>8?`<span>${t('more',on.length-8)}</span>`:''}</div>`],
    ['d',`<div class="wfin"><div><p class="kick">${t('readyK')}</p><p class="mid" style="font-size:clamp(34px,5vw,64px)">${t('readyM')}</p><div class="wbtn"><button class="pri" id="wrVid">${t('genVid')}</button><button id="wrSave">${t('saveImg')}</button></div>
 <p class="small" id="wrNote" style="opacity:.75;margin-top:12px">${t('vidNote',DUR)}</p>
-<p class="kick" style="margin-top:26px">${t('shareK')}</p><div class="wbtn wsh"><button id="shWa" class="wa">${WA_ICON}WhatsApp</button><button id="shIg" class="ig">${IG_ICON}Instagram</button><button id="shMore" hidden>${t('shareMore')}</button></div><p class="small" id="shNote" style="opacity:.75;margin-top:10px"></p></div>
+<p class="kick" style="margin-top:26px">${t('shareK')}</p><div class="wbtn wsh"><button id="shWa" class="wa">${WA_ICON}WhatsApp</button><button id="shIg" class="ig">${IG_ICON}Instagram</button><button id="shMore" hidden>${t('shareMore')}</button></div><div class="wbtn"><button id="seqB" class="seq">${t('seqB')}</button></div><p class="small" id="shNote" style="opacity:.75;margin-top:10px"></p></div>
 <div class="wprev"><img id="wrImg" alt="${t('storyAlt')}"><video id="wrVidEl" muted loop playsinline hidden></video></div></div>`]];
-  wrN=S.length;$('#wrs').innerHTML=S.map(([c,h])=>`<section class="sl ${c}"><div class="in">${h}</div></section>`).join('');
+  wrN=S.length;$('#wrs').innerHTML=S.map(([c,h],i)=>`<section class="sl ${c}${i===S.length-1?' fin':''}"><div class="in">${h}</div></section>`).join('');
   $('#wrbar').innerHTML=S.map(()=>'<i></i>').join('');$('#wrL').textContent=`Wrapped · ${yy}`;
   $('#wr').hidden=false;document.body.style.overflow='hidden';$('#wrs').scrollLeft=0;wrGo(0,true);$('#wrX').focus();
   requestAnimationFrame(()=>{const cv2=$('#wrMap');if(!cv2)return;const W=cv2.clientWidth,Hh=cv2.clientHeight,dpr=Math.min(2,devicePixelRatio||1);cv2.width=W*dpr;cv2.height=Hh*dpr;
@@ -481,7 +495,8 @@ function wrapped(){const T=trip;if(!T?.legs.length)return;const A=T.ach||achieve
   const tryShare=async()=>{const f=media();if(!f||!canShareFile(f))return false;try{await navigator.share({files:[f],text:msg});return true}catch(err){return err?.name==='AbortError'}};
   $('#shWa').onclick=async()=>{if(await tryShare())return;const f=media();if(f)await saveFile(f,f.name,t('saved'));openOut('https://wa.me/?text='+encodeURIComponent(msg));$('#shNote').textContent=t('waHint')};
   $('#shIg').onclick=async()=>{if(await tryShare())return;const f=media();if(f)await saveFile(f,f.name,t('saved'));$('#shNote').textContent=t('igHint')};
-  const probe=new File([new Blob(['x'],{type:'image/png'})],'x.png',{type:'image/png'});if(canShareFile(probe)){$('#shMore').hidden=false;$('#shMore').onclick=tryShare}}
+  const probe=new File([new Blob(['x'],{type:'image/png'})],'x.png',{type:'image/png'});if(canShareFile(probe)){$('#shMore').hidden=false;$('#shMore').onclick=tryShare}
+  $('#seqB').onclick=openSeq}
 function wrGo(i,inst){wrI=Math.max(0,Math.min(wrN-1,i));const s=$('#wrs');s.scrollTo({left:wrI*s.clientWidth,behavior:inst||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   [...$('#wrbar').children].forEach((b,k)=>b.classList.toggle('on',k<=wrI));wrTone();$('#wrP').disabled=wrI===0;$('#wrN').textContent=wrI===wrN-1?t('close'):t('next')}
 function wrTone(){$('#wr').classList.toggle('lt',!!$('#wrs').children[wrI]?.classList.contains('w'))}
@@ -512,6 +527,61 @@ function storyMaker(){const T=trip,A=T.ach||achieve(T),on=A.filter(a=>a.on);retu
       c.fillStyle=C.mut;c.font='500 28px Inter, sans-serif';let line='',y=1740;const shown=t>=DUR?8:Math.ceil(on.length*seg(t,9.8,11.6));
       for(const a of on.slice(0,Math.min(8,shown))){const tx=(line?line+'  ·  ':'')+a.n;if(c.measureText(tx).width>W-144){c.fillText(line,72,y);y+=42;line=a.n;if(y>1830)break}else line=tx}if(line&&y<=1830)c.fillText(line,72,y)}
     c.globalAlpha=1})})}
+// ---- sequência de stories: cada tela do Wrapped vira uma imagem 1080x1920
+const PAL={d:{...DARK},g:{bg:'#00a862',ink:'#ffffff',mut:'rgba(255,255,255,.86)',dot:'rgba(255,255,255,.28)',acc:'#ffffff',band:'#0b7a48',mist:'rgba(255,255,255,.18)'},w:{bg:'#ffffff',ink:'#0b0b10',mut:'#5d636a',dot:'#d3d8dc',acc:'#00a862',band:'#00a862',mist:'#eafaf2'}};
+function wrapT(c,txt,x,y,maxW,lh){const words=String(txt).split(/\s+/);let line='',n=0;for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>maxW&&line){c.fillText(line,x,y+n*lh);n++;line=w}else line=tt}if(line){c.fillText(line,x,y+n*lh);n++}return y+n*lh}
+function fitF(c,txt,maxW,size,fam){let z=size;do{c.font=`600 ${z}px ${fam}`;z-=6}while(c.measureText(txt).width>maxW&&z>40);return z+6}
+const plain=h=>String(h).replace(/<br>/g,'\n').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/<[^>]+>/g,'');
+function storySeq(){const T=trip,A=T.ach||achieve(T),on=A.filter(a=>a.on),H=T.hub,lo=T.legs.reduce((a,b)=>b.km>a.km?b:a),far=H?T.stops.reduce((a,b)=>hav(H,b)>hav(H,a)?b:a):null,fk=far?hav(H,far):0;
+  const yy=yearSel==='all'?t('yyAll'):yearSel?String(yearSel):t('yyTrip'),W=1080,HH=1920,SG='"Space Grotesk", sans-serif',IN='Inter, sans-serif',X=84,MW=W-2*X;
+  const k1=yearSel==='all'?t('k1All'):yearSel?t('k1Year',yy):t('k1Trip');
+  const S=[
+   ['d',k1,null,plain(t('m1',T.count||1,T.legs.length)),'map'],
+   ['g',t('youFlew'),nf.format(T.km)+' km',t('s2',nf1.format(T.km/40075),nf1.format(T.km/384400*100))],
+   ['w',t('airT'),nf.format(T.h)+' h',t('s3',nf1.format(T.h/24),nf.format(T.h/2))],
+   ['d',t('ctryK'),String(T.isos.length),t('s4',nf1.format(T.isos.length/195*100),T.conts.length),'chips'],
+   ['g',t('homeK'),H?.code||H?.city||'',plain(t('s5',H?.city||'',T.hubN))],
+   ['w',t('longK'),`${lo.a.code||lo.a.city} → ${lo.b.code||lo.b.city}`,t('s6',nf.format(lo.km),lo.a.city,lo.b.city,nf.format(lo.h))],
+   ['d',t('farK'),far?.city||'',t('s7',nf.format(fk),H?.city||'')+(far?.iso?' · '+cname(far.iso):'')],
+   ['g',t('achK'),`${on.length}/${A.length}`,null,'ach']];
+  const out=S.map(([tone,kick,big,sub,extra])=>withPal(PAL[tone],()=>{const o=document.createElement('canvas');o.width=W;o.height=HH;const c=o.getContext('2d');
+    c.fillStyle=C.bg;c.fillRect(0,0,W,HH);c.textBaseline='alphabetic';brandLine(c,X,132,4,C.ink,C.mut,tone==='g'?'#ffffff':C.acc);
+    c.fillStyle=C.mut;c.font=`500 32px ${IN}`;c.fillText(`wrapped · ${yy}`,X,196);
+    let y=extra==='map'?330:extra==='ach'||extra==='chips'?520:700;c.fillStyle=C.mut;c.font=`500 46px ${IN}`;c.fillText(kick,X,y);y+=40;
+    if(big){const z=fitF(c,big,MW,big.length>6?220:300,SG);c.fillStyle=C.ink;c.font=`600 ${z}px ${SG}`;y+=z*.92;c.fillText(big,X-6,y);y+=40}
+    if(sub){c.fillStyle=C.ink;c.globalAlpha=extra==='map'?1:.92;const lines=sub.split('\n');c.font=extra==='map'?`600 96px ${SG}`:`500 46px ${IN}`;const lh=extra==='map'?100:62;y+=extra==='map'?90:56;
+      for(const l of lines)y=wrapT(c,l,X,y,MW,lh);c.globalAlpha=1}
+    if(extra==='map'){const MY=y+20,MH=HH-MY-200,p=proj(W,MH,40,view,40);c.save();c.translate(0,MY);c.drawImage(dotLayer(W,MH,p,1,11),0,0);scene(c,W,MH,p,1,{lw:3.4,fs:24});c.restore()}
+    if(extra==='chips'){y+=30;c.font=`500 36px ${IN}`;let x=X;for(const i of T.isos.slice(0,24)){const nm=cname(i),w=c.measureText(nm).width+44;if(x+w>W-X){x=X;y+=74}if(y>HH-260)break;
+      c.fillStyle='rgba(127,127,127,.22)';c.beginPath();c.roundRect(x,y,w,58,29);c.fill();c.fillStyle=C.ink;c.fillText(nm,x+22,y+41);x+=w+12}}
+    if(extra==='ach'){y+=60;const cw=(MW-20)/2;on.slice(0,14).forEach((a,i)=>{const cx=X+(i%2)*(cw+20),cy=y+Math.floor(i/2)*108;c.fillStyle='rgba(255,255,255,.16)';c.beginPath();c.roundRect(cx,cy,cw,90,18);c.fill();
+        c.fillStyle='#fff';c.beginPath();c.arc(cx+46,cy+45,22,0,7);c.fill();c.fillStyle=PAL.g.bg;c.font=`600 26px ${SG}`;c.textAlign='center';c.fillText('✓',cx+46,cy+55);c.textAlign='left';
+        c.fillStyle='#fff';c.font=`600 34px ${IN}`;let nm=a.n;while(c.measureText(nm).width>cw-100&&nm.length>3)nm=nm.slice(0,-2);c.fillText(nm===a.n?nm:nm+'…',cx+86,cy+57)});
+      if(!on.length){c.fillStyle='#fff';c.font=`500 46px ${IN}`;wrapT(c,t('none'),X,y+40,MW,62)}}
+    c.fillStyle=C.mut;c.font=`500 30px ${IN}`;c.fillText('travel.spoolnet.dev',X,HH-90);return o}));
+  out.push(storyCard());return out}
+let seqFiles=null;
+function zipStore(files){// ZIP sem compressão (PNG já é comprimido)
+  const crcT=new Uint32Array(256).map((_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;return c>>>0});
+  const crc=u=>{let c=~0;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return ~c>>>0};
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const [name,data] of files){const nb=enc.encode(name),cr=crc(data),h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,cr,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(h.buffer),nb,data);const c2=new DataView(new ArrayBuffer(46));c2.setUint32(0,0x02014b50,true);c2.setUint16(4,20,true);c2.setUint16(6,20,true);c2.setUint32(16,cr,true);c2.setUint32(20,data.length,true);c2.setUint32(24,data.length,true);c2.setUint16(28,nb.length,true);c2.setUint32(42,off,true);
+    cen.push(new Uint8Array(c2.buffer),nb);off+=30+nb.length+data.length}
+  const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'})}
+async function openSeq(){await document.fonts.ready;const base=`wrapped-${yearSel==='all'?'lifetime':yearSel||'trip'}`;$('#seqT').textContent=t('seqWait');$('#seqG').innerHTML='';$('#seqD').showModal();
+  await new Promise(r=>setTimeout(r,30));const cvs=storySeq();
+  const blobs=await Promise.all(cvs.map(o=>new Promise(r=>o.toBlob(r,'image/png'))));
+  seqFiles=blobs.map((b,i)=>new File([b],`${base}-${String(i+1).padStart(2,'0')}.png`,{type:'image/png'}));
+  $('#seqG').innerHTML=seqFiles.map((f,i)=>`<button data-k="${i}" aria-label="${i+1}"><img alt="" src="${URL.createObjectURL(f)}"><span>${i+1}</span></button>`).join('');
+  const multi=canShareFile(seqFiles[0])&&(()=>{try{return navigator.canShare({files:seqFiles})}catch(e){return false}})();
+  $('#seqShare').hidden=!multi;$('#seqT').textContent=t(multi?'seqHintShare':'seqHintDl',seqFiles.length)}
+$('#seqShare').onclick=async()=>{try{await navigator.share({files:seqFiles,text:''})}catch(e){}};
+$('#seqZip').onclick=async()=>{const files=await Promise.all(seqFiles.map(async f=>[f.name,new Uint8Array(await f.arrayBuffer())]));saveFile(zipStore(files),seqFiles[0].name.replace(/-01\.png$/,'-stories.zip'),t('saved'))};
+$('#seqG').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const f=seqFiles[+b.dataset.k];if(canShareFile(f)){try{await navigator.share({files:[f]});return}catch(err){if(err?.name==='AbortError')return}}saveFile(f,f.name,t('saved'))});
+$('#seqX').onclick=()=>$('#seqD').close();
 function storyCard(){const o=document.createElement('canvas');o.width=1080;o.height=1920;storyMaker()(o.getContext('2d'),DUR);return o}
 let vidBusy=false;
 async function makeVideo(btn){if(vidBusy)return;vidBusy=true;const lab=btn.textContent,setP=x=>btn.textContent=t('genP',Math.round(x*100));setP(0);btn.disabled=true;
@@ -534,15 +604,19 @@ async function makeVideo(btn){if(vidBusy)return;vidBusy=true;const lab=btn.textC
     window.__lastVideo=blob;vidExt=ext;btn.disabled=false;vidBusy=false;return blob}
   catch(e){console.error(e);toast(e?.message==='nosupport'?t('noVid'):t('vidErr'))}
   btn.disabled=false;btn.textContent=lab;vidBusy=false;return null}
-let storyBlob=null,vidBlob=null,vidExt='mp4';
+let storyBlob=null,vidBlob=null,vidExt='mp4',assets=null;
 const inArtifact=!!window.claude;
 const canShareFile=f=>{try{return !!(window.isSecureContext&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
 function openOut(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 // baixa direto; no claude.ai usa a capacidade downloads; sem ela, mostra a prévia
-async function saveFile(blob,fn,okMsg,canvas){
-  if(downloads){try{await downloads.save({filename:fn,data:blob});toast(okMsg);return true}catch(e){if(e?.code==='declined')return false}}
+async function saveFile(blob,fn,okMsg,canvas){let code='';
+  if(downloads){try{await downloads.save({filename:fn,data:blob});toast(okMsg);return true}catch(e){code=e?.code||'error';if(code==='declined')return false}}
   if(!inArtifact){try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast(okMsg);return true}catch(e){}}
-  if(canvas)showImg(canvas);else showVid(blob);return false}
+  // claude.ai: guarda o arquivo no artifact e abre um link fora da moldura
+  if(assets){try{const r=await assets.upload(new File([blob],fn,{type:blob.type}));showLink(r.url,blob,canvas);return true}catch(e){code=code||e?.code||'upload'}}
+  if(canvas)showImg(canvas);else showVid(blob);if(code)toast(t('dlFail',code));return false}
+function showLink(url,blob,canvas){if(canvas)showImg(canvas);else showVid(blob);let a=$('#dlgA');if(!a){a=document.createElement('a');a.id='dlgA';a.className='pri dlga';a.target='_blank';a.rel='noopener';$('#dlgT').before(a)}
+  a.href=url;a.textContent=t('openFile');a.hidden=false;$('#dlgT').textContent=t('openHint')}
 function showVid(blob){$('#dlgImg').hidden=true;let v=$('#dlgVid');if(!v){v=document.createElement('video');v.id='dlgVid';v.controls=true;v.playsInline=true;v.style.cssText='width:100%;max-height:70vh;border-radius:10px;display:block;background:#000';$('#dlg').prepend(v)}
   v.hidden=false;v.src=URL.createObjectURL(blob);$('#dlgT').textContent=t('vidHint');$('#dlg').showModal()}
 $('#wrB').onclick=wrapped;$('#wrX').onclick=wrClose;$('#wrP').onclick=()=>wrGo(wrI-1);$('#wrN').onclick=()=>wrI===wrN-1?wrClose():wrGo(wrI+1);
@@ -587,6 +661,23 @@ function commit(){if(!cur)return;cur.name=$('#name').value.trim()||t('untitled')
 function fit(){const r=$('#route');r.style.height='auto';r.style.height=Math.min(160,r.scrollHeight+2)+'px'}
 function toast(txt,act,fn){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.innerHTML=`<span>${esc(txt)}</span>`+(act?`<button>${esc(act)}</button>`:'');document.body.appendChild(d);d.querySelector('button')?.addEventListener('click',()=>{fn();d.remove()});setTimeout(()=>d.remove(),5000)}
 
+let PK=null,pkSel=0,pkRes=[];
+function pkIndex(){if(PK)return PK;const rev={};for(const [k,c] of Object.entries(ALIAS))(rev[c]=rev[c]||[]).push(k);
+  PK=[...AP.values()].map(a=>({a,k:[norm(a[2]),norm(a[1]),norm(cname(a[3])),...(rev[a[0]]||[])].join(' | ')}));return PK}
+function pkSearch(q){const n=norm(q);if(!n){pkRes=[];return}const U=q.trim().toUpperCase(),out=[];
+  for(const x of pkIndex()){const a=x.a;let sc=-1;if(a[0]===U)sc=100;else if(norm(a[2]).startsWith(n))sc=60;else if(x.k.includes(' | '+n)||x.k.startsWith(n))sc=50;else if(x.k.includes(n))sc=30;if(sc<0)continue;out.push([sc+a[6]*3+(/Intl|International/.test(a[1])?2:0),a])}
+  pkRes=out.sort((p,q)=>q[0]-p[0]).slice(0,12).map(o=>o[1])}
+function pkDraw(){pkSel=Math.min(pkSel,Math.max(0,pkRes.length-1));$('#pkL').innerHTML=pkRes.length?pkRes.map((a,i)=>`<li role="option" id="pk${i}" data-i="${i}" aria-selected="${i===pkSel}"><b>${esc(a[0])}</b><span>${esc(a[2]||a[1])}<small>${esc(a[1])}</small></span><em>${esc(cname(a[3]))}</em></li>`).join(''):($('#pkQ').value.trim()?`<li aria-disabled="true"><span class="mut">${t('pkNone')}</span></li>`:'');
+  $('#pkQ').setAttribute('aria-activedescendant',pkRes.length?'pk'+pkSel:'')}
+function pkAdd(a){if(!a)return;const r=$('#route'),v=r.value.replace(/\s+$/,'');r.value=!v?a[0]:/(>|→|,|;|\n)$/.test(v)?v+' '+a[0]:v+' > '+a[0];fit();
+  $('#pkN').textContent=t('pkAdded',a[0],a[2]||a[1]);$('#pkQ').value='';pkRes=[];pkDraw();$('#pkQ').focus()}
+function pkOpen(){$('#pkP').hidden=false;$('#pkB').hidden=true;$('#pkN').textContent=t('pkHint');$('#pkQ').focus()}
+function pkClose(){$('#pkP').hidden=true;$('#pkB').hidden=false;$('#pkB').focus();if($('#route').value.trim()){commit();go()}}
+$('#pkB').onclick=pkOpen;$('#pkX').onclick=pkClose;
+let pkT=0;$('#pkQ').addEventListener('input',()=>{clearTimeout(pkT);pkT=setTimeout(()=>{if(!AP.size)return;pkSearch($('#pkQ').value);pkSel=0;pkDraw()},80)});
+$('#pkQ').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){pkSel=Math.min(pkRes.length-1,pkSel+1);pkDraw();e.preventDefault()}else if(e.key==='ArrowUp'){pkSel=Math.max(0,pkSel-1);pkDraw();e.preventDefault()}
+  else if(e.key==='Enter'){e.preventDefault();pkAdd(pkRes[pkSel])}else if(e.key==='Escape'){e.preventDefault();pkClose()}});
+$('#pkL').addEventListener('mousedown',e=>{const li=e.target.closest('li[data-i]');if(li){e.preventDefault();pkAdd(pkRes[+li.dataset.i])}});
 $('#form').addEventListener('submit',e=>{e.preventDefault();commit();go()});
 $('#route').addEventListener('input',fit);
 $('#route').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#form').requestSubmit()}});
@@ -605,7 +696,7 @@ const ro=new ResizeObserver(()=>{bgKey='';draw()});ro.observe(fig);
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 const themeBtn=()=>{$('#theme').innerHTML=isDark()?`${SUN}<span>${t('light')}</span>`:`${MOON}<span>${t('dark')}</span>`};themeBtn();
-function setLang(l){if(!I18N[l]||l===lang&&document.documentElement.lang)return;lang=l;ls.set('recap.lang',l);setNF();applyI18n();themeBtn();drawPresets();
+function setLang(l){if(!I18N[l]||l===lang&&document.documentElement.lang)return;lang=l;ls.set('recap.lang',l);PK=null;setNF();applyI18n();themeBtn();drawPresets();
   if(!FEAT.length)return;if(cur?.sample){cur.name=PRESETS()[0][0];cur.route=PRESETS()[0][1];if(!yearSel){$('#name').value=cur.name;$('#route').value=cur.route;fit()}}
   if(yearSel)$('#name').value=yearSel==='all'?t('lifeTitle'):t('yearTitle',yearSel);syncMsg(lastSync);drawTrips();go(false)}
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
@@ -636,7 +727,7 @@ function card(){
 $('#export').onclick=async()=>{if(!trip)return;await document.fonts.ready;const o=card();
   const blob=await new Promise(r=>o.toBlob(r,'image/png')),fn=(($('#name').value||'recap').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'recap')+'.png';
   saveFile(blob,fn,t('imgSaved'),o)};
-$('#dlgX').onclick=()=>{$('#dlgVid')?.pause();$('#dlg').close()};
+$('#dlgX').onclick=()=>{$('#dlgVid')?.pause();$('#dlg').close();const a=$('#dlgA');if(a)a.hidden=true};
 function showImg(o){$('#dlgImg').hidden=false;const v=$('#dlgVid');if(v){v.pause();v.hidden=true}$('#dlgT').textContent=t('holdImg');$('#dlgImg').src=o.toDataURL('image/png');$('#dlg').showModal()}
 
 async function ask(prompt){const r=await sample.json(prompt);return typeof r==='string'?JSON.parse(r):r}
@@ -659,7 +750,7 @@ $('#insBtn').onclick=async()=>{const b=$('#insBtn'),out=$('#insOut');if(!trip?.s
     $('#load').remove();await document.fonts.ready;C=colors();
     if(trips.length)open(trips[0]);else{cur={id:'t'+Date.now(),name:PRESETS()[0][0],route:PRESETS()[0][1],sample:true,preset:0};$('#route').value=cur.route;$('#name').value=cur.name;$('#year').value=NOW_Y;fit();drawTrips();go()}
   }catch(e){console.error(e);$('#load').textContent=t('loadErr',e.message||e)}
-  if(window.claude?.use){claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});
+  if(window.claude?.use){claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});claude.use('assets').then(a=>{assets=a}).catch(()=>{});
     claude.use('sample').then(s=>{sample=s;if(s){$('#insS').hidden=false;if(unresolved.length&&trip)render()}}).catch(()=>{});cloudInit()}
 })();
 }

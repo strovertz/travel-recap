@@ -6,6 +6,10 @@ import csv, json, collections, sys
 import os
 d=os.environ.get('DATA_DIR','./data/')
 rows=[]
+import re as _re
+def shorten(n):
+    n=n.replace(' International Airport',' Intl').replace(' Airport','').replace(' Regional',' Rgnl').replace(' Aeropuerto Internacional',' Intl').replace('International','Intl')
+    return _re.sub(r'\s+',' ',n).strip()
 cont=collections.defaultdict(collections.Counter)
 rank={'large_airport':3,'medium_airport':2,'small_airport':1}
 for r in csv.DictReader(open(d+'airports.csv',encoding='utf-8')):
@@ -14,7 +18,7 @@ for r in csv.DictReader(open(d+'airports.csv',encoding='utf-8')):
     if len(i)!=3 or not i.isalpha() or r['type'] not in rank: continue
     rk=rank[r['type']]+(1 if r['scheduled_service']=='yes' else 0)
     if rk<2: continue
-    rows.append([i.upper(),r['name'],r['municipality'],r['iso_country'],round(float(r['latitude_deg']),3),round(float(r['longitude_deg']),3),rk])
+    rows.append([i.upper(),shorten(r['name']),r['municipality'],r['iso_country'],round(float(r['latitude_deg']),2),round(float(r['longitude_deg']),2),rk])
 # dedupe iata by highest rank
 best={}
 for x in rows:

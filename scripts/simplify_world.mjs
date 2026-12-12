@@ -1,0 +1,10 @@
+import * as client from 'topojson-client';import * as simp from 'topojson-simplify';import {geoArea} from 'd3-geo';import fs from 'fs';import zlib from 'zlib';
+const w=JSON.parse(fs.readFileSync('/home/claude/app/world.json'));
+const small=new Set();const fc=client.feature(w,w.objects.countries);
+let t=simp.presimplify(w);
+const arcsOf=g=>{const out=[];const walk=a=>Array.isArray(a)?a.forEach(walk):out.push(a<0?~a:a);walk(g.arcs||[]);return out};
+w.objects.countries.geometries.forEach((g,i)=>{if(geoArea(fc.features[i])<3e-4)arcsOf(g).forEach(a=>small.add(a))});
+small.forEach(a=>t.arcs[a].forEach(p=>p[2]=Infinity));
+t=simp.simplify(t,simp.quantile(t,0.35));t=client.quantize(t,5000);
+for(const g of t.objects.countries.geometries)delete g.properties;delete t.objects.land;
+const out=JSON.stringify(t);fs.writeFileSync('w_final.json',out);console.log('small countries protected arcs',small.size,'bytes',out.length,'gz',zlib.gzipSync(out,{level:9}).length);

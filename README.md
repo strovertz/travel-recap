@@ -67,6 +67,17 @@ O card segue o tema da tela: no modo claro sai claro, no escuro sai escuro.
 
 <br clear="right">
 
+## Peso
+
+| | Antes | Depois (gzip) |
+|---|---|---|
+| Mapa (`world.js`) | 230 KB | 67 KB: simplificado com `topojson-simplify`, países pequenos (ilhas) preservados inteiros |
+| Aeroportos (`airports.js`) | 146 KB | 132 KB: coordenadas com 2 casas (~1 km) e nomes abreviados, todos os 5.336 mantidos |
+| Bibliotecas | 99 KB (d3 completo + topojson) | 22 KB (só d3-geo, d3-array e topojson-client) |
+| **Total** | **~510 KB** | **~255 KB** |
+
+O `mp4-muxer` só é baixado quando você gera um vídeo.
+
 ## Wrapped
 
 No recap do ano ou no lifetime, o botão **Wrapped** abre uma sequência de telas, como os stories: quantas viagens e voos, km, tempo no ar, países, seu aeroporto casa, o voo mais longo, o lugar mais longe de casa e as conquistas desbloqueadas. Navegue com as setas do teclado, os botões ou deslizando. A última tela gera a imagem vertical pronta pra postar.
@@ -101,6 +112,7 @@ As travessias (Equador, linha de data, Greenwich e círculo polar) são medidas 
 |---|---|
 | `GRU > LIS > MAD` | Códigos IATA, separados por `>` |
 | `São Paulo > Lisboa > Paris` | Nomes de cidades, em português ou inglês |
+| Botão **Don’t know the airport code? Pick a city** | Busca por cidade, aeroporto ou país e adiciona o código à rota |
 | `GRU-LIS-MAD` ou `GRU LIS MAD` | Atalho só para códigos de 3 letras |
 | `Valencia (Espanha)` ou `Santiago (CL)` | País entre parênteses para desfazer cidades homônimas |
 | `GRU > LIS` ⏎ `MAD > CDG` | Linha nova começa um trecho separado (ex.: Lisboa→Madri de trem, sem arco) |
@@ -125,6 +137,8 @@ Os scripts `scripts/logo_*` regeram tudo.
 
 O botão **Gerar vídeo**, na última tela do Wrapped, desenha cada quadro num `<canvas>` e codifica em H.264 com a API WebCodecs ([mp4-muxer](https://github.com/Vanilagy/mp4-muxer) monta o arquivo). São 14 s a 30 fps, que ficam prontos em poucos segundos. Em navegadores sem WebCodecs, o app grava o canvas em tempo real com `MediaRecorder` (WebM ou MP4).
 
+A **sequência de stories** transforma cada tela do Wrapped numa imagem 1080×1920 (9 no total) para postar em sequência nos Stories: compartilhar todas pelo celular, tocar numa para compartilhar só ela, ou baixar todas em `.zip`.
+
 Depois de gerado, o botão vira **Salvar vídeo** e baixa no clique. Os botões **WhatsApp** e **Instagram** usam o menu de compartilhar do celular (Web Share API) com o arquivo anexado. No computador, o WhatsApp abre o WhatsApp Web com a mensagem pronta e o arquivo é baixado pra anexar. O Instagram não aceita posts direto de sites, então ali o arquivo é baixado com as instruções pra postar pelo celular.
 
 ## Rodando
@@ -146,13 +160,13 @@ travel-recap/
 ├── index.html              app inteiro: HTML, CSS e JS
 ├── data/
 │   ├── airports.js         5.336 aeroportos comerciais + países (nome pt-BR, ISO, continente)
-│   └── world.js            fronteiras dos países, Natural Earth 1:50m
+│   └── world.js            fronteiras dos países, Natural Earth 1:50m simplificado (todos os 241 países)
 ├── scripts/
 │   └── build_airports.py   regera data/airports.js
 └── docs/                   imagens deste README
 ```
 
-As dependências de runtime são só [d3](https://d3js.org) e [topojson-client](https://github.com/topojson/topojson-client), carregadas via cdnjs. O mapa é desenhado em `<canvas>`: os países viram uma grade de pontos e as rotas usam `d3.geoInterpolate` com uma leve curva pra cima. O app gira a projeção automaticamente pra rota não ficar cortada na borda do mapa.
+As dependências de runtime são só [d3-geo](https://github.com/d3/d3-geo) (com d3-array) e [topojson-client](https://github.com/topojson/topojson-client), carregadas via jsDelivr. O mapa é desenhado em `<canvas>`: os países viram uma grade de pontos e as rotas usam `d3.geoInterpolate` com uma leve curva pra cima. O app gira a projeção automaticamente pra rota não ficar cortada na borda do mapa.
 
 <details>
 <summary><b>Regenerando a base de aeroportos</b></summary>
