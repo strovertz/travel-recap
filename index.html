@@ -278,7 +278,7 @@ function applyI18n(){document.documentElement.lang=lang==='en'?'en-US':'pt-BR';
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=t(e.dataset.ih));
   document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
   document.querySelectorAll('[data-it]').forEach(e=>e.title=t(e.dataset.it));document.querySelectorAll('[data-ialt]').forEach(e=>e.alt=t(e.dataset.ialt));
-  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))}
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));if(typeof syncMsg==='function')syncMsg(lastSync)}
 
 let AP=new Map(),CITY=new Map(),CTRY={},FEAT=[],BYID=new Map(),LANDFC=null,GEO=ls.get('recap.geo.v1',{});
 const NOW_Y=new Date().getFullYear();let yearSel=null,trips=ls.get('recap.trips.v1',[]),cur=null,trip=null,view='route',prog=1,bg=null,bgKey='',raf=0,unresolved=[],sample=null,downloads=null;
