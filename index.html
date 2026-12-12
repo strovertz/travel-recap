@@ -131,7 +131,7 @@ h2{font-size:22px;margin:0 0 12px}
 footer{font-size:13px;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 6px 6px 16px;display:flex;gap:10px;align-items:center;z-index:9;font-size:14px}
 .toast button{background:none;border:0;color:var(--acc);font-weight:600}
-dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,520px)}dialog img{width:100%;border-radius:10px;display:block}dialog::backdrop{background:rgba(0,0,0,.6)}.seqd{max-width:min(94vw,720px)}.seqd h3{font:600 22px "Space Grotesk",sans-serif;margin:0 0 4px}.seqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:14px 0;max-height:56vh;overflow:auto}.seqg button{padding:0;border:0;border-radius:8px;overflow:hidden;min-height:0;background:none;position:relative}.seqg img{width:100%;display:block;aspect-ratio:9/16;object-fit:cover}.seqg span{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:6px;padding:1px 6px}.dlga{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;margin:12px 0 0;text-decoration:none;font-weight:600;background:var(--ink);color:var(--bg)}
+dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,520px)}dialog img{width:100%;border-radius:10px;display:block}dialog::backdrop{background:rgba(0,0,0,.6)}.seqd{max-width:min(94vw,720px);width:100%}.seqtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.seqgo{width:100%;min-height:56px;font-size:17px;margin-top:12px;border-radius:14px}.seqmore{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}.lnk{border:0;background:none;text-decoration:underline;text-underline-offset:3px;padding:0;min-height:36px;color:var(--mut)}.seqg button.done img{opacity:.45}.seqg button.done::after{content:'✓';position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}.seqg button.cur{outline:3px solid var(--acc);outline-offset:2px}.seqd h3{font:600 22px "Space Grotesk",sans-serif;margin:0 0 4px}.seqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:14px 0;max-height:56vh;overflow:auto}.seqg button{padding:0;border:0;border-radius:8px;overflow:hidden;min-height:0;background:none;position:relative}.seqg img{width:100%;display:block;aspect-ratio:9/16;object-fit:cover}.seqg span{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:6px;padding:1px 6px}.dlga{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;margin:12px 0 0;text-decoration:none;font-weight:600;background:var(--ink);color:var(--bg)}
 </style>
 <style>
 #achS{border-top:1px solid var(--line)}.achh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}.achh h2{margin:0}
@@ -174,7 +174,7 @@ dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(-
 .wchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.wchips span{border-radius:999px;padding:6px 14px;font-size:15px;background:rgba(127,127,127,.18)}
 .wmap{position:relative;height:min(46vh,440px);margin-top:20px}.wmap canvas{position:absolute;inset:0;width:100%;height:100%}
 .wach{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:22px}.wach span{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500;background:rgba(255,255,255,.16);border-radius:10px;padding:8px 10px}.wach svg{width:26px;height:26px;flex:none}
-.wfin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,48px);align-items:center}.wfin img,.wfin video{width:100%;border-radius:14px;display:block;box-shadow:0 20px 60px rgba(0,0,0,.45);background:#000}.wsh button{display:inline-flex;align-items:center;gap:8px;font-weight:600}.wsh svg{width:18px;height:18px}.seq{font-weight:600;border-style:dashed!important}.wsh .wa{background:#25d366;border-color:#25d366;color:#06170d}.wsh .ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7);border:0;color:#fff}
+.wfin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,48px);align-items:center}.wfin img,.wfin video{width:100%;border-radius:14px;display:block;box-shadow:0 20px 60px rgba(0,0,0,.45);background:#000}.wsh button{display:inline-flex;align-items:center;gap:8px;font-weight:600}.wsh svg{width:18px;height:18px}.wfin .seq{display:inline-flex;align-items:center;gap:10px;font-weight:600;background:#2fd68b;color:#07130d;border:0;min-height:52px;font-size:16px;padding:0 22px}.wfin .seq svg{width:20px;height:20px}.wr.atfin .wrnav{display:none}.sl.fin{padding-bottom:40px!important}.wsh .wa{background:#25d366;border-color:#25d366;color:#06170d}.wsh .ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7);border:0;color:#fff}
 .wbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.wfin .pri{background:#2fd68b;color:#07130d;border:0;font-weight:600}
 .wr.lt .wrbar i{background:rgba(0,0,0,.15)}.wr.lt .wrbar i.on{background:#0b0b10}.wr.lt .wrtop,.wr.lt .wrnav{color:#0b0b10}.wr.lt button{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.6)}
 .wrnav{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:2;pointer-events:none}
@@ -185,8 +185,9 @@ dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(-
   <div class="wrs" id="wrs" tabindex="-1"></div>
   <div class="wrnav"><button id="wrP" data-ia="prevA" aria-label="Previous screen" data-i="prev">Previous</button><button id="wrN" data-ia="nextA" aria-label="Next screen">Next</button></div>
 </div>
-<dialog id="seqD" class="seqd"><h3 data-i="seqH">Story sequence</h3><p class="small mut" id="seqT"></p><div class="seqg" id="seqG"></div>
-<div class="wbtn"><button class="pri" id="seqShare" data-i="seqShare">Share all</button><button id="seqZip" data-i="seqZip">Download all (.zip)</button><button id="seqX" data-i="close">Close</button></div></dialog>
+<dialog id="seqD" class="seqd"><div class="seqtop"><h3 data-i="seqH">Story sequence</h3><button id="seqX" data-i="close">Close</button></div>
+<button class="pri seqgo" id="seqStep" disabled></button><p class="small mut" id="seqT"></p><div class="seqg" id="seqG"></div>
+<div class="seqmore"><button id="seqShare" data-i="seqShare" hidden>Share all at once</button><button id="seqZip" class="lnk" data-i="seqZip">Download all (.zip)</button></div></dialog>
 <dialog id="dlg"><img id="dlgImg" data-ialt="dlgImg" alt="Exported recap"><p class="small mut" id="dlgT">Press and hold (or right-click) the image to save it.</p><button id="dlgX" data-i="close">Close</button></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
@@ -221,7 +222,7 @@ en:{tripName:'Trip name',year:'Year',saved:'Saved trips',route:'Route',routePh:'
  yyAll:'lifetime',yyTrip:'this trip',k1All:'Your life in travel',k1Year:y=>`Your ${y} in travel`,k1Trip:'Your trip',m1:(n,f)=>`${n} ${P(n,'trip','trips')},<br>${f} ${P(f,'flight','flights')}.`,
  youFlew:'You flew',s2:(a,b)=>`That’s ${a} times around Earth, or ${b}% of the way to the Moon.`,airT:'Time in the air',s3:(d,f)=>`That’s ${d} full days on a plane. About ${f} two-hour movies.`,
  ctryK:'Countries',s4:(p,n)=>`${p}% of the world’s 195 countries, across ${n} ${P(n,'continent','continents')}.`,homeK:'Your home airport',s5:(c,n)=>`${c}: you passed through ${n} ${P(n,'time','times')}.`,
- longK:'Your longest flight',s6:(k,a,b,h)=>`${k} km between ${a} and ${b}, about ${h} hours in your seat.`,farK:'Farthest from home',s7:(k,c)=>`${k} km from ${c}`,
+ longK:'Your longest flight',s6:(k,a,b,d)=>`${k} km between ${a} and ${b}, about ${d} in your seat.`,farK:'Farthest from home',s7:(k,c)=>`${k} km from ${c}`,
  achK:'Achievements',none:'None yet. Time to travel.',more:n=>`+${n} achievements`,readyK:'Ready to post',readyM:'Your recap as video and image.',genVid:'Generate video',saveImg:'Save image',
  vidNote:d=>`${d}s video in 1080×1920, made on your device.`,storyAlt:'Wrapped image in story format',
  stTitleAll:'My travels',stTitleYear:y=>`My ${y}`,stTitleTrip:'My trip',inFlights:'by air',stTrips:n=>P(n,'trip','trips'),stCountries:n=>P(n,'country','countries'),stConts:'continents',inAir:'in the air',
@@ -229,7 +230,7 @@ en:{tripName:'Trip name',year:'Year',saved:'Saved trips',route:'Route',routePh:'
  vidSaved:'Video saved',fileSaved:'File saved',imgSaved:'Image saved',bkSaved:'Backup saved',dlErr:'Couldn’t download here',imported:n=>`${n} ${P(n,'trip','trips')} imported`,badBk:'This file doesn’t look like a travel backup',
  lifetime:'Lifetime',recapY:y=>`Recap ${y}`,untitled:'Untitled',remove:n=>`Remove ${n}`,newTrip:'+ New trip',newTripName:'New trip',lifeTitle:'Lifetime recap',yearTitle:y=>`Recap ${y}`,
  removed:n=>`“${n}” removed`,undo:'Undo',myTrip:'My trip',around:p=>`${p}% of a trip around the world`,cLegs:'legs',cCountries:'countries',cConts:'continents',cFlight:'in flight',
- thinking:'Thinking…',seqB:'Story sequence (9 images)',seqH:'Story sequence',seqShare:'Share all',seqZip:'Download all (.zip)',seqWait:'Making the images…',seqHintShare:n=>`${n} images, one per screen. Tap Share all and pick Instagram › Stories (or save them and select all ${n} in Stories). Tap one to share just that one.`,seqHintDl:n=>`${n} images, one per screen. Download all as .zip, or tap one to save it. In Instagram Stories you can select several photos at once.`,pkB:'Don’t know the airport code? Pick a city',pkTitle:'Find an airport',pkPh:'City, airport or country: Lisbon, Heathrow, Japan…',done:'Done',pkHint:'Click a result to add it to the route. You can add several in a row.',pkNone:'Nothing found. Try another spelling or the country name.',pkAdded:(c,n)=>`Added ${c} (${n}). Search the next stop, or press Done.`,dlFail:c=>`The download didn’t go through (${c}).`,openFile:'Open file to save',openHint:'It opens in a new tab: save it from there (right-click › Save as, or Share › Save on a phone).',saveVid:'Save video',vidReady:'Video ready. Save it or share it below.',shareK:'Share',shareMore:'More…',saved:'Downloaded',shareText:(k,c,y)=>`${y?`My ${y}`:'My travels'} by air: ${k} km and ${c} ${P(c,'country','countries')}. Make yours at https://travel.spoolnet.dev`,waHint:'The file was downloaded: attach it in the WhatsApp chat that just opened.',igHint:'The file was downloaded. On your phone, open Instagram › Story or Post › pick it from your gallery. Instagram doesn’t accept posts straight from websites.',again:'Generate again',rate:'Too many requests right now; try again in a minute.',insErr:'Couldn’t generate right now.',loadErr:m=>`Couldn’t load the map data (${m}). Reload the page.`,
+ thinking:'Thinking…',seqB:n=>`Post as ${n} Stories`,seqH:'Post as Stories',seqShare:'Share all at once',seqZip:'Download all (.zip)',seqStepShare:(i,n)=>`Share story ${i} of ${n}`,seqStepSave:(i,n)=>`Save story ${i} of ${n}`,seqAllDone:'All done ✓',seqHintStep:n=>`Tap the button, pick Instagram › Story and post it. Come back and tap again for the next one. Or tap any image to send just that one.`,seqHintSave:n=>`Saves one image per tap. Then, in Instagram Stories, open the gallery and select all ${n} at once.`,s3b:m=>`About ${m} ${P(m,'episode','episodes')} of a sitcom.`,s2b:p=>`That’s ${p}% of a lap around the Earth.`,durH:n=>`${n} ${P(n,'hour','hours')}`,durM:n=>`${n} minutes`,seqWait:'Making the images…',seqHintShare:n=>`${n} images, one per screen. Tap Share all and pick Instagram › Stories (or save them and select all ${n} in Stories). Tap one to share just that one.`,seqHintDl:n=>`${n} images, one per screen. Download all as .zip, or tap one to save it. In Instagram Stories you can select several photos at once.`,pkB:'Don’t know the airport code? Pick a city',pkTitle:'Find an airport',pkPh:'City, airport or country: Lisbon, Heathrow, Japan…',done:'Done',pkHint:'Click a result to add it to the route. You can add several in a row.',pkNone:'Nothing found. Try another spelling or the country name.',pkAdded:(c,n)=>`Added ${c} (${n}). Search the next stop, or press Done.`,dlFail:c=>`The download didn’t go through (${c}).`,openFile:'Open file to save',openHint:'It opens in a new tab: save it from there (right-click › Save as, or Share › Save on a phone).',saveVid:'Save video',vidReady:'Video ready. Save it or share it below.',shareK:'Share',shareMore:'More…',saved:'Downloaded',shareText:(k,c,y)=>`${y?`My ${y}`:'My travels'} by air: ${k} km and ${c} ${P(c,'country','countries')}. Make yours at https://travel.spoolnet.dev`,waHint:'The file was downloaded: attach it in the WhatsApp chat that just opened.',igHint:'The file was downloaded. On your phone, open Instagram › Story or Post › pick it from your gallery. Instagram doesn’t accept posts straight from websites.',again:'Generate again',rate:'Too many requests right now; try again in a minute.',insErr:'Couldn’t generate right now.',loadErr:m=>`Couldn’t load the map data (${m}). Reload the page.`,
  promptLang:'in US English',cityLang:'English',
  cont:{SA:'South America',NA:'North America',EU:'Europe',AF:'Africa',AS:'Asia',OC:'Oceania',AN:'Antarctica'},
  presets:[['European summer','GRU > LIS > MAD > BCN > CDG > AMS > GRU'],['Around the world','JFK > LAX > HND > SIN > DXB > IST > JFK'],['Brazil end to end','POA > FLN > GRU > CNF > SSA > REC > FOR > MAO'],['By city name','New York > London > Paris > Rome > Cairo > Cape Town']],
@@ -256,7 +257,7 @@ pt:{tripName:'Nome da viagem',year:'Ano',saved:'Viagens salvas',route:'Rota',rou
  yyAll:'a vida toda',yyTrip:'esta viagem',k1All:'Sua vida em viagens',k1Year:y=>`Seu ${y} em viagens`,k1Trip:'Sua viagem',m1:(n,f)=>`${n} ${P(n,'viagem','viagens')},<br>${f} ${P(f,'voo','voos')}.`,
  youFlew:'Você voou',s2:(a,b)=>`Dá ${a} voltas na Terra, ou ${b}% do caminho até a Lua.`,airT:'Tempo no ar',s3:(d,f)=>`São ${d} dias inteiros dentro de um avião. Uns ${f} filmes de duas horas.`,
  ctryK:'Países',s4:(p,n)=>`${p}% dos 195 países do mundo, em ${n} ${P(n,'continente','continentes')}.`,homeK:'Seu aeroporto casa',s5:(c,n)=>`${c}: você passou por lá ${n} ${P(n,'vez','vezes')}.`,
- longK:'O voo mais longo',s6:(k,a,b,h)=>`${k} km entre ${a} e ${b}, umas ${h} horas sentado.`,farK:'O mais longe de casa',s7:(k,c)=>`${k} km de ${c}`,
+ longK:'O voo mais longo',s6:(k,a,b,d)=>`${k} km entre ${a} e ${b}, cerca de ${d} sentado.`,farK:'O mais longe de casa',s7:(k,c)=>`${k} km de ${c}`,
  achK:'Conquistas',none:'Nenhuma ainda. Bora viajar.',more:n=>`+${n} conquistas`,readyK:'Pronto pra postar',readyM:'Seu recap em vídeo e imagem.',genVid:'Gerar vídeo',saveImg:'Salvar imagem',
  vidNote:d=>`Vídeo de ${d}s em 1080×1920, gerado no seu aparelho.`,storyAlt:'Imagem do Wrapped em formato de story',
  stTitleAll:'Minhas viagens',stTitleYear:y=>`Meu ${y}`,stTitleTrip:'Minha viagem',inFlights:'em voos',stTrips:n=>P(n,'viagem','viagens'),stCountries:n=>P(n,'país','países'),stConts:'continentes',inAir:'no ar',
@@ -264,7 +265,7 @@ pt:{tripName:'Nome da viagem',year:'Ano',saved:'Viagens salvas',route:'Rota',rou
  vidSaved:'Vídeo salvo',fileSaved:'Arquivo salvo',imgSaved:'Imagem salva',bkSaved:'Backup salvo',dlErr:'Não deu pra baixar aqui',imported:n=>`${n} ${P(n,'viagem importada','viagens importadas')}`,badBk:'Esse arquivo não parece um backup do travel',
  lifetime:'Lifetime',recapY:y=>`Recap ${y}`,untitled:'Sem nome',remove:n=>`Remover ${n}`,newTrip:'+ Nova viagem',newTripName:'Nova viagem',lifeTitle:'Lifetime recap',yearTitle:y=>`Recap de ${y}`,
  removed:n=>`“${n}” removida`,undo:'Desfazer',myTrip:'Minha viagem',around:p=>`${p}% da volta ao mundo`,cLegs:'trechos',cCountries:'países',cConts:'continentes',cFlight:'de voo',
- thinking:'Pensando…',seqB:'Sequência de stories (9 imagens)',seqH:'Sequência de stories',seqShare:'Compartilhar todas',seqZip:'Baixar todas (.zip)',seqWait:'Gerando as imagens…',seqHintShare:n=>`${n} imagens, uma por tela. Toque em Compartilhar todas e escolha Instagram › Stories (ou salve e selecione as ${n} nos Stories). Toque numa para compartilhar só ela.`,seqHintDl:n=>`${n} imagens, uma por tela. Baixe todas em .zip ou toque numa para salvar. Nos Stories do Instagram dá pra selecionar várias fotos de uma vez.`,pkB:'Não sabe o código do aeroporto? Escolha a cidade',pkTitle:'Buscar aeroporto',pkPh:'Cidade, aeroporto ou país: Lisboa, Heathrow, Japão…',done:'Pronto',pkHint:'Clique num resultado para adicionar à rota. Dá pra adicionar vários seguidos.',pkNone:'Nada encontrado. Tente outra grafia ou o nome do país.',pkAdded:(c,n)=>`${c} (${n}) adicionado. Busque a próxima parada ou clique em Pronto.`,dlFail:c=>`O download não foi (${c}).`,openFile:'Abrir arquivo para salvar',openHint:'Abre numa nova aba: salve por lá (botão direito › Salvar como, ou Compartilhar › Salvar no celular).',saveVid:'Salvar vídeo',vidReady:'Vídeo pronto. Salve ou compartilhe aqui embaixo.',shareK:'Compartilhar',shareMore:'Mais…',saved:'Baixado',shareText:(k,c,y)=>`${y?`Meu ${y}`:'Minhas viagens'} em voos: ${k} km e ${c} ${P(c,'país','países')}. Faça o seu em https://travel.spoolnet.dev`,waHint:'O arquivo foi baixado: anexe na conversa do WhatsApp que abriu.',igHint:'O arquivo foi baixado. No celular, abra o Instagram › Story ou Post › escolha na galeria. O Instagram não aceita posts direto de sites.',again:'Gerar de novo',rate:'Muitos pedidos agora; tente de novo em um minuto.',insErr:'Não foi possível gerar agora.',loadErr:m=>`Não consegui carregar os dados do mapa (${m}). Recarregue a página.`,
+ thinking:'Pensando…',seqB:n=>`Postar como ${n} Stories`,seqH:'Postar como Stories',seqShare:'Compartilhar todas de uma vez',seqZip:'Baixar todas (.zip)',seqStepShare:(i,n)=>`Compartilhar story ${i} de ${n}`,seqStepSave:(i,n)=>`Salvar story ${i} de ${n}`,seqAllDone:'Tudo pronto ✓',seqHintStep:n=>`Toque no botão, escolha Instagram › Story e publique. Volte e toque de novo para a próxima. Ou toque numa imagem para mandar só ela.`,seqHintSave:n=>`Salva uma imagem por toque. Depois, nos Stories do Instagram, abra a galeria e selecione as ${n} de uma vez.`,s3b:m=>`Uns ${m} ${P(m,'episódio','episódios')} de sitcom.`,s2b:p=>`Dá ${p}% de uma volta na Terra.`,durH:n=>`${n} ${P(n,'hora','horas')}`,durM:n=>`${n} minutos`,seqWait:'Gerando as imagens…',seqHintShare:n=>`${n} imagens, uma por tela. Toque em Compartilhar todas e escolha Instagram › Stories (ou salve e selecione as ${n} nos Stories). Toque numa para compartilhar só ela.`,seqHintDl:n=>`${n} imagens, uma por tela. Baixe todas em .zip ou toque numa para salvar. Nos Stories do Instagram dá pra selecionar várias fotos de uma vez.`,pkB:'Não sabe o código do aeroporto? Escolha a cidade',pkTitle:'Buscar aeroporto',pkPh:'Cidade, aeroporto ou país: Lisboa, Heathrow, Japão…',done:'Pronto',pkHint:'Clique num resultado para adicionar à rota. Dá pra adicionar vários seguidos.',pkNone:'Nada encontrado. Tente outra grafia ou o nome do país.',pkAdded:(c,n)=>`${c} (${n}) adicionado. Busque a próxima parada ou clique em Pronto.`,dlFail:c=>`O download não foi (${c}).`,openFile:'Abrir arquivo para salvar',openHint:'Abre numa nova aba: salve por lá (botão direito › Salvar como, ou Compartilhar › Salvar no celular).',saveVid:'Salvar vídeo',vidReady:'Vídeo pronto. Salve ou compartilhe aqui embaixo.',shareK:'Compartilhar',shareMore:'Mais…',saved:'Baixado',shareText:(k,c,y)=>`${y?`Meu ${y}`:'Minhas viagens'} em voos: ${k} km e ${c} ${P(c,'país','países')}. Faça o seu em https://travel.spoolnet.dev`,waHint:'O arquivo foi baixado: anexe na conversa do WhatsApp que abriu.',igHint:'O arquivo foi baixado. No celular, abra o Instagram › Story ou Post › escolha na galeria. O Instagram não aceita posts direto de sites.',again:'Gerar de novo',rate:'Muitos pedidos agora; tente de novo em um minuto.',insErr:'Não foi possível gerar agora.',loadErr:m=>`Não consegui carregar os dados do mapa (${m}). Recarregue a página.`,
  promptLang:'em português do Brasil',cityLang:'português',
  cont:{SA:'América do Sul',NA:'América do Norte',EU:'Europa',AF:'África',AS:'Ásia',OC:'Oceania',AN:'Antártida'},
  presets:[['Europa de verão','GRU > LIS > MAD > BCN > CDG > AMS > GRU'],['Volta ao mundo','GRU > JFK > LAX > HND > SIN > DXB > IST > GRU'],['Brasil de ponta a ponta','POA > FLN > GRU > CNF > SSA > REC > FOR > MAO'],['Por cidades','São Paulo > Buenos Aires > Santiago > Lima > Bogotá > Cidade do México']],
@@ -462,25 +463,34 @@ function renderAch(){const A=achieve(trip),n=A.filter(a=>a.on).length;trip.ach=A
 const DARK={bg:'#07130d',ink:'#e7f2ec',mut:'#88a597',dot:'#1d3a2a',acc:'#2fd68b',band:'#0f6e43',mist:'#0c2218'};
 const withPal=(P,fn)=>{const o=C;C=P;try{return fn()}finally{C=o}};
 let wrI=0,wrN=0,story=null;
-function scopeLabel(){return yearSel==='all'?'todas as suas viagens':yearSel?String(yearSel):'esta viagem'}
-function wrapped(){const T=trip;if(!T?.legs.length)return;const A=T.ach||achieve(T),on=A.filter(a=>a.on),H=T.hub,lo=T.legs.reduce((a,b)=>b.km>a.km?b:a);
-  const far=H?T.stops.reduce((a,b)=>hav(H,b)>hav(H,a)?b:a):null,fk=far?hav(H,far):0,yy=yearSel==='all'?t('yyAll'):yearSel?String(yearSel):t('yyTrip');
+function wrapInfo(T){const A=T.ach||achieve(T),on=A.filter(a=>a.on),showHome=T.hubN>=2,H=showHome?T.hub:T.legs[0].a,lo=T.legs.reduce((a,b)=>b.km>a.km?b:a);
+  const far=T.stops.reduce((a,b)=>hav(H,b)>hav(H,a)?b:a),fk=hav(H,far);return {A,on,showHome,H,lo,far,fk}}
+const kmTxt=T=>T.km>=40075?t('s2',nf1.format(T.km/40075),nf1.format(T.km/384400*100)):t('s2b',nf1.format(Math.max(.1,T.km/40075*100)));
+const durTxt=h=>h>=1?t('durH',Math.round(h)):t('durM',Math.max(5,Math.round(h*60/5)*5));
+const pairTxt=l=>l.a.city===l.b.city?[l.a.code||l.a.city,l.b.code||l.b.city]:[l.a.city,l.b.city];
+const hoursTxt=T=>T.h>=24?t('s3',nf1.format(T.h/24),nf.format(T.h/2)):t('s3b',Math.max(1,Math.round(T.h*60/22))) ;
+let wrUrls=[];
+function wrapped(keep){const T=trip;if(!T?.legs.length)return;const {A,on,showHome,H,lo,far,fk}=wrapInfo(T);
+  wrUrls.forEach(u=>URL.revokeObjectURL(u));wrUrls=[];
+  const yy=yearSel==='all'?t('yyAll'):yearSel?String(yearSel):t('yyTrip');
   const S=[
    ['d',`<p class="kick">${yearSel==='all'?t('k1All'):yearSel?t('k1Year',esc(yy)):t('k1Trip')}</p><p class="mid">${t('m1',T.count||1,T.legs.length)}</p><div class="wmap"><canvas id="wrMap"></canvas></div>`],
-   ['g',`<p class="kick">${t('youFlew')}</p><p class="big">${nf.format(T.km)}<span style="font-size:.35em"> km</span></p><p class="sub">${t('s2',nf1.format(T.km/40075),nf1.format(T.km/384400*100))}</p>`],
-   ['w',`<p class="kick">${t('airT')}</p><p class="big">${nf.format(T.h)} h</p><p class="sub">${t('s3',nf1.format(T.h/24),nf.format(T.h/2))}</p>`],
+   ['g',`<p class="kick">${t('youFlew')}</p><p class="big">${nf.format(T.km)}<span style="font-size:.35em"> km</span></p><p class="sub">${esc(kmTxt(T))}</p>`],
+   ['w',`<p class="kick">${t('airT')}</p><p class="big">${nf.format(T.h)} h</p><p class="sub">${hoursTxt(T)}</p>`],
    ['d',`<p class="kick">${t('ctryK')}</p><p class="big">${T.isos.length}</p><p class="sub">${t('s4',nf1.format(T.isos.length/195*100),T.conts.length)}</p><div class="wchips">${T.isos.map(i=>`<span>${esc(cname(i))}</span>`).join('')}</div>`],
-   ['g',`<p class="kick">${t('homeK')}</p><p class="big">${esc(H?.code||H?.city||'')}</p><p class="sub">${t('s5',esc(H?.city||''),T.hubN)}</p>`],
-   ['w',`<p class="kick">${t('longK')}</p><p class="mid">${esc(lo.a.code||lo.a.city)} → ${esc(lo.b.code||lo.b.city)}</p><p class="sub">${t('s6',nf.format(lo.km),esc(lo.a.city),esc(lo.b.city),nf.format(lo.h))}</p>`],
+   showHome&&['g',`<p class="kick">${t('homeK')}</p><p class="big">${esc(H?.code||H?.city||'')}</p><p class="sub">${t('s5',esc(H?.city||''),T.hubN)}</p>`],
+   ['w',`<p class="kick">${t('longK')}</p><p class="mid">${esc(lo.a.code||lo.a.city)} → ${esc(lo.b.code||lo.b.city)}</p><p class="sub">${esc(t('s6',nf.format(lo.km),...pairTxt(lo),durTxt(lo.h)))}</p>`],
    ['d',`<p class="kick">${t('farK')}</p><p class="mid">${esc(far?.city||'')}</p><p class="sub">${t('s7',nf.format(fk),esc(H?.city||''))}${far?.iso?' · '+esc(cname(far.iso)):''}</p>`],
    ['g',`<p class="kick">${t('achK')}</p><p class="big">${on.length}<span style="font-size:.4em">/${A.length}</span></p><div class="wach">${on.slice(0,8).map(a=>`<span>${badge(a.g,true,'rgba(255,255,255,.22)')}${esc(a.n)}</span>`).join('')||`<span>${t('none')}</span>`}${on.length>8?`<span>${t('more',on.length-8)}</span>`:''}</div>`],
-   ['d',`<div class="wfin"><div><p class="kick">${t('readyK')}</p><p class="mid" style="font-size:clamp(34px,5vw,64px)">${t('readyM')}</p><div class="wbtn"><button class="pri" id="wrVid">${t('genVid')}</button><button id="wrSave">${t('saveImg')}</button></div>
-<p class="small" id="wrNote" style="opacity:.75;margin-top:12px">${t('vidNote',DUR)}</p>
-<p class="kick" style="margin-top:26px">${t('shareK')}</p><div class="wbtn wsh"><button id="shWa" class="wa">${WA_ICON}WhatsApp</button><button id="shIg" class="ig">${IG_ICON}Instagram</button><button id="shMore" hidden>${t('shareMore')}</button></div><div class="wbtn"><button id="seqB" class="seq">${t('seqB')}</button></div><p class="small" id="shNote" style="opacity:.75;margin-top:10px"></p></div>
-<div class="wprev"><img id="wrImg" alt="${t('storyAlt')}"><video id="wrVidEl" muted loop playsinline hidden></video></div></div>`]];
-  wrN=S.length;$('#wrs').innerHTML=S.map(([c,h],i)=>`<section class="sl ${c}${i===S.length-1?' fin':''}"><div class="in">${h}</div></section>`).join('');
+   ['d',`<div class="wfin"><div><p class="kick">${t('readyK')}</p><p class="mid" style="font-size:clamp(30px,5vw,64px)">${t('readyM')}</p>
+<div class="wbtn"><button id="seqB" class="seq pri">${IG_ICON}${t('seqB',S_N(T))}</button></div>
+<div class="wbtn wsh"><button id="shWa" class="wa">${WA_ICON}WhatsApp</button><button id="shIg" class="ig">${IG_ICON}Instagram</button><button id="shMore" hidden>${t('shareMore')}</button></div><p class="small" id="shNote" style="opacity:.75;margin-top:10px"></p>
+<div class="wbtn"><button id="wrVid">${t('genVid')}</button><button id="wrSave">${t('saveImg')}</button></div>
+<p class="small" id="wrNote" style="opacity:.75;margin-top:12px">${t('vidNote',DUR)}</p></div>
+<div class="wprev"><img id="wrImg" alt="${t('storyAlt')}"><video id="wrVidEl" muted loop playsinline hidden></video></div></div>`]].filter(Boolean);
+  const keepI=keep?wrI:0;wrN=S.length;$('#wrs').innerHTML=S.map(([c,h],i)=>`<section class="sl ${c}${i===S.length-1?' fin':''}"><div class="in">${h}</div></section>`).join('');
   $('#wrbar').innerHTML=S.map(()=>'<i></i>').join('');$('#wrL').textContent=`Wrapped · ${yy}`;
-  $('#wr').hidden=false;document.body.style.overflow='hidden';$('#wrs').scrollLeft=0;wrGo(0,true);$('#wrX').focus();
+  $('#wr').hidden=false;document.body.style.overflow='hidden';setInert(true);wrGo(keepI,true);if(!keep)$('#wrX').focus();
   requestAnimationFrame(()=>{const cv2=$('#wrMap');if(!cv2)return;const W=cv2.clientWidth,Hh=cv2.clientHeight,dpr=Math.min(2,devicePixelRatio||1);cv2.width=W*dpr;cv2.height=Hh*dpr;
     withPal(DARK,()=>{const p=proj(W,Hh,16,view,16),c=cv2.getContext('2d');c.drawImage(dotLayer(W,Hh,p,dpr,Math.max(4.5,Math.min(8,W/140))),0,0);c.setTransform(dpr,0,0,dpr,0,0);scene(c,W,Hh,p,1,{})})});
   storyBlob=null;vidBlob=null;
@@ -489,7 +499,7 @@ function wrapped(){const T=trip;if(!T?.legs.length)return;const A=T.ach||achieve
   $('#wrSave').onclick=async()=>{const b=storyBlob||await new Promise(r=>(story||storyCard()).toBlob(r,'image/png'));saveFile(b,base+'.png',t('imgSaved'),story)};
   $('#wrVid').onclick=async e=>{const btn=e.currentTarget;if(vidBlob){saveFile(vidBlob,base+'.'+vidExt,t('vidSaved'));return}
     const b=await makeVideo(btn);if(!b)return;vidBlob=b;btn.textContent=t('saveVid');$('#wrNote').textContent=t('vidReady');
-    const v=$('#wrVidEl');v.src=URL.createObjectURL(b);v.hidden=false;$('#wrImg').hidden=true;v.play().catch(()=>{})};
+    const v=$('#wrVidEl');v.src=URL.createObjectURL(b);wrUrls.push(v.src);v.hidden=false;$('#wrImg').hidden=true;v.play().catch(()=>{})};
   const media=()=>vidBlob?new File([vidBlob],base+'.'+vidExt,{type:vidBlob.type}):storyBlob?new File([storyBlob],base+'.png',{type:'image/png'}):null;
   const msg=t('shareText',nf.format(T.km),T.isos.length,yearSel&&yearSel!=='all'?yearSel:'');
   const tryShare=async()=>{const f=media();if(!f||!canShareFile(f))return false;try{await navigator.share({files:[f],text:msg});return true}catch(err){return err?.name==='AbortError'}};
@@ -498,30 +508,34 @@ function wrapped(){const T=trip;if(!T?.legs.length)return;const A=T.ach||achieve
   const probe=new File([new Blob(['x'],{type:'image/png'})],'x.png',{type:'image/png'});if(canShareFile(probe)){$('#shMore').hidden=false;$('#shMore').onclick=tryShare}
   $('#seqB').onclick=openSeq}
 function wrGo(i,inst){wrI=Math.max(0,Math.min(wrN-1,i));const s=$('#wrs');s.scrollTo({left:wrI*s.clientWidth,behavior:inst||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  [...$('#wrbar').children].forEach((b,k)=>b.classList.toggle('on',k<=wrI));wrTone();$('#wrP').disabled=wrI===0;$('#wrN').textContent=wrI===wrN-1?t('close'):t('next')}
+  [...$('#wrbar').children].forEach((b,k)=>b.classList.toggle('on',k<=wrI));wrTone();$('#wr').classList.toggle('atfin',wrI===wrN-1);$('#wrP').disabled=wrI===0;$('#wrN').textContent=wrI===wrN-1?t('close'):t('next')}
 function wrTone(){$('#wr').classList.toggle('lt',!!$('#wrs').children[wrI]?.classList.contains('w'))}
-function wrClose(){$('#wr').hidden=true;document.body.style.overflow='';$('#wrB').focus()}
+function wrClose(){$('#wrVidEl')?.pause();$('#wr').hidden=true;document.body.style.overflow='';setInert(false);$('#wrB').focus()}
+function setInert(on){for(const el of document.body.children){if(el.id==='wr'||el.tagName==='DIALOG'||el.tagName==='SCRIPT'||el.classList.contains('toast'))continue;if(on)el.setAttribute('inert','');else el.removeAttribute('inert')}}
+new ResizeObserver(()=>{if(!$('#wr').hidden)wrGo(wrI,true)}).observe($('#wrs'));
+// tocar nas laterais navega, como nos Stories
+$('#wrs').addEventListener('click',e=>{if(e.target.closest('button,a,input,video,img,.wchips,.wach,canvas'))return;const r=$('#wrs').getBoundingClientRect();if(e.clientX<r.left+r.width*.3)wrGo(wrI-1);else wrGo(wrI+1)});
 // Story 1080x1920. O desenhador recebe t em segundos (0..DUR); t=DUR é a imagem final
 const DUR=14,FPS=30;
 function storyMaker(){const T=trip,A=T.ach||achieve(T),on=A.filter(a=>a.on);return withPal({...DARK},()=>{
   const P={...C},W=1080,H=1920,MY=410,MH=680,p=proj(W,MH,70,view,70),dots=dotLayer(W,MH,p,1,11);
   const yy=yearSel==='all'?'lifetime':yearSel?String(yearSel):($('#name').value||t('yyTrip'));
-  const title=yearSel==='all'?t('stTitleAll'):yearSel?t('stTitleYear',yearSel):($('#name').value||t('stTitleTrip')).slice(0,16);
+  const title=yearSel==='all'?t('stTitleAll'):yearSel?t('stTitleYear',yearSel):($('#name').value||t('stTitleTrip')).slice(0,40);
   const ez=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3),seg=(t,a,b)=>ez((t-a)/(b-a));
   const per=T.legs.map(l=>Math.min(1600,500+l.km*.08)),tot=per.reduce((x,y)=>x+y,0)||1,kmAt=f=>{let r=f*tot,k=0;T.legs.forEach((l,i)=>{const g=Math.max(0,Math.min(1,r/per[i]));r-=per[i];k+=l.km*g});return k};
-  const inF=t('inFlights'),stats=[[T.count||1,t('stTrips',T.count||1),''],[T.isos.length,t('stCountries',T.isos.length),''],[T.conts.length,t('stConts'),''],[Math.round(T.h),t('inAir'),'h']],achL=t('stAch','#',A.length);
+  const inF=t('inFlights'),stats=[[T.count||1,t('stTrips',T.count||1),''],[T.isos.length,t('stCountries',T.isos.length),''],[T.conts.length,t('fConts',T.conts.length),''],[T.h<1?'<1':Math.round(T.h),t('inAir'),'h']],achL=t('stAch','#',A.length);
   return (c,t)=>withPal(P,()=>{
     c.globalAlpha=1;c.fillStyle=C.bg;c.fillRect(0,0,W,H);c.textBaseline='alphabetic';
     const a1=seg(t,0,.8),a2=seg(t,.5,1.4);
     c.globalAlpha=a1;brandLine(c,72,96,4,C.ink,C.mut,C.acc);c.fillStyle=C.mut;c.font='500 32px Inter, sans-serif';c.fillText(`wrapped · ${yy}`,72,160);
-    c.globalAlpha=a2;c.fillStyle=C.ink;c.font='600 104px "Space Grotesk", sans-serif';c.fillText(title,72,272+(1-a2)*30);c.fillStyle=C.acc;c.fillText(inF,72,384+(1-a2)*30);
+    c.globalAlpha=a2;c.fillStyle=C.ink;const tz=fitF(c,title,936,104,'"Space Grotesk", sans-serif');c.font=`600 ${tz}px "Space Grotesk", sans-serif`;c.fillText(title,72,272+(1-a2)*30);c.font='600 104px "Space Grotesk", sans-serif';c.fillStyle=C.acc;c.fillText(inF,72,384+(1-a2)*30);
     const am=seg(t,1,2);c.globalAlpha=am;c.save();c.translate(0,MY);c.drawImage(dots,0,0);c.globalAlpha=1;
     const pr=t>=DUR?1:Math.max(0,Math.min(1,(t-1.6)/5));if(pr>0)scene(c,W,MH,p,pr,{lw:3.4,fs:22});c.restore();
     const ab=seg(t,1.4,2.2);c.fillStyle=C.band;c.fillRect(0,1120,W*ab,250);
     if(ab>.6){c.fillStyle='#fff';c.font='600 156px "Space Grotesk", sans-serif';const kt=nf.format(t>=DUR?T.km:kmAt(pr));c.fillText(kt,72,1300);
       const kw=c.measureText(kt).width;c.font='600 56px "Space Grotesk", sans-serif';c.fillText('km',72+kw+16,1300)}
     stats.forEach(([v,l,u],i)=>{const k=seg(t,6.8+i*.35,7.8+i*.35);if(k<=0)return;const x=72+i*240;c.globalAlpha=k;
-      c.fillStyle=C.ink;c.font='600 76px "Space Grotesk", sans-serif';c.fillText(nf.format(Math.round(v*k))+u,x,1490+(1-k)*24);c.fillStyle=C.mut;c.font='500 30px Inter, sans-serif';c.fillText(l,x,1538+(1-k)*24)});
+      c.fillStyle=C.ink;c.font='600 76px "Space Grotesk", sans-serif';c.fillText((typeof v==='string'?v:nf.format(Math.round(v*k)))+u,x,1490+(1-k)*24);c.fillStyle=C.mut;c.font='500 30px Inter, sans-serif';c.fillText(l,x,1538+(1-k)*24)});
     const ac=seg(t,9.4,10.4);if(ac>0){c.globalAlpha=ac;c.fillStyle=C.dot;c.fillRect(72,1600,(W-144)*ac,2);
       c.fillStyle=C.ink;c.font='600 40px "Space Grotesk", sans-serif';c.fillText(achL.replace('#',Math.round(on.length*ac)),72,1680);
       c.fillStyle=C.mut;c.font='500 28px Inter, sans-serif';let line='',y=1740;const shown=t>=DUR?8:Math.ceil(on.length*seg(t,9.8,11.6));
@@ -532,18 +546,18 @@ const PAL={d:{...DARK},g:{bg:'#00a862',ink:'#ffffff',mut:'rgba(255,255,255,.86)'
 function wrapT(c,txt,x,y,maxW,lh){const words=String(txt).split(/\s+/);let line='',n=0;for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>maxW&&line){c.fillText(line,x,y+n*lh);n++;line=w}else line=tt}if(line){c.fillText(line,x,y+n*lh);n++}return y+n*lh}
 function fitF(c,txt,maxW,size,fam){let z=size;do{c.font=`600 ${z}px ${fam}`;z-=6}while(c.measureText(txt).width>maxW&&z>40);return z+6}
 const plain=h=>String(h).replace(/<br>/g,'\n').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/<[^>]+>/g,'');
-function storySeq(){const T=trip,A=T.ach||achieve(T),on=A.filter(a=>a.on),H=T.hub,lo=T.legs.reduce((a,b)=>b.km>a.km?b:a),far=H?T.stops.reduce((a,b)=>hav(H,b)>hav(H,a)?b:a):null,fk=far?hav(H,far):0;
+function storySeq(){const T=trip,{A,on,showHome,H,lo,far,fk}=wrapInfo(T);
   const yy=yearSel==='all'?t('yyAll'):yearSel?String(yearSel):t('yyTrip'),W=1080,HH=1920,SG='"Space Grotesk", sans-serif',IN='Inter, sans-serif',X=84,MW=W-2*X;
   const k1=yearSel==='all'?t('k1All'):yearSel?t('k1Year',yy):t('k1Trip');
   const S=[
    ['d',k1,null,plain(t('m1',T.count||1,T.legs.length)),'map'],
-   ['g',t('youFlew'),nf.format(T.km)+' km',t('s2',nf1.format(T.km/40075),nf1.format(T.km/384400*100))],
-   ['w',t('airT'),nf.format(T.h)+' h',t('s3',nf1.format(T.h/24),nf.format(T.h/2))],
+   ['g',t('youFlew'),nf.format(T.km)+' km',kmTxt(T)],
+   ['w',t('airT'),nf.format(T.h)+' h',hoursTxt(T)],
    ['d',t('ctryK'),String(T.isos.length),t('s4',nf1.format(T.isos.length/195*100),T.conts.length),'chips'],
-   ['g',t('homeK'),H?.code||H?.city||'',plain(t('s5',H?.city||'',T.hubN))],
-   ['w',t('longK'),`${lo.a.code||lo.a.city} → ${lo.b.code||lo.b.city}`,t('s6',nf.format(lo.km),lo.a.city,lo.b.city,nf.format(lo.h))],
+   showHome&&['g',t('homeK'),H?.code||H?.city||'',plain(t('s5',H?.city||'',T.hubN))],
+   ['w',t('longK'),`${lo.a.code||lo.a.city} → ${lo.b.code||lo.b.city}`,t('s6',nf.format(lo.km),...pairTxt(lo),durTxt(lo.h))],
    ['d',t('farK'),far?.city||'',t('s7',nf.format(fk),H?.city||'')+(far?.iso?' · '+cname(far.iso):'')],
-   ['g',t('achK'),`${on.length}/${A.length}`,null,'ach']];
+   ['g',t('achK'),`${on.length}/${A.length}`,null,'ach']].filter(Boolean);
   const out=S.map(([tone,kick,big,sub,extra])=>withPal(PAL[tone],()=>{const o=document.createElement('canvas');o.width=W;o.height=HH;const c=o.getContext('2d');
     c.fillStyle=C.bg;c.fillRect(0,0,W,HH);c.textBaseline='alphabetic';brandLine(c,X,132,4,C.ink,C.mut,tone==='g'?'#ffffff':C.acc);
     c.fillStyle=C.mut;c.font=`500 32px ${IN}`;c.fillText(`wrapped · ${yy}`,X,196);
@@ -560,7 +574,9 @@ function storySeq(){const T=trip,A=T.ach||achieve(T),on=A.filter(a=>a.on),H=T.hu
       if(!on.length){c.fillStyle='#fff';c.font=`500 46px ${IN}`;wrapT(c,t('none'),X,y+40,MW,62)}}
     c.fillStyle=C.mut;c.font=`500 30px ${IN}`;c.fillText('travel.spoolnet.dev',X,HH-90);return o}));
   out.push(storyCard());return out}
-let seqFiles=null;
+let seqFiles=null,seqI=0,seqDone=new Set();
+const S_N=T=>(T.hubN>=2?9:8);
+const coarse=()=>matchMedia('(pointer:coarse)').matches;
 function zipStore(files){// ZIP sem compressão (PNG já é comprimido)
   const crcT=new Uint32Array(256).map((_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;return c>>>0});
   const crc=u=>{let c=~0;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return ~c>>>0};
@@ -574,13 +590,22 @@ function zipStore(files){// ZIP sem compressão (PNG já é comprimido)
 async function openSeq(){await document.fonts.ready;const base=`wrapped-${yearSel==='all'?'lifetime':yearSel||'trip'}`;$('#seqT').textContent=t('seqWait');$('#seqG').innerHTML='';$('#seqD').showModal();
   await new Promise(r=>setTimeout(r,30));const cvs=storySeq();
   const blobs=await Promise.all(cvs.map(o=>new Promise(r=>o.toBlob(r,'image/png'))));
-  seqFiles=blobs.map((b,i)=>new File([b],`${base}-${String(i+1).padStart(2,'0')}.png`,{type:'image/png'}));
+  document.querySelectorAll('#seqG img').forEach(i=>URL.revokeObjectURL(i.src));
+  seqFiles=blobs.map((b,i)=>new File([b],`${base}-${String(i+1).padStart(2,'0')}.png`,{type:'image/png'}));seqI=0;seqDone=new Set();
   $('#seqG').innerHTML=seqFiles.map((f,i)=>`<button data-k="${i}" aria-label="${i+1}"><img alt="" src="${URL.createObjectURL(f)}"><span>${i+1}</span></button>`).join('');
   const multi=canShareFile(seqFiles[0])&&(()=>{try{return navigator.canShare({files:seqFiles})}catch(e){return false}})();
-  $('#seqShare').hidden=!multi;$('#seqT').textContent=t(multi?'seqHintShare':'seqHintDl',seqFiles.length)}
-$('#seqShare').onclick=async()=>{try{await navigator.share({files:seqFiles,text:''})}catch(e){}};
+  $('#seqShare').hidden=!multi;$('#seqZip').classList.toggle('lnk',coarse());$('#seqT').textContent=t(canShareFile(seqFiles[0])?'seqHintStep':'seqHintSave',seqFiles.length);seqDraw();$('#seqStep').focus()}
+function seqDraw(){const n=seqFiles.length,sh=canShareFile(seqFiles[0]),b=$('#seqStep');b.disabled=false;
+  b.textContent=seqI>=n?t('seqAllDone'):t(sh?'seqStepShare':'seqStepSave',seqI+1,n);
+  document.querySelectorAll('#seqG button').forEach((x,i)=>{x.classList.toggle('done',seqDone.has(i));x.classList.toggle('cur',i===seqI)});
+  document.querySelector('#seqG .cur')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+async function seqPost(i){const f=seqFiles[i];if(!f)return;let ok=false;
+  if(canShareFile(f)){try{await navigator.share({files:[f]});ok=true}catch(err){if(err?.name==='AbortError')return}}
+  if(!ok)ok=await saveFile(f,f.name,t('saved'));if(ok){seqDone.add(i);if(i===seqI)seqI=Math.min(seqFiles.length,i+1)}seqDraw()}
+$('#seqStep').onclick=()=>{if(seqI>=seqFiles.length){$('#seqD').close();return}seqPost(seqI)};
+$('#seqShare').onclick=async()=>{try{await navigator.share({files:seqFiles,text:''});seqFiles.forEach((_,i)=>seqDone.add(i));seqI=seqFiles.length;seqDraw()}catch(e){}};
 $('#seqZip').onclick=async()=>{const files=await Promise.all(seqFiles.map(async f=>[f.name,new Uint8Array(await f.arrayBuffer())]));saveFile(zipStore(files),seqFiles[0].name.replace(/-01\.png$/,'-stories.zip'),t('saved'))};
-$('#seqG').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const f=seqFiles[+b.dataset.k];if(canShareFile(f)){try{await navigator.share({files:[f]});return}catch(err){if(err?.name==='AbortError')return}}saveFile(f,f.name,t('saved'))});
+$('#seqG').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)seqPost(+b.dataset.k)});
 $('#seqX').onclick=()=>$('#seqD').close();
 function storyCard(){const o=document.createElement('canvas');o.width=1080;o.height=1920;storyMaker()(o.getContext('2d'),DUR);return o}
 let vidBusy=false;
@@ -620,7 +645,7 @@ function showLink(url,blob,canvas){if(canvas)showImg(canvas);else showVid(blob);
 function showVid(blob){$('#dlgImg').hidden=true;let v=$('#dlgVid');if(!v){v=document.createElement('video');v.id='dlgVid';v.controls=true;v.playsInline=true;v.style.cssText='width:100%;max-height:70vh;border-radius:10px;display:block;background:#000';$('#dlg').prepend(v)}
   v.hidden=false;v.src=URL.createObjectURL(blob);$('#dlgT').textContent=t('vidHint');$('#dlg').showModal()}
 $('#wrB').onclick=wrapped;$('#wrX').onclick=wrClose;$('#wrP').onclick=()=>wrGo(wrI-1);$('#wrN').onclick=()=>wrI===wrN-1?wrClose():wrGo(wrI+1);
-$('#wrs').addEventListener('scroll',()=>{const s=$('#wrs'),i=Math.round(s.scrollLeft/s.clientWidth);if(i!==wrI){wrI=i;[...$('#wrbar').children].forEach((b,k)=>b.classList.toggle('on',k<=i));wrTone();$('#wrP').disabled=i===0;$('#wrN').textContent=i===wrN-1?t('close'):t('next')}},{passive:true});
+$('#wrs').addEventListener('scroll',()=>{const s=$('#wrs'),i=Math.round(s.scrollLeft/s.clientWidth);if(i!==wrI){wrI=i;[...$('#wrbar').children].forEach((b,k)=>b.classList.toggle('on',k<=i));wrTone();$('#wr').classList.toggle('atfin',i===wrN-1);$('#wrP').disabled=i===0;$('#wrN').textContent=i===wrN-1?t('close'):t('next')}},{passive:true});
 $('#wr').addEventListener('keydown',e=>{if(e.key==='Escape')wrClose();else if(e.key==='ArrowRight')wrGo(wrI+1);else if(e.key==='ArrowLeft')wrGo(wrI-1)});
 function yearTrips(y){return y==='all'?trips.slice():trips.filter(t=>(t.year||NOW_Y)==y)}
 const spanTxt=T=>T.span[0]===T.span[1]?`${T.span[0]}`:`${T.span[0]}–${T.span[1]}`;
@@ -698,7 +723,7 @@ const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const themeBtn=()=>{$('#theme').innerHTML=isDark()?`${SUN}<span>${t('light')}</span>`:`${MOON}<span>${t('dark')}</span>`};themeBtn();
 function setLang(l){if(!I18N[l]||l===lang&&document.documentElement.lang)return;lang=l;ls.set('recap.lang',l);PK=null;setNF();applyI18n();themeBtn();drawPresets();
   if(!FEAT.length)return;if(cur?.sample){cur.name=PRESETS()[0][0];cur.route=PRESETS()[0][1];if(!yearSel){$('#name').value=cur.name;$('#route').value=cur.route;fit()}}
-  if(yearSel)$('#name').value=yearSel==='all'?t('lifeTitle'):t('yearTitle',yearSel);syncMsg(lastSync);drawTrips();go(false)}
+  if(yearSel)$('#name').value=yearSel==='all'?t('lifeTitle'):t('yearTitle',yearSel);syncMsg(lastSync);drawTrips();go(false);if(!$('#wr').hidden)wrapped(true)}
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
 applyI18n();
 $('#theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;ls.set('recap.theme',t)};
@@ -718,7 +743,7 @@ function card(){
   c.fillStyle=C.band;c.fillRect(0,920,W,190);c.fillStyle='#fff';c.font='600 120px "Space Grotesk", sans-serif';const kt=nf.format(T.km);c.fillText(kt,64,1060);
   const kw=c.measureText(kt).width;c.font='600 46px "Space Grotesk", sans-serif';c.fillText('km',64+kw+14,1060);
   c.font='500 24px Inter, sans-serif';c.textAlign='right';c.fillText(t('around',nf1.format(T.km/40075*100)),W-64,1060);c.textAlign='left';
-  [yearSel?[T.count,t('stTrips',T.count)]:[T.legs.length,t('cLegs')],[T.isos.length,t('cCountries')],[T.conts.length,t('cConts')],[`${nf.format(T.h)}h`,t('cFlight')]].forEach(([v,l],i)=>{const x=64+i*240;
+  [yearSel?[T.count,t('stTrips',T.count)]:[T.legs.length,t('cLegs')],[T.isos.length,t('fCountries',T.isos.length)],[T.conts.length,t('fConts',T.conts.length)],[T.h<1?'<1h':`${nf.format(T.h)}h`,t('cFlight')]].forEach(([v,l],i)=>{const x=64+i*240;
     c.fillStyle=C.ink;c.font='600 56px "Space Grotesk", sans-serif';c.fillText(String(v),x,1210);c.fillStyle=C.mut;c.font='500 24px Inter, sans-serif';c.fillText(l,x,1248)});
   c.fillStyle=C.line||C.dot;c.fillRect(64,1280,W-128,2);c.fillStyle=C.mut;c.font='500 22px Inter, sans-serif';
   const cn=T.isos.map(i=>cname(i)).join(' · ');let s=cn;while(c.measureText(s).width>W-128&&s.length>4)s=s.slice(0,-2);c.fillText(s===cn?s:s+'…',64,1318);
