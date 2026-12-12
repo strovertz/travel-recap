@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -35,7 +35,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px
 </style><script>try{const t=JSON.parse(localStorage.getItem('recap.theme'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <style>
-.top{padding-bottom:12px}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.bar-r{display:flex;gap:8px}#wrB{border-radius:999px;min-height:40px;font-size:14px;font-weight:600;background:var(--acc);border-color:var(--acc);color:#fff}#theme{display:inline-flex;align-items:center;gap:8px;font-size:14px;border-radius:999px;min-height:40px}#theme svg{width:16px;height:16px}.hd{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.top{padding-bottom:12px}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.bar-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}.lang button{border:0;border-radius:0;min-height:44px;padding:0 18px;font:600 15px "Space Grotesk",sans-serif;letter-spacing:.03em;background:transparent;color:var(--ink)}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#wrB{border-radius:999px;min-height:40px;font-size:14px;font-weight:600;background:var(--acc);border-color:var(--acc);color:#fff}#theme{display:inline-flex;align-items:center;gap:8px;font-size:14px;border-radius:999px;min-height:40px}#theme svg{width:16px;height:16px}.hd{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mut);margin-bottom:8px}.brand .mk{width:32px;height:32px;color:var(--ink);flex:none}.brand b{color:var(--ink);font:600 17px "Space Grotesk",sans-serif;letter-spacing:-.01em}
 #name{font:600 clamp(32px,5vw,52px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);background:none;border:0;padding:0;width:100%;max-width:22ch;border-bottom:1px dashed transparent}
 #name:hover{border-bottom-color:var(--line)}#name[readonly]{border-bottom-color:transparent}
@@ -54,15 +54,15 @@ textarea{font:500 16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--mi
 @media(max-width:600px){.inp{grid-template-columns:1fr}}
 </style>
 <header class="band top"><div class="wrap">
-  <div class="bar"><div class="brand"><svg class="mk" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="13" y="0" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="11" y="4" width="1" height="1" fill="var(--acc)" opacity=".7"/><rect x="13" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1" fill="var(--acc)" opacity=".7"/><rect x="3" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1" fill="var(--acc)"/><rect x="6" y="7" width="1" height="1" fill="var(--acc)"/><rect x="9" y="7" width="1" height="1" fill="var(--acc)"/><rect x="10" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1" fill="var(--acc)"/><rect x="4" y="8" width="1" height="1" fill="var(--acc)"/><rect x="8" y="8" width="1" height="1" fill="var(--acc)"/><rect x="11" y="8" width="1" height="1" fill="var(--acc)"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1" fill="var(--acc)"/><rect x="7" y="9" width="1" height="1" fill="var(--acc)"/><rect x="10" y="9" width="1" height="1" fill="var(--acc)"/><rect x="11" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1" fill="var(--acc)"/><rect x="9" y="10" width="1" height="1" fill="var(--acc)"/><rect x="11" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1" fill="var(--acc)"/><rect x="8" y="11" width="1" height="1" fill="var(--acc)"/><rect x="11" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="4" y="12" width="1" height="1" fill="var(--acc)"/><rect x="7" y="12" width="1" height="1" fill="var(--acc)"/><rect x="11" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="3" y="13" width="1" height="1" fill="var(--acc)"/><rect x="6" y="13" width="1" height="1" fill="var(--acc)"/><rect x="10" y="13" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1" fill="var(--acc)"/><rect x="9" y="14" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/></svg><span><b>travel</b>.spoolnet.dev</span></div><div class="bar-r"><button id="wrB" type="button" hidden>Wrapped</button><button id="theme" type="button" aria-label="Alternar tema"></button></div></div>
-  <div class="hd"><input id="name" aria-label="Nome da viagem" value="Europa de verão" maxlength="60"><label class="yr" id="yrL">Ano <input id="year" type="number" min="1950" max="2100" inputmode="numeric"></label></div>
-  <div class="trips scroll" id="trips" aria-label="Viagens salvas"></div>
-  <div class="sync"><span id="syncS" role="status">Salvo neste navegador</span><button type="button" id="bkE">Exportar backup</button><label class="bk">Importar backup<input type="file" id="bkI" accept=".json,application/json" hidden></label></div>
+  <div class="bar"><div class="brand"><svg class="mk" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="13" y="0" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="11" y="4" width="1" height="1" fill="var(--acc)" opacity=".7"/><rect x="13" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1" fill="var(--acc)" opacity=".7"/><rect x="3" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1" fill="var(--acc)"/><rect x="6" y="7" width="1" height="1" fill="var(--acc)"/><rect x="9" y="7" width="1" height="1" fill="var(--acc)"/><rect x="10" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1" fill="var(--acc)"/><rect x="4" y="8" width="1" height="1" fill="var(--acc)"/><rect x="8" y="8" width="1" height="1" fill="var(--acc)"/><rect x="11" y="8" width="1" height="1" fill="var(--acc)"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1" fill="var(--acc)"/><rect x="7" y="9" width="1" height="1" fill="var(--acc)"/><rect x="10" y="9" width="1" height="1" fill="var(--acc)"/><rect x="11" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1" fill="var(--acc)"/><rect x="9" y="10" width="1" height="1" fill="var(--acc)"/><rect x="11" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1" fill="var(--acc)"/><rect x="8" y="11" width="1" height="1" fill="var(--acc)"/><rect x="11" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="4" y="12" width="1" height="1" fill="var(--acc)"/><rect x="7" y="12" width="1" height="1" fill="var(--acc)"/><rect x="11" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="3" y="13" width="1" height="1" fill="var(--acc)"/><rect x="6" y="13" width="1" height="1" fill="var(--acc)"/><rect x="10" y="13" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1" fill="var(--acc)"/><rect x="9" y="14" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/></svg><span><b>travel</b>.spoolnet.dev</span></div><div class="bar-r"><div class="lang" role="group" data-ia="lang" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN-US</button><button type="button" data-lang="pt" aria-pressed="false">PT-BR</button></div><button id="wrB" type="button" hidden>Wrapped</button><button id="theme" type="button" aria-label="Alternar tema"></button></div></div>
+  <div class="hd"><input id="name" data-ia="tripName" aria-label="Trip name" value="European summer" maxlength="60"><label class="yr" id="yrL"><span data-i="year">Year</span> <input id="year" type="number" min="1950" max="2100" inputmode="numeric"></label></div>
+  <div class="trips scroll" id="trips" data-ia="saved" aria-label="Saved trips"></div>
+  <div class="sync"><span id="syncS" role="status">Saved in this browser</span><button type="button" id="bkE" data-i="bkE">Export backup</button><label class="bk"><span data-i="bkI">Import backup</span><input type="file" id="bkI" accept=".json,application/json" hidden></label></div>
   <div id="editor"><form class="inp" id="form">
-    <textarea id="route" rows="1" aria-label="Rota" placeholder="GRU > LIS > MAD > CDG > GRU   ou   São Paulo > Lisboa > Paris"></textarea>
-    <button class="pri" type="submit">Traçar rota</button>
+    <textarea id="route" rows="1" data-ia="route" aria-label="Route" data-ip="routePh" placeholder="GRU > LIS > MAD > CDG > GRU   or   New York > London > Paris"></textarea>
+    <button class="pri" type="submit" data-i="draw">Draw route</button>
   </form>
-  <div class="ex"><span class="mut">Use &gt; entre paradas e uma linha nova para um trecho separado. Exemplos:</span><span id="presets" style="display:contents"></span></div>
+  <div class="ex"><span class="mut" data-i="hint">Use &gt; between stops and a new line for a separate leg. Examples:</span><span id="presets" style="display:contents"></span></div>
   <div id="msg" role="status"></div></div>
 </div></header>
 
@@ -75,12 +75,12 @@ textarea{font:500 16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--mi
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
 .cap{position:absolute;left:max(5vw,16px);bottom:6px;font-size:13px;color:var(--mut);background:var(--bg);padding:2px 8px 2px 0}
 </style>
-<section class="mapw" aria-label="Mapa da viagem">
-  <div class="fig" id="fig"><canvas id="map"></canvas><div id="load">Carregando mapa…</div></div>
+<section class="mapw" data-ia="mapA" aria-label="Trip map">
+  <div class="fig" id="fig"><canvas id="map"></canvas><div id="load">Loading map…</div></div>
   <div class="ctl">
-    <div class="seg" role="group" aria-label="Enquadramento"><button id="vRoute" aria-pressed="true">Rota</button><button id="vWorld" aria-pressed="false">Mundo</button></div>
-    <button id="replay" title="Animar de novo">Replay</button>
-    <button id="export">Exportar PNG</button>
+    <div class="seg" role="group" data-ia="frame" aria-label="Framing"><button id="vRoute" aria-pressed="true" data-i="vRoute">Route</button><button id="vWorld" aria-pressed="false" data-i="vWorld">World</button></div>
+    <button id="replay" data-it="replayT" title="Animate again">Replay</button>
+    <button id="export" data-i="exportPng">Export PNG</button>
   </div>
   <div class="cap" id="cap"></div>
 </section>
@@ -109,8 +109,8 @@ h2{font-size:22px;margin:0 0 12px}
 @media(max-width:860px){.two{grid-template-columns:1fr}}@media(max-width:600px){#legs tr>:first-child{display:none}}
 </style>
 <section class="band"><div class="wrap two">
-  <div><h2>Trechos</h2><table id="legs"><thead><tr><th>#</th><th>Trecho</th><th class="r">Distância</th><th class="r">Voo aprox.</th></tr></thead><tbody></tbody></table></div>
-  <div><h2>Países e continentes</h2><div id="ctry"></div></div>
+  <div><h2 data-i="legsH">Legs</h2><table id="legs"><thead><tr><th>#</th><th data-i="thLeg">Leg</th><th class="r" data-i="thDist">Distance</th><th class="r" data-i="thFlight">Flight (approx.)</th></tr></thead><tbody></tbody></table></div>
+  <div><h2 data-i="ctryH">Countries &amp; continents</h2><div id="ctry"></div></div>
 </div></section>
 
 <style>
@@ -131,20 +131,20 @@ dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(-
 .pb{height:4px;border-radius:2px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;background:var(--acc)}.pt{font-size:12px;color:var(--mut);margin-top:4px;font-variant-numeric:tabular-nums}
 .ok{font-size:12px;font-weight:600;color:var(--acc)}
 </style>
-<section class="band" id="achS"><div class="wrap"><div class="achh"><h2 id="achT">Conquistas</h2><span class="mut small" id="achSc"></span></div><div class="achg" id="ach"></div></div></section>
+<section class="band" id="achS"><div class="wrap"><div class="achh"><h2 id="achT">Achievements</h2><span class="mut small" id="achSc"></span></div><div class="achg" id="ach"></div></div></section>
 <style>
 #yearsS{border-top:1px solid var(--line)}.yrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;min-height:52px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;text-align:left;background:none}
 .yrow:hover .ybar i{filter:brightness(1.1)}.yrow b{font:600 20px "Space Grotesk",sans-serif}.ybar{height:12px;border-radius:6px;background:var(--mist);overflow:hidden}.ybar i{display:block;height:100%;background:var(--acc);border-radius:6px}
 .yrow span{font-size:14px;color:var(--mut);text-align:right;white-space:nowrap}.yrow span strong{color:var(--ink);font-weight:600}
 @media(max-width:600px){.yrow{grid-template-columns:52px minmax(0,1fr)}.yrow span{grid-column:2;text-align:left}}
 </style>
-<section class="band" id="yearsS" hidden><div class="wrap"><h2>Ano a ano</h2><div id="years"></div></div></section>
+<section class="band" id="yearsS" hidden><div class="wrap"><h2 data-i="yearsH">Year by year</h2><div id="years"></div></div></section>
 <section class="band ins" id="insS" hidden><div class="wrap">
-  <h2>Curiosidades da rota</h2>
-  <div class="insb"><button id="insBtn">Gerar com Claude</button><span class="small mut">Fatos rápidos sobre cada parada, escritos pelo Claude. Confira antes de postar.</span></div>
+  <h2 data-i="insH">Route trivia</h2>
+  <div class="insb"><button id="insBtn" data-i="insBtn">Generate with Claude</button><span class="small mut" data-i="insNote">Quick facts about each stop, written by Claude. Double-check before posting.</span></div>
   <div id="insOut"></div>
 </div></section>
-<footer class="band"><div class="wrap">Dados de aeroportos: OurAirports (domínio público). Mapa: Natural Earth via world-atlas. Distâncias em linha de grande círculo; horas de voo são estimativas (≈ 820 km/h + 25 min por trecho). Suas viagens ficam salvas só neste navegador.</div></footer>
+<footer class="band"><div class="wrap" data-i="foot">Airport data: OurAirports (public domain). Map: Natural Earth via world-atlas. Great-circle distances; flight hours are estimates (≈ 820 km/h + 25 min per leg).</div></footer>
 <style>
 .wr{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:#07130d;color:#e7f2ec;font-family:Inter,system-ui,sans-serif}
 .wr[hidden]{display:none!important}
@@ -169,12 +169,12 @@ dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(-
 .wrnav{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:2;pointer-events:none}
 @media(max-width:700px){.wfin{grid-template-columns:1fr}.wfin img{max-width:min(240px,100%);max-height:46vh;width:auto}.wach{grid-template-columns:1fr 1fr}.wach span{font-size:13px;padding:7px 8px}.wach svg{width:20px;height:20px}}
 </style>
-<div class="wr" id="wr" hidden role="dialog" aria-modal="true" aria-label="Wrapped de viagens">
-  <div class="wrtop"><div class="wrbar" id="wrbar"></div><div class="r"><span id="wrL"></span><button id="wrX">Fechar</button></div></div>
+<div class="wr" id="wr" hidden role="dialog" aria-modal="true" data-ia="wrA" aria-label="Travel Wrapped">
+  <div class="wrtop"><div class="wrbar" id="wrbar"></div><div class="r"><span id="wrL"></span><button id="wrX" data-i="close">Close</button></div></div>
   <div class="wrs" id="wrs" tabindex="-1"></div>
-  <div class="wrnav"><button id="wrP" aria-label="Tela anterior">Anterior</button><button id="wrN" aria-label="Próxima tela">Próximo</button></div>
+  <div class="wrnav"><button id="wrP" data-ia="prevA" aria-label="Previous screen" data-i="prev">Previous</button><button id="wrN" data-ia="nextA" aria-label="Next screen">Next</button></div>
 </div>
-<dialog id="dlg"><img id="dlgImg" alt="Recap exportado"><p class="small mut" id="dlgT">Toque e segure (ou clique com o botão direito) na imagem para salvar.</p><button id="dlgX">Fechar</button></dialog>
+<dialog id="dlg"><img id="dlgImg" data-ialt="dlgImg" alt="Exported recap"><p class="small mut" id="dlgT">Press and hold (or right-click) the image to save it.</p><button id="dlgX" data-i="close">Close</button></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
@@ -182,12 +182,88 @@ dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(-
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}), nf1=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-const CONT={SA:'América do Sul',NA:'América do Norte',EU:'Europa',AF:'África',AS:'Ásia',OC:'Oceania',AN:'Antártida'};
 const ALIAS={'sao paulo':'GRU','sp':'GRU','rio':'GIG','rio de janeiro':'GIG','nova york':'JFK','nova iorque':'JFK','new york':'JFK','londres':'LHR','london':'LHR','paris':'CDG','toquio':'HND','tokyo':'HND','milao':'MXP','milan':'MXP','roma':'FCO','rome':'FCO','buenos aires':'EZE','chicago':'ORD','washington':'IAD','moscou':'SVO','pequim':'PEK','xangai':'PVG','istambul':'IST','lisboa':'LIS','madri':'MAD','madrid':'MAD','munique':'MUC','veneza':'VCE','florenca':'FLR','cidade do mexico':'MEX','atenas':'ATH','amsterda':'AMS','amsterdam':'AMS','bruxelas':'BRU','genebra':'GVA','zurique':'ZRH','viena':'VIE','praga':'PRG','varsovia':'WAW','copenhague':'CPH','estocolmo':'ARN','berlim':'BER','edimburgo':'EDI','dublin':'DUB','cairo':'CAI','cidade do cabo':'CPT','nova delhi':'DEL','seul':'ICN','singapura':'SIN','bangkok':'BKK','bancoc':'BKK','dubai':'DXB','santiago':'SCL','lima':'LIM','bogota':'BOG','montevideu':'MVD','assuncao':'ASU','miami':'MIA','orlando':'MCO','los angeles':'LAX','sao francisco':'SFO','toronto':'YYZ','montreal':'YUL','sydney':'SYD','melbourne':'MEL','porto':'OPO','barcelona':'BCN','frankfurt':'FRA','doha':'DOH','joanesburgo':'JNB','marrakech':'RAK','havana':'HAV','cancun':'CUN','belo horizonte':'CNF','brasilia':'BSB','salvador':'SSA','recife':'REC','fortaleza':'FOR','manaus':'MAO','belem':'BEL','curitiba':'CWB','porto alegre':'POA','florianopolis':'FLN','natal':'NAT','foz do iguacu':'IGU','hong kong':'HKG','osaka':'KIX','kyoto':'KIX','bali':'DPS','nice':'NCE','napoles':'NAP','sevilha':'SVQ','bariloche':'BRC','cusco':'CUZ','caracas':'CCS','cidade do panama':'PTY','panama':'PTY','quito':'UIO','guayaquil':'GYE','la paz':'LPB','medellin':'MDE','cartagena':'CTG','punta cana':'PUJ','san juan':'SJU','mendoza':'MDZ','ushuaia':'USH','el calafate':'FTE','punta del este':'PDP','cuiaba':'CGB','joao pessoa':'JPA','maceio':'MCZ','sao luis':'SLZ','vitoria':'VIX','goiania':'GYN','aracaju':'AJU','teresina':'THE','porto seguro':'BPS','campinas':'VCP','tel aviv':'TLV','mumbai':'BOM','kuala lumpur':'KUL','jacarta':'CGK','manila':'MNL','taipei':'TPE','abu dhabi':'AUH','oslo':'OSL','helsinque':'HEL','reykjavik':'KEF','budapeste':'BUD','funchal':'FNC','tenerife':'TFS','mykonos':'JMK','santorini':'JTR','dubrovnik':'DBV','nairobi':'NBO','casablanca':'CMN','luanda':'LAD','zanzibar':'ZNZ','auckland':'AKL','honolulu':'HNL','atlanta':'ATL','dallas':'DFW','houston':'IAH','denver':'DEN','seattle':'SEA','boston':'BOS','las vegas':'LAS','nova orleans':'MSY','filadelfia':'PHL','vancouver':'YVR','londres heathrow':'LHR','cidade da guatemala':'GUA','san salvador':'SAL','montego bay':'MBJ','aruba':'AUA','curacao':'CUR','fernando de noronha':'FEN','santiago de compostela':'SCQ','tunis':'TUN','lagos':'LOS','acra':'ACC','maputo':'MPM','phuket':'HKT','hanoi':'HAN','ho chi minh':'SGN','delhi':'DEL','katmandu':'KTM','male':'MLE','maldivas':'MLE','mauricio':'MRU','seychelles':'SEZ'};
-const PRESETS=[['Europa de verão','GRU > LIS > MAD > BCN > CDG > AMS > GRU'],['Volta ao mundo','GRU > JFK > LAX > HND > SIN > DXB > IST > GRU'],['Brasil de ponta a ponta','POA > FLN > GRU > CNF > SSA > REC > FOR > MAO'],['Por cidades','São Paulo > Buenos Aires > Santiago > Lima > Bogotá > Cidade do México']];
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PRESETS=()=>t('presets');
+const P=(n,a,b)=>n===1?a:b;
+const I18N={
+en:{tripName:'Trip name',year:'Year',saved:'Saved trips',route:'Route',routePh:'GRU > LIS > MAD > CDG > GRU   or   New York > London > Paris',draw:'Draw route',
+ hint:'Use > between stops and a new line for a separate leg. Examples:',mapA:'Trip map',loading:'Loading map…',frame:'Framing',vRoute:'Route',vWorld:'World',replayT:'Animate again',exportPng:'Export PNG',
+ legsH:'Legs',thLeg:'Leg',thDist:'Distance',thFlight:'Flight (approx.)',ctryH:'Countries & continents',yearsH:'Year by year',insH:'Route trivia',insBtn:'Generate with Claude',
+ insNote:'Quick facts about each stop, written by Claude. Double-check before posting.',foot:'Airport data: OurAirports (public domain). Map: Natural Earth via world-atlas. Great-circle distances; flight hours are estimates (≈ 820 km/h + 25 min per leg).',
+ wrA:'Travel Wrapped',close:'Close',prev:'Previous',next:'Next',prevA:'Previous screen',nextA:'Next screen',dlgImg:'Exported recap',holdImg:'Press and hold (or right-click) the image to save it.',
+ vidHint:'If the download didn’t start, use the video menu (⋮) to save it.',dark:'Dark mode',light:'Light mode',lang:'Language',bkE:'Export backup',bkI:'Import backup',
+ sLocal:'Saved in this browser',sCloud:'Saved to your Claude account: shows up on any device',sErr:'Couldn’t save to your account right now; it’s saved in this browser',sLoad:'Loading your trips…',
+ world:(a,b)=>`${a}% of a trip around the world · ${b}% of the way to the Moon`,start:'Type a route to get started',
+ fLegs:'legs',fCities:'cities',fCountries:n=>P(n,'country','countries'),fConts:n=>P(n,'continent','continents'),fHours:'flight hours, approx.',fTrips:n=>P(n,'trip','trips'),fAvg:'avg km per leg',fStops:'airports/stops',fEarth:'times around Earth',
+ longest:'Longest:',shortest:'Shortest:',north:'Northernmost:',south:'Southernmost:',noLegs:'No legs yet. Use at least two stops, like GRU &gt; LIS.',noCtry:'Countries show up here.',
+ unk:'Couldn’t recognize:',useIata:'Use the IATA code (3 letters)',or:' or ',locate:'Locate with Claude',locating:'Locating…',locErr:'Couldn’t locate them right now.',
+ capYear:(n,s)=>`${n} ${P(n,'trip','trips')} from ${s} on one map`,capSample:'Preloaded example: swap the route above for yours.',
+ wrLife:'Wrapped lifetime',wrYear:y=>`Wrapped ${y}`,wrTrip:'Trip Wrapped',yrow:(n,c)=>`${n} ${P(n,'trip','trips')} · ${c} ${P(c,'country','countries')}`,
+ achT:(n,m)=>`Achievements · ${n} of ${m}`,scAll:'Counting all trips',scYear:y=>`Counting trips from ${y}`,scTrip:'Counting this trip only',unlocked:'Unlocked',tz:'time zones',
+ yyAll:'lifetime',yyTrip:'this trip',k1All:'Your life in travel',k1Year:y=>`Your ${y} in travel`,k1Trip:'Your trip',m1:(n,f)=>`${n} ${P(n,'trip','trips')},<br>${f} ${P(f,'flight','flights')}.`,
+ youFlew:'You flew',s2:(a,b)=>`That’s ${a} times around Earth, or ${b}% of the way to the Moon.`,airT:'Time in the air',s3:(d,f)=>`That’s ${d} full days on a plane. About ${f} two-hour movies.`,
+ ctryK:'Countries',s4:(p,n)=>`${p}% of the world’s 195 countries, across ${n} ${P(n,'continent','continents')}.`,homeK:'Your home airport',s5:(c,n)=>`${c}: you passed through ${n} ${P(n,'time','times')}.`,
+ longK:'Your longest flight',s6:(k,a,b,h)=>`${k} km between ${a} and ${b}, about ${h} hours in your seat.`,farK:'Farthest from home',s7:(k,c)=>`${k} km from ${c}`,
+ achK:'Achievements',none:'None yet. Time to travel.',more:n=>`+${n} achievements`,readyK:'Ready to post',readyM:'Your recap as video and image.',genVid:'Generate video',saveImg:'Save image',
+ vidNote:d=>`${d}s video in 1080×1920, made on your device.`,storyAlt:'Wrapped image in story format',
+ stTitleAll:'My travels',stTitleYear:y=>`My ${y}`,stTitleTrip:'My trip',inFlights:'by air',stTrips:n=>P(n,'trip','trips'),stCountries:n=>P(n,'country','countries'),stConts:'continents',inAir:'in the air',
+ stAch:(n,m)=>`${n}/${m} achievements`,genP:p=>`Generating video… ${p}%`,noVid:'This browser can’t make video. Try a recent Chrome, Edge or Safari.',vidErr:'Couldn’t make the video right now',
+ vidSaved:'Video saved',fileSaved:'File saved',imgSaved:'Image saved',bkSaved:'Backup saved',dlErr:'Couldn’t download here',imported:n=>`${n} ${P(n,'trip','trips')} imported`,badBk:'This file doesn’t look like a travel backup',
+ lifetime:'Lifetime',recapY:y=>`Recap ${y}`,untitled:'Untitled',remove:n=>`Remove ${n}`,newTrip:'+ New trip',newTripName:'New trip',lifeTitle:'Lifetime recap',yearTitle:y=>`Recap ${y}`,
+ removed:n=>`“${n}” removed`,undo:'Undo',myTrip:'My trip',around:p=>`${p}% of a trip around the world`,cLegs:'legs',cCountries:'countries',cConts:'continents',cFlight:'in flight',
+ thinking:'Thinking…',again:'Generate again',rate:'Too many requests right now; try again in a minute.',insErr:'Couldn’t generate right now.',loadErr:m=>`Couldn’t load the map data (${m}). Reload the page.`,
+ promptLang:'in US English',cityLang:'English',
+ cont:{SA:'South America',NA:'North America',EU:'Europe',AF:'Africa',AS:'Asia',OC:'Oceania',AN:'Antarctica'},
+ presets:[['European summer','GRU > LIS > MAD > BCN > CDG > AMS > GRU'],['Around the world','JFK > LAX > HND > SIN > DXB > IST > JFK'],['Brazil end to end','POA > FLN > GRU > CNF > SSA > REC > FOR > MAO'],['By city name','New York > London > Paris > Rome > Cairo > Cape Town']],
+ ach:[['Liftoff','Took your first flight'],['A thousand km','Flew 1,000 km'],['Around the world','Flew 40,075 km, Earth’s circumference'],['Twice around','Flew 80,150 km'],['Moonshot','Flew 384,400 km, the distance to the Moon'],
+  ['Ultra long haul','One flight over 12,000 km'],['Hop','One flight under 500 km'],['Frequent flyer','20 legs flown'],['Air marathon','50 legs flown'],['Home airport','Passed through the same airport 10 times'],
+  ['Passport stamp','Visited 2 countries'],['Collector','Visited 10 countries'],['Citizen of the world','Visited 25 countries'],['Explorer','Visited 50 countries'],
+  ['Two continents','Set foot on 2 continents'],['Four continents','Set foot on 4 continents'],['Every continent','All 6 inhabited continents'],
+  ['Equator','Crossed the Equator on a flight'],['Date line','Crossed the 180° meridian on a flight'],['Greenwich','Crossed the 0° meridian on a flight'],['Polar circle','Flew above 66.5° latitude'],
+  ['End of the world','A stop south of 50°S'],['Far north','A stop north of 60°N'],['Serial traveler','5 trips in the period'],['Jet lag','8 time zones between two stops']]},
+pt:{tripName:'Nome da viagem',year:'Ano',saved:'Viagens salvas',route:'Rota',routePh:'GRU > LIS > MAD > CDG > GRU   ou   São Paulo > Lisboa > Paris',draw:'Traçar rota',
+ hint:'Use > entre paradas e uma linha nova para um trecho separado. Exemplos:',mapA:'Mapa da viagem',loading:'Carregando mapa…',frame:'Enquadramento',vRoute:'Rota',vWorld:'Mundo',replayT:'Animar de novo',exportPng:'Exportar PNG',
+ legsH:'Trechos',thLeg:'Trecho',thDist:'Distância',thFlight:'Voo aprox.',ctryH:'Países e continentes',yearsH:'Ano a ano',insH:'Curiosidades da rota',insBtn:'Gerar com Claude',
+ insNote:'Fatos rápidos sobre cada parada, escritos pelo Claude. Confira antes de postar.',foot:'Dados de aeroportos: OurAirports (domínio público). Mapa: Natural Earth via world-atlas. Distâncias em linha de grande círculo; horas de voo são estimativas (≈ 820 km/h + 25 min por trecho).',
+ wrA:'Wrapped de viagens',close:'Fechar',prev:'Anterior',next:'Próximo',prevA:'Tela anterior',nextA:'Próxima tela',dlgImg:'Recap exportado',holdImg:'Toque e segure (ou clique com o botão direito) na imagem para salvar.',
+ vidHint:'Se o download não começou, use o menu do vídeo (⋮) para baixar.',dark:'Modo escuro',light:'Modo claro',lang:'Idioma',bkE:'Exportar backup',bkI:'Importar backup',
+ sLocal:'Salvo neste navegador',sCloud:'Salvo na sua conta Claude: aparece em qualquer aparelho',sErr:'Não consegui salvar na sua conta agora; ficou salvo neste navegador',sLoad:'Carregando suas viagens…',
+ world:(a,b)=>`${a}% de uma volta ao mundo · ${b}% do caminho até a Lua`,start:'Digite uma rota para começar',
+ fLegs:'trechos',fCities:'cidades',fCountries:n=>P(n,'país','países'),fConts:n=>P(n,'continente','continentes'),fHours:'de voo, aprox.',fTrips:n=>P(n,'viagem','viagens'),fAvg:'km por trecho, média',fStops:'aeroportos/paradas',fEarth:'a volta na Terra',
+ longest:'Mais longo:',shortest:'Mais curto:',north:'Ponto mais ao norte:',south:'Mais ao sul:',noLegs:'Nenhum trecho ainda. Use pelo menos duas paradas, como GRU &gt; LIS.',noCtry:'Os países aparecem aqui.',
+ unk:'Não reconheci:',useIata:'Use o código IATA (3 letras)',or:' ou ',locate:'Localizar com Claude',locating:'Localizando…',locErr:'Não deu para localizar agora.',
+ capYear:(n,s)=>`${n} ${P(n,'viagem','viagens')} de ${s} num mapa só`,capSample:'Exemplo pré-carregado: troque a rota acima pela sua.',
+ wrLife:'Wrapped lifetime',wrYear:y=>`Wrapped ${y}`,wrTrip:'Wrapped da viagem',yrow:(n,c)=>`${n} ${P(n,'viagem','viagens')} · ${c} ${P(c,'país','países')}`,
+ achT:(n,m)=>`Conquistas · ${n} de ${m}`,scAll:'Contando todas as viagens',scYear:y=>`Contando as viagens de ${y}`,scTrip:'Contando só esta viagem',unlocked:'Desbloqueada',tz:'fusos',
+ yyAll:'a vida toda',yyTrip:'esta viagem',k1All:'Sua vida em viagens',k1Year:y=>`Seu ${y} em viagens`,k1Trip:'Sua viagem',m1:(n,f)=>`${n} ${P(n,'viagem','viagens')},<br>${f} ${P(f,'voo','voos')}.`,
+ youFlew:'Você voou',s2:(a,b)=>`Dá ${a} voltas na Terra, ou ${b}% do caminho até a Lua.`,airT:'Tempo no ar',s3:(d,f)=>`São ${d} dias inteiros dentro de um avião. Uns ${f} filmes de duas horas.`,
+ ctryK:'Países',s4:(p,n)=>`${p}% dos 195 países do mundo, em ${n} ${P(n,'continente','continentes')}.`,homeK:'Seu aeroporto casa',s5:(c,n)=>`${c}: você passou por lá ${n} ${P(n,'vez','vezes')}.`,
+ longK:'O voo mais longo',s6:(k,a,b,h)=>`${k} km entre ${a} e ${b}, umas ${h} horas sentado.`,farK:'O mais longe de casa',s7:(k,c)=>`${k} km de ${c}`,
+ achK:'Conquistas',none:'Nenhuma ainda. Bora viajar.',more:n=>`+${n} conquistas`,readyK:'Pronto pra postar',readyM:'Seu recap em vídeo e imagem.',genVid:'Gerar vídeo',saveImg:'Salvar imagem',
+ vidNote:d=>`Vídeo de ${d}s em 1080×1920, gerado no seu aparelho.`,storyAlt:'Imagem do Wrapped em formato de story',
+ stTitleAll:'Minhas viagens',stTitleYear:y=>`Meu ${y}`,stTitleTrip:'Minha viagem',inFlights:'em voos',stTrips:n=>P(n,'viagem','viagens'),stCountries:n=>P(n,'país','países'),stConts:'continentes',inAir:'no ar',
+ stAch:(n,m)=>`${n}/${m} conquistas`,genP:p=>`Gerando vídeo… ${p}%`,noVid:'Este navegador não gera vídeo. Tente no Chrome, Edge ou Safari recentes.',vidErr:'Não deu pra gerar o vídeo agora',
+ vidSaved:'Vídeo salvo',fileSaved:'Arquivo salvo',imgSaved:'Imagem salva',bkSaved:'Backup salvo',dlErr:'Não deu pra baixar aqui',imported:n=>`${n} ${P(n,'viagem importada','viagens importadas')}`,badBk:'Esse arquivo não parece um backup do travel',
+ lifetime:'Lifetime',recapY:y=>`Recap ${y}`,untitled:'Sem nome',remove:n=>`Remover ${n}`,newTrip:'+ Nova viagem',newTripName:'Nova viagem',lifeTitle:'Lifetime recap',yearTitle:y=>`Recap de ${y}`,
+ removed:n=>`“${n}” removida`,undo:'Desfazer',myTrip:'Minha viagem',around:p=>`${p}% da volta ao mundo`,cLegs:'trechos',cCountries:'países',cConts:'continentes',cFlight:'de voo',
+ thinking:'Pensando…',again:'Gerar de novo',rate:'Muitos pedidos agora; tente de novo em um minuto.',insErr:'Não foi possível gerar agora.',loadErr:m=>`Não consegui carregar os dados do mapa (${m}). Recarregue a página.`,
+ promptLang:'em português do Brasil',cityLang:'português',
+ cont:{SA:'América do Sul',NA:'América do Norte',EU:'Europa',AF:'África',AS:'Ásia',OC:'Oceania',AN:'Antártida'},
+ presets:[['Europa de verão','GRU > LIS > MAD > BCN > CDG > AMS > GRU'],['Volta ao mundo','GRU > JFK > LAX > HND > SIN > DXB > IST > GRU'],['Brasil de ponta a ponta','POA > FLN > GRU > CNF > SSA > REC > FOR > MAO'],['Por cidades','São Paulo > Buenos Aires > Santiago > Lima > Bogotá > Cidade do México']],
+ ach:null}};
+let lang=ls.get('recap.lang','en');if(!I18N[lang])lang='en';
+const t=(k,...a)=>{const v=I18N[lang][k]??I18N.en[k]??k;return typeof v==='function'?v(...a):v};
+let nf,nf1;const setNF=()=>{const loc=lang==='en'?'en-US':'pt-BR';nf=new Intl.NumberFormat(loc,{maximumFractionDigits:0});nf1=new Intl.NumberFormat(loc,{maximumFractionDigits:1})};setNF();
+const DN={};const cname=i=>{if(!i)return '';try{DN[lang]=DN[lang]||new Intl.DisplayNames([lang==='en'?'en-US':'pt-BR'],{type:'region'});const n=DN[lang].of(i);if(n&&n!==i)return n}catch(e){}return cname(i)};
+const contName=k=>t('cont')[k]||k;
+function applyI18n(){document.documentElement.lang=lang==='en'?'en-US':'pt-BR';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=t(e.dataset.ih));
+  document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
+  document.querySelectorAll('[data-it]').forEach(e=>e.title=t(e.dataset.it));document.querySelectorAll('[data-ialt]').forEach(e=>e.alt=t(e.dataset.ialt));
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))}
+
 let AP=new Map(),CITY=new Map(),CTRY={},FEAT=[],BYID=new Map(),LANDFC=null,GEO=ls.get('recap.geo.v1',{});
 const NOW_Y=new Date().getFullYear();let yearSel=null,trips=ls.get('recap.trips.v1',[]),cur=null,trip=null,view='route',prog=1,bg=null,bgKey='',raf=0,unresolved=[],sample=null,downloads=null;
 const cv=$('#map'),fig=$('#fig');
@@ -305,23 +381,23 @@ function animate(){cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-mot
 
 function render(){
   const T=trip,km=T.km,L0=T.legs.length;$('#km').innerHTML=`${nf.format(km)}<small>km</small>`;
-  $('#kml').textContent=km?`${nf1.format(km/40075*100)}% de uma volta ao mundo · ${nf1.format(km/384400*100)}% do caminho até a Lua`:'Digite uma rota para começar';
-  const F=[[T.legs.length,'trechos'],[T.cities,'cidades'],[T.isos.length,T.isos.length===1?'país':'países'],[T.conts.length,T.conts.length===1?'continente':'continentes'],[`${nf.format(T.h)} h`,'de voo, aprox.'],yearSel?[T.count,T.count===1?'viagem':'viagens']:[L0?nf.format(km/L0):0,'km por trecho, média'],[nf.format(T.stops.length),'aeroportos/paradas'],[`${nf1.format(km/40075)}×`,'a volta na Terra']];
+  $('#kml').textContent=km?t('world',nf1.format(km/40075*100),nf1.format(km/384400*100)):t('start');
+  const F=[[T.legs.length,t('fLegs')],[T.cities,t('fCities')],[T.isos.length,t('fCountries',T.isos.length)],[T.conts.length,t('fConts',T.conts.length)],[`${nf.format(T.h)} h`,t('fHours')],yearSel?[T.count,t('fTrips',T.count)]:[L0?nf.format(km/L0):0,t('fAvg')],[nf.format(T.stops.length),t('fStops')],[`${nf1.format(km/40075)}×`,t('fEarth')]];
   $('#facts').innerHTML=F.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   const L=T.legs,lo=L.length?L.reduce((a,b)=>b.km>a.km?b:a):null,sh=L.length?L.reduce((a,b)=>b.km<a.km?b:a):null,S=T.stops;
   const N=S.length?S.reduce((a,b)=>b.lat>a.lat?b:a):null,So=S.length?S.reduce((a,b)=>b.lat<a.lat?b:a):null,lab=s=>s.code?`${s.code} (${s.city})`:s.city;
-  $('#hl').innerHTML=lo?[`Mais longo: <b>${esc(lo.a.code||lo.a.city)} → ${esc(lo.b.code||lo.b.city)}</b> · ${nf.format(lo.km)} km`,`Mais curto: <b>${esc(sh.a.code||sh.a.city)} → ${esc(sh.b.code||sh.b.city)}</b> · ${nf.format(sh.km)} km`,`Ponto mais ao norte: <b>${esc(lab(N))}</b>`,`Mais ao sul: <b>${esc(lab(So))}</b>`].map(x=>`<span>${x}</span>`).join(''):'';
-  $('#legs tbody').innerHTML=L.length?L.map((l,i)=>`<tr class="leg"><td>${i+1}</td><td><b>${esc(l.a.code||l.a.city)} → ${esc(l.b.code||l.b.city)}</b><span class="mut">${esc(l.a.city)}${l.a.iso?' · '+esc(l.a.iso):''} → ${esc(l.b.city)}${l.b.iso?' · '+esc(l.b.iso):''}</span></td><td class="r">${nf.format(l.km)} km</td><td class="r">${Math.floor(l.h)}h${String(Math.round(l.h%1*60)).padStart(2,'0')}</td></tr>`).join(''):`<tr><td colspan="4" class="mut">Nenhum trecho ainda. Use pelo menos duas paradas, como GRU &gt; LIS.</td></tr>`;
-  const g={};T.isos.forEach(i=>{const k=CTRY[i]?.[2]||'?';(g[k]=g[k]||[]).push(CTRY[i]?.[0]||i)});
-  $('#ctry').innerHTML=Object.keys(g).length?Object.entries(g).map(([k,a])=>`<div class="cont"><h3><span>${esc(CONT[k]||k)}</span><span>${a.length}</span></h3><div class="cl">${a.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>`).join(''):'<p class="mut">Os países aparecem aqui.</p>';
-  const m=$('#msg');m.innerHTML=unresolved.length?`<b>Não reconheci:</b> ${unresolved.map(esc).join(', ')}. Use o código IATA (3 letras)${sample?' ou <button id="geoBtn" style="min-height:34px;font-size:13px">Localizar com Claude</button>':'.'}`:'';
+  $('#hl').innerHTML=lo?[`${t('longest')} <b>${esc(lo.a.code||lo.a.city)} → ${esc(lo.b.code||lo.b.city)}</b> · ${nf.format(lo.km)} km`,`${t('shortest')} <b>${esc(sh.a.code||sh.a.city)} → ${esc(sh.b.code||sh.b.city)}</b> · ${nf.format(sh.km)} km`,`${t('north')} <b>${esc(lab(N))}</b>`,`${t('south')} <b>${esc(lab(So))}</b>`].map(x=>`<span>${x}</span>`).join(''):'';
+  $('#legs tbody').innerHTML=L.length?L.map((l,i)=>`<tr class="leg"><td>${i+1}</td><td><b>${esc(l.a.code||l.a.city)} → ${esc(l.b.code||l.b.city)}</b><span class="mut">${esc(l.a.city)}${l.a.iso?' · '+esc(l.a.iso):''} → ${esc(l.b.city)}${l.b.iso?' · '+esc(l.b.iso):''}</span></td><td class="r">${nf.format(l.km)} km</td><td class="r">${Math.floor(l.h)}h${String(Math.round(l.h%1*60)).padStart(2,'0')}</td></tr>`).join(''):`<tr><td colspan="4" class="mut">${t('noLegs')}</td></tr>`;
+  const g={};T.isos.forEach(i=>{const k=CTRY[i]?.[2]||'?';(g[k]=g[k]||[]).push(cname(i))});
+  $('#ctry').innerHTML=Object.keys(g).length?Object.entries(g).map(([k,a])=>`<div class="cont"><h3><span>${esc(contName(k))}</span><span>${a.length}</span></h3><div class="cl">${a.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>`).join(''):`<p class="mut">${t('noCtry')}</p>`;
+  const m=$('#msg');m.innerHTML=unresolved.length?`<b>${t('unk')}</b> ${unresolved.map(esc).join(', ')}. ${t('useIata')}${sample?t('or')+'<button id="geoBtn" style="min-height:34px;font-size:13px">'+t('locate')+'</button>':'.'}`:'';
   $('#geoBtn')?.addEventListener('click',geocode);
-  $('#cap').textContent=yearSel?`${T.count} ${T.count===1?'viagem':'viagens'} de ${yearSel==='all'?spanTxt(T):yearSel} num mapa só`:cur?.sample?'Exemplo pré-carregado: troque a rota acima pela sua.':'';
+  $('#cap').textContent=yearSel?t('capYear',T.count,yearSel==='all'?spanTxt(T):yearSel):cur?.sample?t('capSample'):'';
   $('#insOut').innerHTML='';
-  renderAch();$('#wrB').hidden=!T.legs.length;$('#wrB').textContent=yearSel==='all'?'Wrapped lifetime':yearSel?`Wrapped ${yearSel}`:'Wrapped da viagem';
+  renderAch();$('#wrB').hidden=!T.legs.length;$('#wrB').textContent=yearSel==='all'?t('wrLife'):yearSel?t('wrYear',yearSel):t('wrTrip');
   $('#yearsS').hidden=yearSel!=='all';
   if(yearSel==='all'){const ys=[...new Set(trips.map(t=>t.year||NOW_Y))].sort((a,b)=>b-a).map(y=>{const ts=yearTrips(y),b=build(ts.map(t=>t.route).join('\n'));return {y,km:b.km,n:ts.length,c:b.isos.length}}),mx=Math.max(1,...ys.map(r=>r.km));
-    $('#years').innerHTML=ys.map(r=>`<button class="yrow" data-year="${esc(r.y)}"><b>${esc(r.y)}</b><div class="ybar"><i style="width:${(r.km/mx*100).toFixed(1)}%"></i></div><span><strong>${nf.format(r.km)} km</strong> · ${r.n} ${r.n===1?'viagem':'viagens'} · ${r.c} ${r.c===1?'país':'países'}</span></button>`).join('')}
+    $('#years').innerHTML=ys.map(r=>`<button class="yrow" data-year="${esc(r.y)}"><b>${esc(r.y)}</b><div class="ybar"><i style="width:${(r.km/mx*100).toFixed(1)}%"></i></div><span><strong>${nf.format(r.km)} km</strong> · ${t('yrow',r.n,r.c)}</span></button>`).join('')}
 }
 const GL={dist:'<path d="M4 17l5-5 4 4 7-7"/><path d="M15 9h5v5"/>',plane:'<path d="M3 15l18-7-6 13-3-5z"/><path d="M12 16l9-8"/>',pass:'<rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="11" r="3"/><path d="M9 17h6"/>',globe:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',comp:'<circle cx="12" cy="12" r="8"/><path d="M15 9l-2 4-4 2 2-4z"/>',star:'<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 19l1-5.4-4-3.8 5.4-.7z"/>'};
 const badge=(g,on,acc)=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="${on?acc:'none'}" stroke="${on?acc:'currentColor'}" stroke-opacity="${on?1:.3}" stroke-width="1.5"/><g transform="translate(10 10)" fill="none" stroke="${on?'#fff':'currentColor'}" stroke-opacity="${on?1:.45}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${GL[g]}</g></svg>`;
@@ -360,29 +436,29 @@ function achieve(T){const deg=new Map();T.legs.forEach(l=>[l.a,l.b].forEach(s=>d
   let hub=null,hubN=0;for(const [k,n] of deg)if(n>hubN){hubN=n;hub=T.stops.find(s=>key(s)===k)}
   let tz=0;T.stops.forEach(a=>T.stops.forEach(b=>{let d=Math.abs(a.lon-b.lon);if(d>180)d=360-d;tz=Math.max(tz,d/15)}));
   Object.assign(T,{hub,hubN,tz});const G=facts(T);
-  return ACH.map(([g,n,d,f,u])=>{const [v,t]=f(T,G);return {g,n,d,u,v,t,on:v>=t,p:Math.min(1,t?v/t:0)}})}
-const fmtA=a=>a.u==='km'?`${nf.format(a.v)} / ${nf.format(a.t)} km`:a.u==='°'?`${nf1.format(a.v)}° / ${nf1.format(a.t)}°`:a.u==='h'?`${nf1.format(a.v)} / ${a.t} fusos`:`${nf.format(a.v)} / ${nf.format(a.t)}`;
+  return ACH.map(([g,n,d,f,u],i)=>{const [v,tg]=f(T,G),tr=lang==='en'?I18N.en.ach[i]:[n,d];return {g,n:tr[0],d:tr[1],u,v,t:tg,on:v>=tg,p:Math.min(1,tg?v/tg:0)}})}
+const fmtA=a=>a.u==='km'?`${nf.format(a.v)} / ${nf.format(a.t)} km`:a.u==='°'?`${nf1.format(a.v)}° / ${nf1.format(a.t)}°`:a.u==='h'?`${nf1.format(a.v)} / ${a.t} ${t('tz')}`:`${nf.format(a.v)} / ${nf.format(a.t)}`;
 function renderAch(){const A=achieve(trip),n=A.filter(a=>a.on).length;trip.ach=A;
-  $('#achT').textContent=`Conquistas · ${n} de ${A.length}`;
-  $('#achSc').textContent=yearSel==='all'?'Contando todas as viagens':yearSel?`Contando as viagens de ${yearSel}`:'Contando só esta viagem';
-  $('#ach').innerHTML=A.map(a=>`<div class="ach${a.on?' on':''}">${badge(a.g,a.on,C.acc)}<div><b>${esc(a.n)}</b><p>${esc(a.d)}</p>${a.on?'<span class="ok">Desbloqueada</span>':`<div class="pb"><i style="width:${(a.p*100).toFixed(1)}%"></i></div><div class="pt">${esc(fmtA(a))}</div>`}</div></div>`).join('')}
+  $('#achT').textContent=t('achT',n,A.length);
+  $('#achSc').textContent=yearSel==='all'?t('scAll'):yearSel?t('scYear',yearSel):t('scTrip');
+  $('#ach').innerHTML=A.map(a=>`<div class="ach${a.on?' on':''}">${badge(a.g,a.on,C.acc)}<div><b>${esc(a.n)}</b><p>${esc(a.d)}</p>${a.on?`<span class="ok">${t('unlocked')}</span>`:`<div class="pb"><i style="width:${(a.p*100).toFixed(1)}%"></i></div><div class="pt">${esc(fmtA(a))}</div>`}</div></div>`).join('')}
 
 const DARK={bg:'#07130d',ink:'#e7f2ec',mut:'#88a597',dot:'#1d3a2a',acc:'#2fd68b',band:'#0f6e43',mist:'#0c2218'};
 const withPal=(P,fn)=>{const o=C;C=P;try{return fn()}finally{C=o}};
 let wrI=0,wrN=0,story=null;
 function scopeLabel(){return yearSel==='all'?'todas as suas viagens':yearSel?String(yearSel):'esta viagem'}
 function wrapped(){const T=trip;if(!T?.legs.length)return;const A=T.ach||achieve(T),on=A.filter(a=>a.on),H=T.hub,lo=T.legs.reduce((a,b)=>b.km>a.km?b:a);
-  const far=H?T.stops.reduce((a,b)=>hav(H,b)>hav(H,a)?b:a):null,fk=far?hav(H,far):0,yy=yearSel==='all'?'a vida toda':yearSel?String(yearSel):'esta viagem';
+  const far=H?T.stops.reduce((a,b)=>hav(H,b)>hav(H,a)?b:a):null,fk=far?hav(H,far):0,yy=yearSel==='all'?t('yyAll'):yearSel?String(yearSel):t('yyTrip');
   const S=[
-   ['d',`<p class="kick">${yearSel==='all'?'Sua vida em viagens':yearSel?`Seu ${esc(yy)} em viagens`:'Sua viagem'}</p><p class="mid">${T.count||1} ${T.count>1?'viagens':'viagem'},<br>${T.legs.length} voos.</p><div class="wmap"><canvas id="wrMap"></canvas></div>`],
-   ['g',`<p class="kick">Você voou</p><p class="big">${nf.format(T.km)}<span style="font-size:.35em"> km</span></p><p class="sub">Dá ${nf1.format(T.km/40075)} voltas na Terra, ou ${nf1.format(T.km/384400*100)}% do caminho até a Lua.</p>`],
-   ['w',`<p class="kick">Tempo no ar</p><p class="big">${nf.format(T.h)} h</p><p class="sub">São ${nf1.format(T.h/24)} dias inteiros dentro de um avião. Uns ${nf.format(T.h/2)} filmes de duas horas.</p>`],
-   ['d',`<p class="kick">Países</p><p class="big">${T.isos.length}</p><p class="sub">${nf1.format(T.isos.length/195*100)}% dos 195 países do mundo, em ${T.conts.length} ${T.conts.length===1?'continente':'continentes'}.</p><div class="wchips">${T.isos.map(i=>`<span>${esc(CTRY[i]?.[0]||i)}</span>`).join('')}</div>`],
-   ['g',`<p class="kick">Seu aeroporto casa</p><p class="big">${esc(H?.code||H?.city||'')}</p><p class="sub">${esc(H?.city||'')}: você passou por lá ${T.hubN} ${T.hubN===1?'vez':'vezes'}.</p>`],
-   ['w',`<p class="kick">O voo mais longo</p><p class="mid">${esc(lo.a.code||lo.a.city)} → ${esc(lo.b.code||lo.b.city)}</p><p class="sub">${nf.format(lo.km)} km entre ${esc(lo.a.city)} e ${esc(lo.b.city)}, umas ${nf.format(lo.h)} horas sentado.</p>`],
-   ['d',`<p class="kick">O mais longe de casa</p><p class="mid">${esc(far?.city||'')}</p><p class="sub">${nf.format(fk)} km de ${esc(H?.city||'')}${far?.iso?' · '+esc(CTRY[far.iso]?.[0]||far.iso):''}</p>`],
-   ['g',`<p class="kick">Conquistas</p><p class="big">${on.length}<span style="font-size:.4em">/${A.length}</span></p><div class="wach">${on.slice(0,8).map(a=>`<span>${badge(a.g,true,'rgba(255,255,255,.22)')}${esc(a.n)}</span>`).join('')||'<span>Nenhuma ainda. Bora viajar.</span>'}${on.length>8?`<span>+${on.length-8} conquistas</span>`:''}</div>`],
-   ['d',`<div class="wfin"><div><p class="kick">Pronto pra postar</p><p class="mid">Seu recap em vídeo e imagem.</p><div class="wbtn"><button class="pri" id="wrVid">Gerar vídeo</button><button id="wrSave">Salvar imagem</button></div><p class="small" style="opacity:.75;margin-top:12px">Vídeo de ${DUR}s em 1080×1920, gerado no seu aparelho.</p></div><img id="wrImg" alt="Imagem do Wrapped em formato de story"></div>`]];
+   ['d',`<p class="kick">${yearSel==='all'?t('k1All'):yearSel?t('k1Year',esc(yy)):t('k1Trip')}</p><p class="mid">${t('m1',T.count||1,T.legs.length)}</p><div class="wmap"><canvas id="wrMap"></canvas></div>`],
+   ['g',`<p class="kick">${t('youFlew')}</p><p class="big">${nf.format(T.km)}<span style="font-size:.35em"> km</span></p><p class="sub">${t('s2',nf1.format(T.km/40075),nf1.format(T.km/384400*100))}</p>`],
+   ['w',`<p class="kick">${t('airT')}</p><p class="big">${nf.format(T.h)} h</p><p class="sub">${t('s3',nf1.format(T.h/24),nf.format(T.h/2))}</p>`],
+   ['d',`<p class="kick">${t('ctryK')}</p><p class="big">${T.isos.length}</p><p class="sub">${t('s4',nf1.format(T.isos.length/195*100),T.conts.length)}</p><div class="wchips">${T.isos.map(i=>`<span>${esc(cname(i))}</span>`).join('')}</div>`],
+   ['g',`<p class="kick">${t('homeK')}</p><p class="big">${esc(H?.code||H?.city||'')}</p><p class="sub">${t('s5',esc(H?.city||''),T.hubN)}</p>`],
+   ['w',`<p class="kick">${t('longK')}</p><p class="mid">${esc(lo.a.code||lo.a.city)} → ${esc(lo.b.code||lo.b.city)}</p><p class="sub">${t('s6',nf.format(lo.km),esc(lo.a.city),esc(lo.b.city),nf.format(lo.h))}</p>`],
+   ['d',`<p class="kick">${t('farK')}</p><p class="mid">${esc(far?.city||'')}</p><p class="sub">${t('s7',nf.format(fk),esc(H?.city||''))}${far?.iso?' · '+esc(cname(far.iso)):''}</p>`],
+   ['g',`<p class="kick">${t('achK')}</p><p class="big">${on.length}<span style="font-size:.4em">/${A.length}</span></p><div class="wach">${on.slice(0,8).map(a=>`<span>${badge(a.g,true,'rgba(255,255,255,.22)')}${esc(a.n)}</span>`).join('')||`<span>${t('none')}</span>`}${on.length>8?`<span>${t('more',on.length-8)}</span>`:''}</div>`],
+   ['d',`<div class="wfin"><div><p class="kick">${t('readyK')}</p><p class="mid">${t('readyM')}</p><div class="wbtn"><button class="pri" id="wrVid">${t('genVid')}</button><button id="wrSave">${t('saveImg')}</button></div><p class="small" style="opacity:.75;margin-top:12px">${t('vidNote',DUR)}</p></div><img id="wrImg" alt="${t('storyAlt')}"></div>`]];
   wrN=S.length;$('#wrs').innerHTML=S.map(([c,h])=>`<section class="sl ${c}"><div class="in">${h}</div></section>`).join('');
   $('#wrbar').innerHTML=S.map(()=>'<i></i>').join('');$('#wrL').textContent=`Wrapped · ${yy}`;
   $('#wr').hidden=false;document.body.style.overflow='hidden';$('#wrs').scrollLeft=0;wrGo(0,true);$('#wrX').focus();
@@ -391,23 +467,23 @@ function wrapped(){const T=trip;if(!T?.legs.length)return;const A=T.ach||achieve
   document.fonts.ready.then(()=>{story=storyCard();$('#wrImg').src=story.toDataURL('image/png')});
   $('#wrSave').onclick=()=>saveCanvas(story||storyCard(),'wrapped');$('#wrVid').onclick=e=>makeVideo(e.currentTarget)}
 function wrGo(i,inst){wrI=Math.max(0,Math.min(wrN-1,i));const s=$('#wrs');s.scrollTo({left:wrI*s.clientWidth,behavior:inst||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  [...$('#wrbar').children].forEach((b,k)=>b.classList.toggle('on',k<=wrI));wrTone();$('#wrP').disabled=wrI===0;$('#wrN').textContent=wrI===wrN-1?'Fechar':'Próximo'}
+  [...$('#wrbar').children].forEach((b,k)=>b.classList.toggle('on',k<=wrI));wrTone();$('#wrP').disabled=wrI===0;$('#wrN').textContent=wrI===wrN-1?t('close'):t('next')}
 function wrTone(){$('#wr').classList.toggle('lt',!!$('#wrs').children[wrI]?.classList.contains('w'))}
 function wrClose(){$('#wr').hidden=true;document.body.style.overflow='';$('#wrB').focus()}
 // Story 1080x1920. O desenhador recebe t em segundos (0..DUR); t=DUR é a imagem final
 const DUR=14,FPS=30;
 function storyMaker(){const T=trip,A=T.ach||achieve(T),on=A.filter(a=>a.on);return withPal({...DARK},()=>{
   const P={...C},W=1080,H=1920,MY=410,MH=680,p=proj(W,MH,70,view,70),dots=dotLayer(W,MH,p,1,11);
-  const yy=yearSel==='all'?'lifetime':yearSel?String(yearSel):($('#name').value||'viagem');
-  const title=yearSel==='all'?'Minhas viagens':yearSel?`Meu ${yearSel}`:($('#name').value||'Minha viagem').slice(0,16);
+  const yy=yearSel==='all'?'lifetime':yearSel?String(yearSel):($('#name').value||t('yyTrip'));
+  const title=yearSel==='all'?t('stTitleAll'):yearSel?t('stTitleYear',yearSel):($('#name').value||t('stTitleTrip')).slice(0,16);
   const ez=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3),seg=(t,a,b)=>ez((t-a)/(b-a));
   const per=T.legs.map(l=>Math.min(1600,500+l.km*.08)),tot=per.reduce((x,y)=>x+y,0)||1,kmAt=f=>{let r=f*tot,k=0;T.legs.forEach((l,i)=>{const g=Math.max(0,Math.min(1,r/per[i]));r-=per[i];k+=l.km*g});return k};
-  const stats=[[T.count||1,(T.count||1)>1?'viagens':'viagem',''],[T.isos.length,T.isos.length===1?'país':'países',''],[T.conts.length,'continentes',''],[Math.round(T.h),'no ar','h']];
+  const inF=t('inFlights'),stats=[[T.count||1,t('stTrips',T.count||1),''],[T.isos.length,t('stCountries',T.isos.length),''],[T.conts.length,t('stConts'),''],[Math.round(T.h),t('inAir'),'h']],achL=t('stAch','#',A.length);
   return (c,t)=>withPal(P,()=>{
     c.globalAlpha=1;c.fillStyle=C.bg;c.fillRect(0,0,W,H);c.textBaseline='alphabetic';
     const a1=seg(t,0,.8),a2=seg(t,.5,1.4);
     c.globalAlpha=a1;brandLine(c,72,96,4,C.ink,C.mut,C.acc);c.fillStyle=C.mut;c.font='500 32px Inter, sans-serif';c.fillText(`wrapped · ${yy}`,72,160);
-    c.globalAlpha=a2;c.fillStyle=C.ink;c.font='600 104px "Space Grotesk", sans-serif';c.fillText(title,72,272+(1-a2)*30);c.fillStyle=C.acc;c.fillText('em voos',72,384+(1-a2)*30);
+    c.globalAlpha=a2;c.fillStyle=C.ink;c.font='600 104px "Space Grotesk", sans-serif';c.fillText(title,72,272+(1-a2)*30);c.fillStyle=C.acc;c.fillText(inF,72,384+(1-a2)*30);
     const am=seg(t,1,2);c.globalAlpha=am;c.save();c.translate(0,MY);c.drawImage(dots,0,0);c.globalAlpha=1;
     const pr=t>=DUR?1:Math.max(0,Math.min(1,(t-1.6)/5));if(pr>0)scene(c,W,MH,p,pr,{lw:3.4,fs:22});c.restore();
     const ab=seg(t,1.4,2.2);c.fillStyle=C.band;c.fillRect(0,1120,W*ab,250);
@@ -416,13 +492,13 @@ function storyMaker(){const T=trip,A=T.ach||achieve(T),on=A.filter(a=>a.on);retu
     stats.forEach(([v,l,u],i)=>{const k=seg(t,6.8+i*.35,7.8+i*.35);if(k<=0)return;const x=72+i*240;c.globalAlpha=k;
       c.fillStyle=C.ink;c.font='600 76px "Space Grotesk", sans-serif';c.fillText(nf.format(Math.round(v*k))+u,x,1490+(1-k)*24);c.fillStyle=C.mut;c.font='500 30px Inter, sans-serif';c.fillText(l,x,1538+(1-k)*24)});
     const ac=seg(t,9.4,10.4);if(ac>0){c.globalAlpha=ac;c.fillStyle=C.dot;c.fillRect(72,1600,(W-144)*ac,2);
-      c.fillStyle=C.ink;c.font='600 40px "Space Grotesk", sans-serif';c.fillText(`${Math.round(on.length*ac)}/${A.length} conquistas`,72,1680);
+      c.fillStyle=C.ink;c.font='600 40px "Space Grotesk", sans-serif';c.fillText(achL.replace('#',Math.round(on.length*ac)),72,1680);
       c.fillStyle=C.mut;c.font='500 28px Inter, sans-serif';let line='',y=1740;const shown=t>=DUR?8:Math.ceil(on.length*seg(t,9.8,11.6));
       for(const a of on.slice(0,Math.min(8,shown))){const tx=(line?line+'  ·  ':'')+a.n;if(c.measureText(tx).width>W-144){c.fillText(line,72,y);y+=42;line=a.n;if(y>1830)break}else line=tx}if(line&&y<=1830)c.fillText(line,72,y)}
     c.globalAlpha=1})})}
 function storyCard(){const o=document.createElement('canvas');o.width=1080;o.height=1920;storyMaker()(o.getContext('2d'),DUR);return o}
 let vidBusy=false;
-async function makeVideo(btn){if(vidBusy)return;vidBusy=true;const lab=btn.textContent,setP=x=>btn.textContent=`Gerando vídeo… ${Math.round(x*100)}%`;setP(0);btn.disabled=true;
+async function makeVideo(btn){if(vidBusy)return;vidBusy=true;const lab=btn.textContent,setP=x=>btn.textContent=t('genP',Math.round(x*100));setP(0);btn.disabled=true;
   try{await document.fonts.ready;const draw=storyMaker(),W=1080,H=1920,o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d'),N=DUR*FPS+FPS;
     let blob=null,ext='mp4';
     if(window.VideoEncoder&&window.VideoFrame){
@@ -441,17 +517,17 @@ async function makeVideo(btn){if(vidBusy)return;vidBusy=true;const lab=btn.textC
       rec.stop();await done;blob=new Blob(parts,{type:mt.split(';')[0]})}
     window.__lastVideo=blob;
     await saveBlob(blob,`wrapped-${yearSel==='all'?'lifetime':yearSel||'viagem'}.${ext}`,true)}
-  catch(e){console.error(e);toast(e?.message==='nosupport'?'Este navegador não gera vídeo. Tente no Chrome, Edge ou Safari recentes.':'Não deu pra gerar o vídeo agora')}
+  catch(e){console.error(e);toast(e?.message==='nosupport'?t('noVid'):t('vidErr'))}
   btn.disabled=false;btn.textContent=lab;vidBusy=false}
-async function saveBlob(blob,fn,isVid){if(downloads){try{await downloads.save({filename:fn,data:blob});toast(isVid?'Vídeo salvo':'Arquivo salvo');return}catch(e){if(e?.code==='declined')return}}
+async function saveBlob(blob,fn,isVid){if(downloads){try{await downloads.save({filename:fn,data:blob});toast(isVid?t('vidSaved'):t('fileSaved'));return}catch(e){if(e?.code==='declined')return}}
   const u=URL.createObjectURL(blob);try{const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove()}catch(e){}
   if(isVid){$('#dlgImg').hidden=true;let v=$('#dlgVid');if(!v){v=document.createElement('video');v.id='dlgVid';v.controls=true;v.playsInline=true;v.style.cssText='width:100%;max-height:70vh;border-radius:10px;display:block;background:#000';$('#dlg').prepend(v)}
-    v.hidden=false;v.src=u;$('#dlgT').textContent='Se o download não começou, use o menu do vídeo (⋮) para baixar.';$('#dlg').showModal()}}
+    v.hidden=false;v.src=u;$('#dlgT').textContent=t('vidHint');$('#dlg').showModal()}}
 async function saveCanvas(o,base){const blob=await new Promise(r=>o.toBlob(r,'image/png')),fn=(base.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'recap')+'.png';
-  if(downloads){try{await downloads.save({filename:fn,data:blob});toast('Imagem salva');return}catch(e){if(e?.code==='declined')return}}
+  if(downloads){try{await downloads.save({filename:fn,data:blob});toast(t('imgSaved'));return}catch(e){if(e?.code==='declined')return}}
   showImg(o)}
 $('#wrB').onclick=wrapped;$('#wrX').onclick=wrClose;$('#wrP').onclick=()=>wrGo(wrI-1);$('#wrN').onclick=()=>wrI===wrN-1?wrClose():wrGo(wrI+1);
-$('#wrs').addEventListener('scroll',()=>{const s=$('#wrs'),i=Math.round(s.scrollLeft/s.clientWidth);if(i!==wrI){wrI=i;[...$('#wrbar').children].forEach((b,k)=>b.classList.toggle('on',k<=i));wrTone();$('#wrP').disabled=i===0;$('#wrN').textContent=i===wrN-1?'Fechar':'Próximo'}},{passive:true});
+$('#wrs').addEventListener('scroll',()=>{const s=$('#wrs'),i=Math.round(s.scrollLeft/s.clientWidth);if(i!==wrI){wrI=i;[...$('#wrbar').children].forEach((b,k)=>b.classList.toggle('on',k<=i));wrTone();$('#wrP').disabled=i===0;$('#wrN').textContent=i===wrN-1?t('close'):t('next')}},{passive:true});
 $('#wr').addEventListener('keydown',e=>{if(e.key==='Escape')wrClose();else if(e.key==='ArrowRight')wrGo(wrI+1);else if(e.key==='ArrowLeft')wrGo(wrI-1)});
 function yearTrips(y){return y==='all'?trips.slice():trips.filter(t=>(t.year||NOW_Y)==y)}
 const spanTxt=T=>T.span[0]===T.span[1]?`${T.span[0]}`:`${T.span[0]}–${T.span[1]}`;
@@ -459,8 +535,8 @@ function go(anim=true){if(yearSel){const ts=yearTrips(yearSel);trip=build(ts.map
 
 const pack=t=>({id:t.id,name:String(t.name||'').slice(0,80),route:String(t.route||'').slice(0,4000),year:+t.year||NOW_Y,ts:+t.ts||0});
 const okId=id=>typeof id==='string'&&/^[A-Za-z0-9_.~:@+-]{1,100}$/.test(id)&&id!=='.'&&id!=='..';
-let cloud=null,synced=new Map(),wq=Promise.resolve();
-function syncMsg(st){const e=$('#syncS');e.className=st==='err'?'err':cloud?'on':'';e.textContent=st==='err'?'Não consegui salvar na sua conta agora; ficou salvo neste navegador':st==='load'?'Carregando suas viagens…':cloud?'Salvo na sua conta Claude: aparece em qualquer aparelho':'Salvo neste navegador'}
+let lastSync='',cloud=null,synced=new Map(),wq=Promise.resolve();
+function syncMsg(st){const e=$('#syncS');e.className=st==='err'?'err':cloud?'on':'';lastSync=st;e.textContent=st==='err'?t('sErr'):st==='load'?t('sLoad'):cloud?t('sCloud'):t('sLocal')}
 function saveTrips(){ls.set('recap.trips.v1',trips.map(pack));if(!cloud)return;
   const now=new Map(trips.map(t=>[t.id,JSON.stringify(pack(t))])),ops=[];
   for(const [id,j] of now)if(synced.get(id)!==j)ops.push([id,j]);for(const id of synced.keys())if(!now.has(id))ops.push([id,null]);
@@ -477,18 +553,18 @@ async function cloudInit(){let db,user;try{[db,user]=await Promise.all([claude.u
   const keep=cur&&trips.find(t=>t.id===cur.id);saveTrips();syncMsg('');
   if(yearSel)openYear(yearSel);else if(keep)open(keep);else if(cur&&!cur.sample&&cur.route)drawTrips();else if(trips.length)open(trips[0]);else drawTrips()}
 async function exportBackup(){const data=JSON.stringify({app:'travel.spoolnet.dev',v:1,exported:new Date().toISOString(),trips:trips.map(pack)},null,1),fn=`travel-backup-${new Date().toLocaleDateString('sv')}.json`;
-  if(downloads){try{await downloads.save({filename:fn,data});toast('Backup salvo');return}catch(e){if(e?.code==='declined')return}}
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast('Não deu pra baixar aqui')}}
+  if(downloads){try{await downloads.save({filename:fn,data});toast(t('bkSaved'));return}catch(e){if(e?.code==='declined')return}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast(t('dlErr'))}}
 async function importBackup(file){try{const j=JSON.parse(await file.text()),arr=Array.isArray(j)?j:j?.trips;if(!Array.isArray(arr))throw 0;
     let n=0;for(const x of arr){if(!x||typeof x.route!=='string')continue;const t=pack({...x,id:okId(x.id)?x.id:'t'+Date.now()+'-'+n});const i=trips.findIndex(o=>o.id===t.id);if(i>=0)trips[i]=t;else trips.push(t);n++}
-    trips.sort((a,b)=>(b.ts||0)-(a.ts||0));saveTrips();if(yearSel)openYear(yearSel);else if(trips.length)open(trips[0]);toast(`${n} ${n===1?'viagem importada':'viagens importadas'}`)}
-  catch(e){toast('Esse arquivo não parece um backup do travel')}}
+    trips.sort((a,b)=>(b.ts||0)-(a.ts||0));saveTrips();if(yearSel)openYear(yearSel);else if(trips.length)open(trips[0]);toast(t('imported',n))}
+  catch(e){toast(t('badBk'))}}
 $('#bkE').onclick=exportBackup;$('#bkI').addEventListener('change',e=>{const f=e.target.files[0];if(f)importBackup(f);e.target.value=''});
-function drawTrips(){const ys=[...new Set(trips.map(t=>t.year||NOW_Y))].sort((a,b)=>b-a);$('#trips').innerHTML=`<span class="chip yc${yearSel==='all'?' on':''}"><button data-year="all">Lifetime</button></span>`+ys.map(y=>`<span class="chip yc${yearSel==y?' on':''}"><button data-year="${esc(y)}">Recap ${esc(y)}</button></span>`).join('')+trips.map(t=>`<span class="chip${!yearSel&&t.id===cur?.id?' on':''}"><button data-id="${esc(t.id)}">${esc(t.name||'Sem nome')}</button><button class="x" data-del="${esc(t.id)}" aria-label="Remover ${esc(t.name)}">×</button></span>`).join('')+`<button class="add" id="addT">+ Nova viagem</button>`}
+function drawTrips(){const ys=[...new Set(trips.map(t=>t.year||NOW_Y))].sort((a,b)=>b-a);$('#trips').innerHTML=`<span class="chip yc${yearSel==='all'?' on':''}"><button data-year="all">${t('lifetime')}</button></span>`+ys.map(y=>`<span class="chip yc${yearSel==y?' on':''}"><button data-year="${esc(y)}">${t('recapY',esc(y))}</button></span>`).join('')+trips.map(t=>`<span class="chip${!yearSel&&t.id===cur?.id?' on':''}"><button data-id="${esc(t.id)}">${esc(t.name||I18N[lang].untitled)}</button><button class="x" data-del="${esc(t.id)}" aria-label="${esc(I18N[lang].remove(t.name))}">×</button></span>`).join('')+`<button class="add" id="addT">${I18N[lang].newTrip}</button>`}
 function mode(y){yearSel=y;$('#editor').hidden=!!y;$('#yrL').hidden=!!y;$('#name').readOnly=!!y}
 function open(t){mode(null);cur=t;$('#name').value=t.name;$('#year').value=t.year||NOW_Y;$('#route').value=t.route;fit();drawTrips();go()}
-function openYear(y){mode(y==='all'?'all':+y);$('#name').value=y==='all'?'Lifetime recap':`Recap de ${y}`;drawTrips();go();if(y!=='all')scrollTo({top:0,behavior:'smooth'})}
-function commit(){if(!cur)return;cur.name=$('#name').value.trim()||'Sem nome';cur.route=$('#route').value;cur.year=+$('#year').value||NOW_Y;cur.ts=cur.ts||Date.now();delete cur.sample;if(!trips.includes(cur))trips.unshift(cur);saveTrips();drawTrips()}
+function openYear(y){mode(y==='all'?'all':+y);$('#name').value=y==='all'?t('lifeTitle'):t('yearTitle',y);drawTrips();go();if(y!=='all')scrollTo({top:0,behavior:'smooth'})}
+function commit(){if(!cur)return;cur.name=$('#name').value.trim()||t('untitled');cur.route=$('#route').value;cur.year=+$('#year').value||NOW_Y;cur.ts=cur.ts||Date.now();delete cur.sample;if(!trips.includes(cur))trips.unshift(cur);saveTrips();drawTrips()}
 function fit(){const r=$('#route');r.style.height='auto';r.style.height=Math.min(160,r.scrollHeight+2)+'px'}
 function toast(txt,act,fn){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.innerHTML=`<span>${esc(txt)}</span>`+(act?`<button>${esc(act)}</button>`:'');document.body.appendChild(d);d.querySelector('button')?.addEventListener('click',()=>{fn();d.remove()});setTimeout(()=>d.remove(),5000)}
 
@@ -498,18 +574,23 @@ $('#route').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctr
 $('#name').addEventListener('change',()=>{if(!yearSel&&cur&&trips.includes(cur))commit()});$('#year').addEventListener('change',()=>{if(cur&&trips.includes(cur))commit()});
 $('#trips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.year){openYear(b.dataset.year);return}
-  if(b.id==='addT'){open({id:'t'+Date.now(),name:'Nova viagem',route:''});$('#year').value=NOW_Y;$('#route').focus();return}
-  if(b.dataset.del){const i=trips.findIndex(t=>t.id===b.dataset.del),t=trips[i];trips.splice(i,1);saveTrips();if(yearSel&&yearTrips(yearSel).length)openYear(yearSel);else if(yearSel||cur===t)open(trips[0]||{id:'t'+Date.now(),name:'Nova viagem',route:''});else drawTrips();toast(`“${t.name}” removida`,'Desfazer',()=>{trips.splice(i,0,t);saveTrips();if(yearSel)openYear(yearSel);else drawTrips()});return}
-  const t=trips.find(t=>t.id===b.dataset.id);if(t)open(t)});
+  if(b.id==='addT'){open({id:'t'+Date.now(),name:t('newTripName'),route:''});$('#year').value=NOW_Y;$('#route').focus();return}
+  if(b.dataset.del){const i=trips.findIndex(t=>t.id===b.dataset.del),t=trips[i];trips.splice(i,1);saveTrips();if(yearSel&&yearTrips(yearSel).length)openYear(yearSel);else if(yearSel||cur===t)open(trips[0]||{id:'t'+Date.now(),name:t('newTripName'),route:''});else drawTrips();toast(I18N[lang].removed(t.name),I18N[lang].undo,()=>{trips.splice(i,0,t);saveTrips();if(yearSel)openYear(yearSel);else drawTrips()});return}
+  const tr=trips.find(x=>x.id===b.dataset.id);if(tr)open(tr)});
 $('#years').addEventListener('click',e=>{const b=e.target.closest('[data-year]');if(b)openYear(b.dataset.year)});
-$('#presets').innerHTML=PRESETS.map((p,i)=>`<button data-p="${i}">${esc(p[0])}</button>`).join('');
-$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [n,r]=PRESETS[b.dataset.p];if(yearSel)mode(null);if(!cur||trips.includes(cur))cur={id:'t'+Date.now()};cur.sample=false;$('#name').value=n;$('#year').value=NOW_Y;$('#route').value=r;fit();commit();go()});
+const drawPresets=()=>$('#presets').innerHTML=PRESETS().map((p,i)=>`<button data-p="${i}">${esc(p[0])}</button>`).join('');drawPresets();
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [n,r]=PRESETS()[b.dataset.p];if(yearSel)mode(null);if(!cur||trips.includes(cur))cur={id:'t'+Date.now()};cur.sample=false;$('#name').value=n;$('#year').value=NOW_Y;$('#route').value=r;fit();commit();go()});
 const setView=v=>{view=v;$('#vRoute').setAttribute('aria-pressed',v==='route');$('#vWorld').setAttribute('aria-pressed',v==='world');bgKey='';animate()};
 $('#vRoute').onclick=()=>setView('route');$('#vWorld').onclick=()=>setView('world');$('#replay').onclick=animate;
 const ro=new ResizeObserver(()=>{bgKey='';draw()});ro.observe(fig);
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
-const themeBtn=()=>{$('#theme').innerHTML=isDark()?`${SUN}<span>Modo claro</span>`:`${MOON}<span>Modo escuro</span>`};themeBtn();
+const themeBtn=()=>{$('#theme').innerHTML=isDark()?`${SUN}<span>${t('light')}</span>`:`${MOON}<span>${t('dark')}</span>`};themeBtn();
+function setLang(l){if(!I18N[l]||l===lang&&document.documentElement.lang)return;lang=l;ls.set('recap.lang',l);setNF();applyI18n();themeBtn();drawPresets();
+  if(!FEAT.length)return;if(cur?.sample){cur.name=PRESETS()[0][0];cur.route=PRESETS()[0][1];if(!yearSel){$('#name').value=cur.name;$('#route').value=cur.route;fit()}}
+  if(yearSel)$('#name').value=yearSel==='all'?t('lifeTitle'):t('yearTitle',yearSel);syncMsg(lastSync);drawTrips();go(false)}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+applyI18n();
 $('#theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;ls.set('recap.theme',t)};
 const recolor=()=>{themeBtn();if(!FEAT.length)return;C=colors();bgKey='';draw();if(trip)renderAch()};new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolor);
 
@@ -521,36 +602,36 @@ function card(){
   c.fillStyle=C.bg;c.fillRect(0,0,W,H);const MH=740,p=proj(W,MH,90,view,100);
   c.drawImage(dotLayer(W,MH,p,1,10),0,0);scene(c,W,MH,p,1,{lw:3.2,fs:20});
   c.textBaseline='alphabetic';brandLine(c,64,84,4,C.ink,C.mut,C.acc);
-  c.fillStyle=C.ink;c.font='600 60px "Space Grotesk", sans-serif';c.fillText(($('#name').value||'Minha viagem').slice(0,28),64,830);
-  const rt=yearSel==='all'?`${spanTxt(T)}  ·  ${T.count} ${T.count===1?'viagem':'viagens'}  ·  ${T.names.join('  ·  ')}`:yearSel?`${T.count} ${T.count===1?'viagem':'viagens'}  ·  ${T.names.join('  ·  ')}`:T.chunks.map(ch=>ch.map(s=>s.code||s.city).join(' › ')).join('  ·  ');
+  c.fillStyle=C.ink;c.font='600 60px "Space Grotesk", sans-serif';c.fillText(($('#name').value||t('myTrip')).slice(0,28),64,830);
+  const rt=yearSel==='all'?`${spanTxt(T)}  ·  ${T.count} ${t('stTrips',T.count)}  ·  ${T.names.join('  ·  ')}`:yearSel?`${T.count} ${t('stTrips',T.count)}  ·  ${T.names.join('  ·  ')}`:T.chunks.map(ch=>ch.map(s=>s.code||s.city).join(' › ')).join('  ·  ');
   c.fillStyle=C.mut;c.font='500 26px Inter, sans-serif';let r=rt;while(c.measureText(r).width>W-128&&r.length>4)r=r.slice(0,-2);c.fillText(r===rt?r:r+'…',64,880);
   c.fillStyle=C.band;c.fillRect(0,920,W,190);c.fillStyle='#fff';c.font='600 120px "Space Grotesk", sans-serif';const kt=nf.format(T.km);c.fillText(kt,64,1060);
   const kw=c.measureText(kt).width;c.font='600 46px "Space Grotesk", sans-serif';c.fillText('km',64+kw+14,1060);
-  c.font='500 24px Inter, sans-serif';c.textAlign='right';c.fillText(`${nf1.format(T.km/40075*100)}% da volta ao mundo`,W-64,1060);c.textAlign='left';
-  [yearSel?[T.count,T.count===1?'viagem':'viagens']:[T.legs.length,'trechos'],[T.isos.length,'países'],[T.conts.length,'continentes'],[`${nf.format(T.h)}h`,'de voo']].forEach(([v,l],i)=>{const x=64+i*240;
+  c.font='500 24px Inter, sans-serif';c.textAlign='right';c.fillText(t('around',nf1.format(T.km/40075*100)),W-64,1060);c.textAlign='left';
+  [yearSel?[T.count,t('stTrips',T.count)]:[T.legs.length,t('cLegs')],[T.isos.length,t('cCountries')],[T.conts.length,t('cConts')],[`${nf.format(T.h)}h`,t('cFlight')]].forEach(([v,l],i)=>{const x=64+i*240;
     c.fillStyle=C.ink;c.font='600 56px "Space Grotesk", sans-serif';c.fillText(String(v),x,1210);c.fillStyle=C.mut;c.font='500 24px Inter, sans-serif';c.fillText(l,x,1248)});
   c.fillStyle=C.line||C.dot;c.fillRect(64,1280,W-128,2);c.fillStyle=C.mut;c.font='500 22px Inter, sans-serif';
-  const cn=T.isos.map(i=>CTRY[i]?.[0]||i).join(' · ');let s=cn;while(c.measureText(s).width>W-128&&s.length>4)s=s.slice(0,-2);c.fillText(s===cn?s:s+'…',64,1318);
+  const cn=T.isos.map(i=>cname(i)).join(' · ');let s=cn;while(c.measureText(s).width>W-128&&s.length>4)s=s.slice(0,-2);c.fillText(s===cn?s:s+'…',64,1318);
   return o;
 }
 $('#export').onclick=async()=>{if(!trip)return;await document.fonts.ready;const o=card();
   const blob=await new Promise(r=>o.toBlob(r,'image/png')),fn=(($('#name').value||'recap').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'recap')+'.png';
-  if(downloads){try{await downloads.save({filename:fn,data:blob});toast('Imagem salva');return}catch(e){if(e?.code==='declined'){return}}}
+  if(downloads){try{await downloads.save({filename:fn,data:blob});toast(t('imgSaved'));return}catch(e){if(e?.code==='declined'){return}}}
   showImg(o)};
 $('#dlgX').onclick=()=>{$('#dlgVid')?.pause();$('#dlg').close()};
-function showImg(o){$('#dlgImg').hidden=false;const v=$('#dlgVid');if(v){v.pause();v.hidden=true}$('#dlgT').textContent='Toque e segure (ou clique com o botão direito) na imagem para salvar.';$('#dlgImg').src=o.toDataURL('image/png');$('#dlg').showModal()}
+function showImg(o){$('#dlgImg').hidden=false;const v=$('#dlgVid');if(v){v.pause();v.hidden=true}$('#dlgT').textContent=t('holdImg');$('#dlgImg').src=o.toDataURL('image/png');$('#dlg').showModal()}
 
 async function ask(prompt){const r=await sample.json(prompt);return typeof r==='string'?JSON.parse(r):r}
-async function geocode(){const b=$('#geoBtn');if(b){b.disabled=true;b.textContent='Localizando…'}
-  try{const res=await ask(`Para cada lugar abaixo, dê a cidade (nome em português), o código ISO 3166-1 alfa-2 do país e latitude/longitude aproximadas do centro da cidade. Lugares: ${JSON.stringify(unresolved)}. Responda só com JSON: [{"q":"texto original","city":"...","iso":"BR","lat":0,"lon":0}] e use null no lugar do objeto se não souber.`);
+async function geocode(){const b=$('#geoBtn');if(b){b.disabled=true;b.textContent=t('locating')}
+  try{const res=await ask(`Para cada lugar abaixo, dê a cidade (nome em ${t('cityLang')}), o código ISO 3166-1 alfa-2 do país e latitude/longitude aproximadas do centro da cidade. Lugares: ${JSON.stringify(unresolved)}. Responda só com JSON: [{"q":"texto original","city":"...","iso":"BR","lat":0,"lon":0}] e use null no lugar do objeto se não souber.`);
     (Array.isArray(res)?res:[]).forEach(r=>{if(r&&typeof r.q==='string'&&isFinite(r.lat)&&isFinite(r.lon))GEO[norm(r.q)]={code:'',city:String(r.city||r.q).slice(0,40),iso:String(r.iso||'').toUpperCase().slice(0,2),lat:+r.lat,lon:+r.lon}});
-    ls.set('recap.geo.v1',GEO);go()}catch(e){$('#msg').innerHTML+=' <span class="mut">Não deu para localizar agora.</span>'}}
-$('#insBtn').onclick=async()=>{const b=$('#insBtn'),out=$('#insOut');if(!trip?.stops.length)return;b.disabled=true;b.textContent='Pensando…';
-  try{const r=await ask(`Você escreve recaps de viagem curtos e animados em português do Brasil. Rota: ${trip.stops.map(s=>`${s.city} (${CTRY[s.iso]?.[0]||s.iso})`).join(' > ')}. Total ${nf.format(trip.km)} km em ${trip.legs.length} trechos. Responda só com JSON: {"titulo":"até 8 palavras","resumo":"2 frases sobre a viagem como um todo","paradas":[{"cidade":"...","fato":"1 curiosidade real e verificável, até 25 palavras"}]} com no máximo 10 paradas.`);
+    ls.set('recap.geo.v1',GEO);go()}catch(e){$('#msg').insertAdjacentHTML('beforeend',` <span class="mut">${t('locErr')}</span>`)}}
+$('#insBtn').onclick=async()=>{const b=$('#insBtn'),out=$('#insOut');if(!trip?.stops.length)return;b.disabled=true;b.textContent=t('thinking');
+  try{const r=await ask(`Você escreve recaps de viagem curtos e animados. Escreva o texto ${t('promptLang')}. Rota: ${trip.stops.map(s=>`${s.city} (${cname(s.iso)})`).join(' > ')}. Total ${nf.format(trip.km)} km em ${trip.legs.length} trechos. Responda só com JSON: {"titulo":"até 8 palavras","resumo":"2 frases sobre a viagem como um todo","paradas":[{"cidade":"...","fato":"1 curiosidade real e verificável, até 25 palavras"}]} com no máximo 10 paradas.`);
     out.innerHTML=`<h3></h3><p></p><ul></ul>`;out.querySelector('h3').textContent=r.titulo||'';out.querySelector('p').textContent=r.resumo||'';
     const ul=out.querySelector('ul');(r.paradas||[]).forEach(x=>{const li=document.createElement('li'),bb=document.createElement('b');bb.textContent=x.cidade;li.append(bb,document.createTextNode(x.fato||''));ul.append(li)})}
-  catch(e){out.textContent=e?.code==='rate_limited'?'Muitos pedidos agora; tente de novo em um minuto.':'Não foi possível gerar agora.';if(e?.code==='not_granted')$('#insS').hidden=true}
-  b.disabled=false;b.textContent='Gerar de novo'};
+  catch(e){out.textContent=e?.code==='rate_limited'?t('rate'):t('insErr');if(e?.code==='not_granted')$('#insS').hidden=true}
+  b.disabled=false;b.textContent=t('again')};
 
 (async()=>{
   try{
@@ -558,8 +639,8 @@ $('#insBtn').onclick=async()=>{const b=$('#insBtn'),out=$('#insOut');if(!trip?.s
     CTRY=A.countries;for(const a of A.airports){AP.set(a[0],a);for(const k of new Set([norm(a[2]),norm(String(a[2]).split(/[(/,]/)[0])]))if(k){if(!CITY.has(k))CITY.set(k,[]);CITY.get(k).push(a)}}
     FEAT=topojson.feature(Wd,Wd.objects.countries).features.filter(f=>f.id!=='010');LANDFC={type:'FeatureCollection',features:FEAT};
     $('#load').remove();await document.fonts.ready;C=colors();
-    if(trips.length)open(trips[0]);else{cur={id:'t'+Date.now(),name:PRESETS[0][0],route:PRESETS[0][1],sample:true};$('#route').value=cur.route;$('#year').value=NOW_Y;fit();drawTrips();go()}
-  }catch(e){console.error(e);$('#load').textContent=`Não consegui carregar os dados do mapa (${e.message||e}). Recarregue a página.`}
+    if(trips.length)open(trips[0]);else{cur={id:'t'+Date.now(),name:PRESETS()[0][0],route:PRESETS()[0][1],sample:true,preset:0};$('#route').value=cur.route;$('#name').value=cur.name;$('#year').value=NOW_Y;fit();drawTrips();go()}
+  }catch(e){console.error(e);$('#load').textContent=t('loadErr',e.message||e)}
   if(window.claude?.use){claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});
     claude.use('sample').then(s=>{sample=s;if(s){$('#insS').hidden=false;if(unresolved.length&&trip)render()}}).catch(()=>{});cloudInit()}
 })();

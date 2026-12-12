@@ -38,6 +38,7 @@ Você escreve isso, ele devolve:
 - **Exportar PNG** 1080×1350, no formato de post
 - **Viagens salvas** na conta Claude (quando aberto no claude.ai) ou no navegador, com **backup em .json** pra levar de um aparelho pro outro
 - **Modo claro e escuro**, com a escolha lembrada
+- **Inglês e português**: o site abre em inglês (EN-US), com um seletor PT-BR no topo; a escolha fica salva. Números e nomes de países seguem o idioma
 
 <table>
 <tr>
