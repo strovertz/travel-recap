@@ -163,11 +163,11 @@ dialog{border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(-
 .wchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.wchips span{border-radius:999px;padding:6px 14px;font-size:15px;background:rgba(127,127,127,.18)}
 .wmap{position:relative;height:min(46vh,440px);margin-top:20px}.wmap canvas{position:absolute;inset:0;width:100%;height:100%}
 .wach{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:22px}.wach span{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500;background:rgba(255,255,255,.16);border-radius:10px;padding:8px 10px}.wach svg{width:26px;height:26px;flex:none}
-.wfin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,48px);align-items:center}.wfin img{width:100%;border-radius:14px;display:block;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.wfin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,48px);align-items:center}.wfin img,.wfin video{width:100%;border-radius:14px;display:block;box-shadow:0 20px 60px rgba(0,0,0,.45);background:#000}.wsh button{display:inline-flex;align-items:center;gap:8px;font-weight:600}.wsh svg{width:18px;height:18px}.wsh .wa{background:#25d366;border-color:#25d366;color:#06170d}.wsh .ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7);border:0;color:#fff}
 .wbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.wfin .pri{background:#2fd68b;color:#07130d;border:0;font-weight:600}
 .wr.lt .wrbar i{background:rgba(0,0,0,.15)}.wr.lt .wrbar i.on{background:#0b0b10}.wr.lt .wrtop,.wr.lt .wrnav{color:#0b0b10}.wr.lt button{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.6)}
 .wrnav{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:2;pointer-events:none}
-@media(max-width:700px){.wfin{grid-template-columns:1fr}.wfin img{max-width:min(240px,100%);max-height:46vh;width:auto}.wach{grid-template-columns:1fr 1fr}.wach span{font-size:13px;padding:7px 8px}.wach svg{width:20px;height:20px}}
+@media(max-width:700px){.wfin{grid-template-columns:1fr}.wfin img,.wfin video{max-width:min(220px,100%);max-height:40vh;width:auto}.wach{grid-template-columns:1fr 1fr}.wach span{font-size:13px;padding:7px 8px}.wach svg{width:20px;height:20px}}
 </style>
 <div class="wr" id="wr" hidden role="dialog" aria-modal="true" data-ia="wrA" aria-label="Travel Wrapped">
   <div class="wrtop"><div class="wrbar" id="wrbar"></div><div class="r"><span id="wrL"></span><button id="wrX" data-i="close">Close</button></div></div>
@@ -187,6 +187,8 @@ const ALIAS={'sao paulo':'GRU','sp':'GRU','rio':'GIG','rio de janeiro':'GIG','no
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const PRESETS=()=>t('presets');
 const P=(n,a,b)=>n===1?a:b;
+const WA_ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>',
+IG_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
 const I18N={
 en:{tripName:'Trip name',year:'Year',saved:'Saved trips',route:'Route',routePh:'GRU > LIS > MAD > CDG > GRU   or   New York > London > Paris',draw:'Draw route',
  hint:'Use > between stops and a new line for a separate leg. Examples:',mapA:'Trip map',loading:'Loading map…',frame:'Framing',vRoute:'Route',vWorld:'World',replayT:'Animate again',exportPng:'Export PNG',
@@ -213,7 +215,7 @@ en:{tripName:'Trip name',year:'Year',saved:'Saved trips',route:'Route',routePh:'
  vidSaved:'Video saved',fileSaved:'File saved',imgSaved:'Image saved',bkSaved:'Backup saved',dlErr:'Couldn’t download here',imported:n=>`${n} ${P(n,'trip','trips')} imported`,badBk:'This file doesn’t look like a travel backup',
  lifetime:'Lifetime',recapY:y=>`Recap ${y}`,untitled:'Untitled',remove:n=>`Remove ${n}`,newTrip:'+ New trip',newTripName:'New trip',lifeTitle:'Lifetime recap',yearTitle:y=>`Recap ${y}`,
  removed:n=>`“${n}” removed`,undo:'Undo',myTrip:'My trip',around:p=>`${p}% of a trip around the world`,cLegs:'legs',cCountries:'countries',cConts:'continents',cFlight:'in flight',
- thinking:'Thinking…',again:'Generate again',rate:'Too many requests right now; try again in a minute.',insErr:'Couldn’t generate right now.',loadErr:m=>`Couldn’t load the map data (${m}). Reload the page.`,
+ thinking:'Thinking…',saveVid:'Save video',vidReady:'Video ready. Save it or share it below.',shareK:'Share',shareMore:'More…',saved:'Downloaded',shareText:(k,c,y)=>`${y?`My ${y}`:'My travels'} by air: ${k} km and ${c} ${P(c,'country','countries')}. Make yours at https://travel.spoolnet.dev`,waHint:'The file was downloaded: attach it in the WhatsApp chat that just opened.',igHint:'The file was downloaded. On your phone, open Instagram › Story or Post › pick it from your gallery. Instagram doesn’t accept posts straight from websites.',again:'Generate again',rate:'Too many requests right now; try again in a minute.',insErr:'Couldn’t generate right now.',loadErr:m=>`Couldn’t load the map data (${m}). Reload the page.`,
  promptLang:'in US English',cityLang:'English',
  cont:{SA:'South America',NA:'North America',EU:'Europe',AF:'Africa',AS:'Asia',OC:'Oceania',AN:'Antarctica'},
  presets:[['European summer','GRU > LIS > MAD > BCN > CDG > AMS > GRU'],['Around the world','JFK > LAX > HND > SIN > DXB > IST > JFK'],['Brazil end to end','POA > FLN > GRU > CNF > SSA > REC > FOR > MAO'],['By city name','New York > London > Paris > Rome > Cairo > Cape Town']],
@@ -248,7 +250,7 @@ pt:{tripName:'Nome da viagem',year:'Ano',saved:'Viagens salvas',route:'Rota',rou
  vidSaved:'Vídeo salvo',fileSaved:'Arquivo salvo',imgSaved:'Imagem salva',bkSaved:'Backup salvo',dlErr:'Não deu pra baixar aqui',imported:n=>`${n} ${P(n,'viagem importada','viagens importadas')}`,badBk:'Esse arquivo não parece um backup do travel',
  lifetime:'Lifetime',recapY:y=>`Recap ${y}`,untitled:'Sem nome',remove:n=>`Remover ${n}`,newTrip:'+ Nova viagem',newTripName:'Nova viagem',lifeTitle:'Lifetime recap',yearTitle:y=>`Recap de ${y}`,
  removed:n=>`“${n}” removida`,undo:'Desfazer',myTrip:'Minha viagem',around:p=>`${p}% da volta ao mundo`,cLegs:'trechos',cCountries:'países',cConts:'continentes',cFlight:'de voo',
- thinking:'Pensando…',again:'Gerar de novo',rate:'Muitos pedidos agora; tente de novo em um minuto.',insErr:'Não foi possível gerar agora.',loadErr:m=>`Não consegui carregar os dados do mapa (${m}). Recarregue a página.`,
+ thinking:'Pensando…',saveVid:'Salvar vídeo',vidReady:'Vídeo pronto. Salve ou compartilhe aqui embaixo.',shareK:'Compartilhar',shareMore:'Mais…',saved:'Baixado',shareText:(k,c,y)=>`${y?`Meu ${y}`:'Minhas viagens'} em voos: ${k} km e ${c} ${P(c,'país','países')}. Faça o seu em https://travel.spoolnet.dev`,waHint:'O arquivo foi baixado: anexe na conversa do WhatsApp que abriu.',igHint:'O arquivo foi baixado. No celular, abra o Instagram › Story ou Post › escolha na galeria. O Instagram não aceita posts direto de sites.',again:'Gerar de novo',rate:'Muitos pedidos agora; tente de novo em um minuto.',insErr:'Não foi possível gerar agora.',loadErr:m=>`Não consegui carregar os dados do mapa (${m}). Recarregue a página.`,
  promptLang:'em português do Brasil',cityLang:'português',
  cont:{SA:'América do Sul',NA:'América do Norte',EU:'Europa',AF:'África',AS:'Ásia',OC:'Oceania',AN:'Antártida'},
  presets:[['Europa de verão','GRU > LIS > MAD > BCN > CDG > AMS > GRU'],['Volta ao mundo','GRU > JFK > LAX > HND > SIN > DXB > IST > GRU'],['Brasil de ponta a ponta','POA > FLN > GRU > CNF > SSA > REC > FOR > MAO'],['Por cidades','São Paulo > Buenos Aires > Santiago > Lima > Bogotá > Cidade do México']],
@@ -458,14 +460,28 @@ function wrapped(){const T=trip;if(!T?.legs.length)return;const A=T.ach||achieve
    ['w',`<p class="kick">${t('longK')}</p><p class="mid">${esc(lo.a.code||lo.a.city)} → ${esc(lo.b.code||lo.b.city)}</p><p class="sub">${t('s6',nf.format(lo.km),esc(lo.a.city),esc(lo.b.city),nf.format(lo.h))}</p>`],
    ['d',`<p class="kick">${t('farK')}</p><p class="mid">${esc(far?.city||'')}</p><p class="sub">${t('s7',nf.format(fk),esc(H?.city||''))}${far?.iso?' · '+esc(cname(far.iso)):''}</p>`],
    ['g',`<p class="kick">${t('achK')}</p><p class="big">${on.length}<span style="font-size:.4em">/${A.length}</span></p><div class="wach">${on.slice(0,8).map(a=>`<span>${badge(a.g,true,'rgba(255,255,255,.22)')}${esc(a.n)}</span>`).join('')||`<span>${t('none')}</span>`}${on.length>8?`<span>${t('more',on.length-8)}</span>`:''}</div>`],
-   ['d',`<div class="wfin"><div><p class="kick">${t('readyK')}</p><p class="mid">${t('readyM')}</p><div class="wbtn"><button class="pri" id="wrVid">${t('genVid')}</button><button id="wrSave">${t('saveImg')}</button></div><p class="small" style="opacity:.75;margin-top:12px">${t('vidNote',DUR)}</p></div><img id="wrImg" alt="${t('storyAlt')}"></div>`]];
+   ['d',`<div class="wfin"><div><p class="kick">${t('readyK')}</p><p class="mid" style="font-size:clamp(34px,5vw,64px)">${t('readyM')}</p><div class="wbtn"><button class="pri" id="wrVid">${t('genVid')}</button><button id="wrSave">${t('saveImg')}</button></div>
+<p class="small" id="wrNote" style="opacity:.75;margin-top:12px">${t('vidNote',DUR)}</p>
+<p class="kick" style="margin-top:26px">${t('shareK')}</p><div class="wbtn wsh"><button id="shWa" class="wa">${WA_ICON}WhatsApp</button><button id="shIg" class="ig">${IG_ICON}Instagram</button><button id="shMore" hidden>${t('shareMore')}</button></div><p class="small" id="shNote" style="opacity:.75;margin-top:10px"></p></div>
+<div class="wprev"><img id="wrImg" alt="${t('storyAlt')}"><video id="wrVidEl" muted loop playsinline hidden></video></div></div>`]];
   wrN=S.length;$('#wrs').innerHTML=S.map(([c,h])=>`<section class="sl ${c}"><div class="in">${h}</div></section>`).join('');
   $('#wrbar').innerHTML=S.map(()=>'<i></i>').join('');$('#wrL').textContent=`Wrapped · ${yy}`;
   $('#wr').hidden=false;document.body.style.overflow='hidden';$('#wrs').scrollLeft=0;wrGo(0,true);$('#wrX').focus();
   requestAnimationFrame(()=>{const cv2=$('#wrMap');if(!cv2)return;const W=cv2.clientWidth,Hh=cv2.clientHeight,dpr=Math.min(2,devicePixelRatio||1);cv2.width=W*dpr;cv2.height=Hh*dpr;
     withPal(DARK,()=>{const p=proj(W,Hh,16,view,16),c=cv2.getContext('2d');c.drawImage(dotLayer(W,Hh,p,dpr,Math.max(4.5,Math.min(8,W/140))),0,0);c.setTransform(dpr,0,0,dpr,0,0);scene(c,W,Hh,p,1,{})})});
-  document.fonts.ready.then(()=>{story=storyCard();$('#wrImg').src=story.toDataURL('image/png')});
-  $('#wrSave').onclick=()=>saveCanvas(story||storyCard(),'wrapped');$('#wrVid').onclick=e=>makeVideo(e.currentTarget)}
+  storyBlob=null;vidBlob=null;
+  document.fonts.ready.then(()=>{story=storyCard();$('#wrImg').src=story.toDataURL('image/png');story.toBlob(b=>storyBlob=b,'image/png')});
+  const base=`wrapped-${yearSel==='all'?'lifetime':yearSel||'trip'}`;
+  $('#wrSave').onclick=async()=>{const b=storyBlob||await new Promise(r=>(story||storyCard()).toBlob(r,'image/png'));saveFile(b,base+'.png',t('imgSaved'),story)};
+  $('#wrVid').onclick=async e=>{const btn=e.currentTarget;if(vidBlob){saveFile(vidBlob,base+'.'+vidExt,t('vidSaved'));return}
+    const b=await makeVideo(btn);if(!b)return;vidBlob=b;btn.textContent=t('saveVid');$('#wrNote').textContent=t('vidReady');
+    const v=$('#wrVidEl');v.src=URL.createObjectURL(b);v.hidden=false;$('#wrImg').hidden=true;v.play().catch(()=>{})};
+  const media=()=>vidBlob?new File([vidBlob],base+'.'+vidExt,{type:vidBlob.type}):storyBlob?new File([storyBlob],base+'.png',{type:'image/png'}):null;
+  const msg=t('shareText',nf.format(T.km),T.isos.length,yearSel&&yearSel!=='all'?yearSel:'');
+  const tryShare=async()=>{const f=media();if(!f||!canShareFile(f))return false;try{await navigator.share({files:[f],text:msg});return true}catch(err){return err?.name==='AbortError'}};
+  $('#shWa').onclick=async()=>{if(await tryShare())return;const f=media();if(f)await saveFile(f,f.name,t('saved'));openOut('https://wa.me/?text='+encodeURIComponent(msg));$('#shNote').textContent=t('waHint')};
+  $('#shIg').onclick=async()=>{if(await tryShare())return;const f=media();if(f)await saveFile(f,f.name,t('saved'));$('#shNote').textContent=t('igHint')};
+  const probe=new File([new Blob(['x'],{type:'image/png'})],'x.png',{type:'image/png'});if(canShareFile(probe)){$('#shMore').hidden=false;$('#shMore').onclick=tryShare}}
 function wrGo(i,inst){wrI=Math.max(0,Math.min(wrN-1,i));const s=$('#wrs');s.scrollTo({left:wrI*s.clientWidth,behavior:inst||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   [...$('#wrbar').children].forEach((b,k)=>b.classList.toggle('on',k<=wrI));wrTone();$('#wrP').disabled=wrI===0;$('#wrN').textContent=wrI===wrN-1?t('close'):t('next')}
 function wrTone(){$('#wr').classList.toggle('lt',!!$('#wrs').children[wrI]?.classList.contains('w'))}
@@ -515,17 +531,20 @@ async function makeVideo(btn){if(vidBusy)return;vidBusy=true;const lab=btn.textC
       const done=new Promise(r=>rec.onstop=r);rec.start();const t0=performance.now();
       await new Promise(r=>{const f=()=>{const t=(performance.now()-t0)/1000;draw(c,Math.min(DUR,t));setP(t/(DUR+1));if(t<DUR+1)requestAnimationFrame(f);else r()};f()});
       rec.stop();await done;blob=new Blob(parts,{type:mt.split(';')[0]})}
-    window.__lastVideo=blob;
-    await saveBlob(blob,`wrapped-${yearSel==='all'?'lifetime':yearSel||'viagem'}.${ext}`,true)}
+    window.__lastVideo=blob;vidExt=ext;btn.disabled=false;vidBusy=false;return blob}
   catch(e){console.error(e);toast(e?.message==='nosupport'?t('noVid'):t('vidErr'))}
-  btn.disabled=false;btn.textContent=lab;vidBusy=false}
-async function saveBlob(blob,fn,isVid){if(downloads){try{await downloads.save({filename:fn,data:blob});toast(isVid?t('vidSaved'):t('fileSaved'));return}catch(e){if(e?.code==='declined')return}}
-  const u=URL.createObjectURL(blob);try{const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove()}catch(e){}
-  if(isVid){$('#dlgImg').hidden=true;let v=$('#dlgVid');if(!v){v=document.createElement('video');v.id='dlgVid';v.controls=true;v.playsInline=true;v.style.cssText='width:100%;max-height:70vh;border-radius:10px;display:block;background:#000';$('#dlg').prepend(v)}
-    v.hidden=false;v.src=u;$('#dlgT').textContent=t('vidHint');$('#dlg').showModal()}}
-async function saveCanvas(o,base){const blob=await new Promise(r=>o.toBlob(r,'image/png')),fn=(base.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'recap')+'.png';
-  if(downloads){try{await downloads.save({filename:fn,data:blob});toast(t('imgSaved'));return}catch(e){if(e?.code==='declined')return}}
-  showImg(o)}
+  btn.disabled=false;btn.textContent=lab;vidBusy=false;return null}
+let storyBlob=null,vidBlob=null,vidExt='mp4';
+const inArtifact=!!window.claude;
+const canShareFile=f=>{try{return !!(window.isSecureContext&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
+function openOut(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+// baixa direto; no claude.ai usa a capacidade downloads; sem ela, mostra a prévia
+async function saveFile(blob,fn,okMsg,canvas){
+  if(downloads){try{await downloads.save({filename:fn,data:blob});toast(okMsg);return true}catch(e){if(e?.code==='declined')return false}}
+  if(!inArtifact){try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast(okMsg);return true}catch(e){}}
+  if(canvas)showImg(canvas);else showVid(blob);return false}
+function showVid(blob){$('#dlgImg').hidden=true;let v=$('#dlgVid');if(!v){v=document.createElement('video');v.id='dlgVid';v.controls=true;v.playsInline=true;v.style.cssText='width:100%;max-height:70vh;border-radius:10px;display:block;background:#000';$('#dlg').prepend(v)}
+  v.hidden=false;v.src=URL.createObjectURL(blob);$('#dlgT').textContent=t('vidHint');$('#dlg').showModal()}
 $('#wrB').onclick=wrapped;$('#wrX').onclick=wrClose;$('#wrP').onclick=()=>wrGo(wrI-1);$('#wrN').onclick=()=>wrI===wrN-1?wrClose():wrGo(wrI+1);
 $('#wrs').addEventListener('scroll',()=>{const s=$('#wrs'),i=Math.round(s.scrollLeft/s.clientWidth);if(i!==wrI){wrI=i;[...$('#wrbar').children].forEach((b,k)=>b.classList.toggle('on',k<=i));wrTone();$('#wrP').disabled=i===0;$('#wrN').textContent=i===wrN-1?t('close'):t('next')}},{passive:true});
 $('#wr').addEventListener('keydown',e=>{if(e.key==='Escape')wrClose();else if(e.key==='ArrowRight')wrGo(wrI+1);else if(e.key==='ArrowLeft')wrGo(wrI-1)});
@@ -616,8 +635,7 @@ function card(){
 }
 $('#export').onclick=async()=>{if(!trip)return;await document.fonts.ready;const o=card();
   const blob=await new Promise(r=>o.toBlob(r,'image/png')),fn=(($('#name').value||'recap').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'recap')+'.png';
-  if(downloads){try{await downloads.save({filename:fn,data:blob});toast(t('imgSaved'));return}catch(e){if(e?.code==='declined'){return}}}
-  showImg(o)};
+  saveFile(blob,fn,t('imgSaved'),o)};
 $('#dlgX').onclick=()=>{$('#dlgVid')?.pause();$('#dlg').close()};
 function showImg(o){$('#dlgImg').hidden=false;const v=$('#dlgVid');if(v){v.pause();v.hidden=true}$('#dlgT').textContent=t('holdImg');$('#dlgImg').src=o.toDataURL('image/png');$('#dlg').showModal()}
 

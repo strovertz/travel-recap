@@ -125,6 +125,8 @@ Os scripts `scripts/logo_*` regeram tudo.
 
 O botão **Gerar vídeo**, na última tela do Wrapped, desenha cada quadro num `<canvas>` e codifica em H.264 com a API WebCodecs ([mp4-muxer](https://github.com/Vanilagy/mp4-muxer) monta o arquivo). São 14 s a 30 fps, que ficam prontos em poucos segundos. Em navegadores sem WebCodecs, o app grava o canvas em tempo real com `MediaRecorder` (WebM ou MP4).
 
+Depois de gerado, o botão vira **Salvar vídeo** e baixa no clique. Os botões **WhatsApp** e **Instagram** usam o menu de compartilhar do celular (Web Share API) com o arquivo anexado. No computador, o WhatsApp abre o WhatsApp Web com a mensagem pronta e o arquivo é baixado pra anexar. O Instagram não aceita posts direto de sites, então ali o arquivo é baixado com as instruções pra postar pelo celular.
+
 ## Rodando
 
 Não tem build nem dependências pra instalar.
