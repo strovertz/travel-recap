@@ -30,6 +30,8 @@ Você escreve isso, ele devolve:
 - **Destaques:** trecho mais longo e mais curto, pontos mais ao norte e ao sul
 - **Recap do ano:** junta todas as viagens do ano num mapa só
 - **Lifetime recap:** todas as viagens de todos os anos, com um resumo *ano a ano* (km, viagens e países por ano; clique num ano para abrir o recap dele)
+- **Wrapped** em telas estilo stories, com imagem 1080×1920 pra postar
+- **25 conquistas** com progresso, calculadas pra viagem, o ano ou a vida toda
 - **Exportar PNG** 1080×1350, no formato de post
 - **Modo claro e escuro**, com a escolha lembrada
 - **Viagens salvas** no navegador, cada uma com seu ano
@@ -60,6 +62,34 @@ No recap do ano e no lifetime, o card mostra:
 O card segue o tema da tela: no modo claro sai claro, no escuro sai escuro.
 
 <br clear="right">
+
+## Wrapped
+
+No recap do ano ou no lifetime, o botão **Wrapped** abre uma sequência de telas, como os stories: quantas viagens e voos, km, tempo no ar, países, seu aeroporto casa, o voo mais longo, o lugar mais longe de casa e as conquistas desbloqueadas. Navegue com as setas do teclado, os botões ou deslizando. A última tela gera a imagem vertical pronta pra postar.
+
+<table>
+<tr>
+<td width="62%"><img src="docs/wrapped.png" alt="Tela do Wrapped com os km voados"></td>
+<td width="38%"><img src="docs/story.png" alt="Imagem do Wrapped em formato de story"></td>
+</tr>
+</table>
+
+## Conquistas
+
+São 25, em seis grupos. Cada uma mostra o progresso até ser desbloqueada.
+
+| Grupo | Conquistas |
+|---|---|
+| Distância | Decolagem · Mil quilômetros · Volta ao mundo (40.075 km) · Duas voltas · Rumo à Lua (384.400 km) |
+| Voos | Ultra longo (+12.000 km) · Pulinho (−500 km) · Frequent flyer (20 trechos) · Maratona aérea (50) · Aeroporto casa (10 passagens) |
+| Países | Carimbo no passaporte (2) · Colecionador (10) · Cidadão do mundo (25) · Explorador (50) |
+| Continentes | Dois · Quatro · Todos os 6 habitados |
+| Geografia | Linha do Equador · Linha de data · Greenwich · Círculo polar · Fim do mundo (ao sul de 50°S) · Norte extremo (ao norte de 60°N) |
+| Viagens | Viajante em série (5 viagens) · Jet lag (8 fusos entre duas paradas) |
+
+As travessias (Equador, linha de data, Greenwich e círculo polar) são medidas sobre o caminho real de grande círculo, então um GRU → HND que passa pelo Ártico conta.
+
+<img src="docs/conquistas.png" alt="Grade das 25 conquistas" width="100%">
 
 ## Como escrever a rota
 
