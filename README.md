@@ -1,6 +1,8 @@
 <div align="center">
 
-# ✈ travel-recap
+<img src="brand/logo-light.svg" alt="travel.spoolnet.dev" width="420">
+
+# travel-recap
 
 **Seu ano (e sua vida) de viagens num mapa só.**
 Digite a rota, veja os arcos se desenhando no mapa-múndi e exporte o recap pra postar.
@@ -32,9 +34,10 @@ Você escreve isso, ele devolve:
 - **Lifetime recap:** todas as viagens de todos os anos, com um resumo *ano a ano* (km, viagens e países por ano; clique num ano para abrir o recap dele)
 - **Wrapped** em telas estilo stories, com imagem 1080×1920 pra postar
 - **25 conquistas** com progresso, calculadas pra viagem, o ano ou a vida toda
+- **Vídeo do Wrapped** em MP4 1080×1920, gerado no navegador (WebCodecs), sem servidor
 - **Exportar PNG** 1080×1350, no formato de post
+- **Viagens salvas** na conta Claude (quando aberto no claude.ai) ou no navegador, com **backup em .json** pra levar de um aparelho pro outro
 - **Modo claro e escuro**, com a escolha lembrada
-- **Viagens salvas** no navegador, cada uma com seu ano
 
 <table>
 <tr>
@@ -102,6 +105,24 @@ As travessias (Equador, linha de data, Greenwich e círculo polar) são medidas 
 | `GRU > LIS` ⏎ `MAD > CDG` | Linha nova começa um trecho separado (ex.: Lisboa→Madri de trem, sem arco) |
 
 Também valem `->`, `→`, `,` e `;` como separadores. Quando a cidade tem mais de um aeroporto, o app usa o principal: São Paulo vira GRU, Nova York vira JFK e Londres vira LHR. Se o nome existe em mais de um país (Santiago, Valencia, San José…), o app escolhe o mais próximo das paradas vizinhas; a tabela de trechos mostra o país de cada parada pra você conferir.
+
+## Logo
+
+O símbolo é um globo-novelo em pixel art: os continentes em pontos (projeção ortográfica real), os fios do novelo como meridianos e a ponta solta virando a rota de um avião. Os arquivos estão em [`brand/`](brand/):
+
+| Arquivo | Uso |
+|---|---|
+| `logo-light.svg` / `logo-dark.svg` | Logotipo com nome, fundo claro/escuro (há versões `-transparent`) |
+| `symbol-light.svg` / `symbol-dark.svg` | Só o símbolo (grade 48×48) |
+| `favicon.svg` | Favicon 16×16 desenhado à mão, troca de cor no modo escuro do sistema |
+| `favicon-16/32/48.png`, `apple-touch-icon.png` | Ícones em PNG |
+| `og-image.png` | Imagem de compartilhamento 1200×630 |
+
+Os scripts `scripts/logo_*` regeram tudo.
+
+## Vídeo sem servidor
+
+O botão **Gerar vídeo**, na última tela do Wrapped, desenha cada quadro num `<canvas>` e codifica em H.264 com a API WebCodecs ([mp4-muxer](https://github.com/Vanilagy/mp4-muxer) monta o arquivo). São 14 s a 30 fps, que ficam prontos em poucos segundos. Em navegadores sem WebCodecs, o app grava o canvas em tempo real com `MediaRecorder` (WebM ou MP4).
 
 ## Rodando
 
