@@ -1,0 +1,539 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  travel - bootstrap: provedor OIDC do GitHub, role de deploy (GitHub Actions) e
+  bucket de artefatos. Deploy manual, uma vez, por um admin (stack travel-bootstrap).
+
+Parameters:
+  CreateOidcProvider:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "true"
+    Description: >-
+      "true" cria o provedor OIDC token.actions.githubusercontent.com. Use "false"
+      se a conta já tiver um (só pode existir um por conta) e informe ExistingOidcProviderArn.
+  ExistingOidcProviderArn:
+    Type: String
+    Default: ""
+    Description: ARN do provedor OIDC do GitHub já existente (usado só quando CreateOidcProvider = false).
+  GitHubRepo:
+    Type: String
+    Default: strovertz/travel-recap
+    Description: Repositório owner/nome autorizado a assumir a role de deploy.
+  DeployRoleName:
+    Type: String
+    Default: travel-deploy
+    AllowedPattern: "^travel-[A-Za-z0-9-]+$"
+    Description: Nome da role de deploy (precisa começar com travel-).
+
+Conditions:
+  CreateOidc: !Equals [!Ref CreateOidcProvider, "true"]
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateOidc
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  ArtifactsBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub travel-artifacts-${AWS::AccountId}
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+            BucketKeyEnabled: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-api-zips
+            Status: Enabled
+            Prefix: api/
+            ExpirationInDays: 30
+          - Id: expire-reminders-zips
+            Status: Enabled
+            Prefix: reminders/
+            ExpirationInDays: 30
+          - Id: abort-multipart
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  ArtifactsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ArtifactsBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource:
+              - !GetAtt ArtifactsBucket.Arn
+              - !Sub ${ArtifactsBucket.Arn}/*
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Ref DeployRoleName
+      Description: Role assumida pelo GitHub Actions (OIDC) para deploy do travel.
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - CreateOidc
+                - !Ref GitHubOidcProvider
+                - !Ref ExistingOidcProviderArn
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub:
+                  - !Sub repo:${GitHubRepo}:ref:refs/heads/main
+                  - !Sub repo:${GitHubRepo}:environment:prod
+      ManagedPolicyArns:
+        - !Ref DeployPolicyCore
+        - !Ref DeployPolicyEdge
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  # Limite de permissões obrigatório para toda role travel-* criada pelo pipeline.
+  # Mesmo que a role de deploy escreva uma política inline ampla, a role da
+  # aplicação nunca passa disto.
+  AppBoundaryPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: travel-app-boundary
+      Description: Permissions boundary das roles de execução do travel.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AppData
+            Effect: Allow
+            Action:
+              - dynamodb:GetItem
+              - dynamodb:PutItem
+              - dynamodb:UpdateItem
+              - dynamodb:DeleteItem
+              - dynamodb:Query
+              - dynamodb:BatchGetItem
+              - dynamodb:BatchWriteItem
+              - dynamodb:ConditionCheckItem
+            Resource:
+              - !Sub arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/travel-*
+              - !Sub arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/travel-*/index/*
+          - Sid: AppDocs
+            Effect: Allow
+            Action:
+              - s3:GetObject
+              - s3:PutObject
+              - s3:DeleteObject
+              - s3:ListBucket
+            Resource:
+              - !Sub arn:${AWS::Partition}:s3:::travel-docs-${AWS::AccountId}
+              - !Sub arn:${AWS::Partition}:s3:::travel-docs-${AWS::AccountId}/*
+          - Sid: AppMailAuthLogs
+            Effect: Allow
+            Action:
+              - ses:SendEmail
+              - ses:SendRawEmail
+              - cognito-idp:AdminDeleteUser
+              - logs:CreateLogStream
+              - logs:PutLogEvents
+            Resource: "*"
+
+  # Permissões de CloudFormation, S3, Lambda, IAM, logs, EventBridge, DynamoDB.
+  DeployPolicyCore:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: travel-deploy-core
+      Description: travel deploy - CloudFormation, S3, Lambda, IAM (travel-*), logs, eventos, DynamoDB.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: CfnStacks
+            Effect: Allow
+            Action:
+              - cloudformation:CreateStack
+              - cloudformation:UpdateStack
+              - cloudformation:CreateChangeSet
+              - cloudformation:ExecuteChangeSet
+              - cloudformation:DeleteChangeSet
+              - cloudformation:DescribeChangeSet
+              - cloudformation:ListChangeSets
+              - cloudformation:DescribeStacks
+              - cloudformation:DescribeStackEvents
+              - cloudformation:DescribeStackResource
+              - cloudformation:DescribeStackResources
+              - cloudformation:ListStackResources
+              - cloudformation:GetTemplate
+              - cloudformation:GetTemplateSummary
+              - cloudformation:TagResource
+              - cloudformation:CancelUpdateStack
+              - cloudformation:ContinueUpdateRollback
+              - cloudformation:RollbackStack
+            Resource: !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/travel-*/*
+          - Sid: CfnProtectBootstrapAndBudget
+            Effect: Deny
+            Action:
+              - cloudformation:CreateStack
+              - cloudformation:UpdateStack
+              - cloudformation:DeleteStack
+              - cloudformation:CreateChangeSet
+              - cloudformation:ExecuteChangeSet
+            Resource:
+              - !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/travel-bootstrap/*
+              - !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/travel-budget/*
+          - Sid: CfnGlobal
+            Effect: Allow
+            Action:
+              - cloudformation:ValidateTemplate
+              - cloudformation:GetTemplateSummary
+              - cloudformation:ListExports
+              - cloudformation:ListImports
+              - cloudformation:ListStacks
+            Resource: "*"
+          - Sid: S3ObjectsArtifactsAndSite
+            Effect: Allow
+            Action:
+              - s3:GetObject
+              - s3:PutObject
+              - s3:DeleteObject
+            Resource:
+              - !Sub ${ArtifactsBucket.Arn}/*
+              - !Sub arn:${AWS::Partition}:s3:::travel-site-${AWS::AccountId}/*
+          - Sid: S3BucketsTravel
+            Effect: Allow
+            Action:
+              - s3:ListBucket
+              - s3:CreateBucket
+              - s3:GetBucket*
+              - s3:PutBucket*
+              - s3:DeleteBucketPolicy
+              - s3:GetEncryptionConfiguration
+              - s3:PutEncryptionConfiguration
+              - s3:GetLifecycleConfiguration
+              - s3:PutLifecycleConfiguration
+              - s3:GetAccelerateConfiguration
+              - s3:GetReplicationConfiguration
+              - s3:GetAnalyticsConfiguration
+              - s3:GetInventoryConfiguration
+              - s3:GetMetricsConfiguration
+              - s3:GetIntelligentTieringConfiguration
+            Resource:
+              - !GetAtt ArtifactsBucket.Arn
+              - !Sub arn:${AWS::Partition}:s3:::travel-site-${AWS::AccountId}
+              - !Sub arn:${AWS::Partition}:s3:::travel-docs-${AWS::AccountId}
+          - Sid: DynamoTable
+            Effect: Allow
+            Action:
+              - dynamodb:CreateTable
+              - dynamodb:UpdateTable
+              - dynamodb:DescribeTable
+              - dynamodb:DescribeTimeToLive
+              - dynamodb:UpdateTimeToLive
+              - dynamodb:DescribeContinuousBackups
+              - dynamodb:UpdateContinuousBackups
+              - dynamodb:DescribeContributorInsights
+              - dynamodb:DescribeKinesisStreamingDestination
+              - dynamodb:GetResourcePolicy
+              - dynamodb:TagResource
+              - dynamodb:UntagResource
+              - dynamodb:ListTagsOfResource
+            Resource:
+              - !Sub arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/travel-*
+          - Sid: LambdaFunctions
+            Effect: Allow
+            Action:
+              - lambda:CreateFunction
+              - lambda:UpdateFunctionCode
+              - lambda:UpdateFunctionConfiguration
+              - lambda:GetFunction
+              - lambda:GetFunctionConfiguration
+              - lambda:GetFunctionCodeSigningConfig
+              - lambda:GetRuntimeManagementConfig
+              - lambda:GetFunctionRecursionConfig
+              - lambda:ListVersionsByFunction
+              - lambda:PutFunctionConcurrency
+              - lambda:DeleteFunctionConcurrency
+              - lambda:GetFunctionConcurrency
+              - lambda:CreateFunctionUrlConfig
+              - lambda:UpdateFunctionUrlConfig
+              - lambda:GetFunctionUrlConfig
+              - lambda:AddPermission
+              - lambda:RemovePermission
+              - lambda:GetPolicy
+              - lambda:TagResource
+              - lambda:UntagResource
+              - lambda:ListTags
+            Resource:
+              - !Sub arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:travel-*
+          - Sid: IamCreateAppRolesWithBoundary
+            Effect: Allow
+            Action:
+              - iam:CreateRole
+              - iam:PutRolePolicy
+              - iam:PutRolePermissionsBoundary
+            Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/travel-*
+            Condition:
+              StringEquals:
+                iam:PermissionsBoundary: !Ref AppBoundaryPolicy
+          - Sid: SsmTravelParams
+            Effect: Allow
+            Action:
+              - ssm:GetParameter
+              - ssm:PutParameter
+            Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/travel/*
+          - Sid: IamAppRoles
+            Effect: Allow
+            Action:
+              - iam:GetRole
+              - iam:UpdateRole
+              - iam:UpdateRoleDescription
+              - iam:UpdateAssumeRolePolicy
+              - iam:GetRolePolicy
+              - iam:DeleteRolePolicy
+              - iam:ListRolePolicies
+              - iam:ListAttachedRolePolicies
+              - iam:TagRole
+              - iam:UntagRole
+            Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/travel-*
+          - Sid: IamPassAppRolesToLambda
+            Effect: Allow
+            Action: iam:PassRole
+            Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/travel-*
+            Condition:
+              StringEquals:
+                iam:PassedToService: lambda.amazonaws.com
+          - Sid: IamKeepBoundary
+            Effect: Deny
+            Action: iam:DeleteRolePermissionsBoundary
+            Resource: "*"
+          - Sid: IamProtectPrivilegedRoles
+            Effect: Deny
+            Action: iam:*
+            Resource:
+              - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/${DeployRoleName}
+              - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/travel-budget-*
+          - Sid: Logs
+            Effect: Allow
+            Action:
+              - logs:CreateLogGroup
+              - logs:PutRetentionPolicy
+              - logs:TagResource
+              - logs:UntagResource
+              - logs:TagLogGroup
+              - logs:ListTagsForResource
+              - logs:ListTagsLogGroup
+            Resource:
+              - !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/travel-*
+              - !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/travel-*:*
+          - Sid: LogsDescribe
+            Effect: Allow
+            Action: logs:DescribeLogGroups
+            Resource: "*"
+          - Sid: EventsRules
+            Effect: Allow
+            Action:
+              - events:PutRule
+              - events:DescribeRule
+              - events:EnableRule
+              - events:PutTargets
+              - events:RemoveTargets
+              - events:ListTargetsByRule
+              - events:TagResource
+              - events:UntagResource
+              - events:ListTagsForResource
+            Resource: !Sub arn:${AWS::Partition}:events:${AWS::Region}:${AWS::AccountId}:rule/travel-*
+
+  # Permissões de borda e serviços gerenciados (CloudFront, WAF, ACM, Cognito, SES).
+  DeployPolicyEdge:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: travel-deploy-edge
+      Description: travel deploy - CloudFront, WAF, ACM, Cognito, SES.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: CloudFrontDistribution
+            Effect: Allow
+            Action:
+              - cloudfront:GetDistribution
+              - cloudfront:GetDistributionConfig
+              - cloudfront:UpdateDistribution
+              - cloudfront:AssociateDistributionWebACL
+              - cloudfront:CreateInvalidation
+              - cloudfront:GetInvalidation
+              - cloudfront:ListInvalidations
+              - cloudfront:TagResource
+              - cloudfront:UntagResource
+              - cloudfront:ListTagsForResource
+            Resource: !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/*
+          - Sid: CloudFrontCreateAndPolicies
+            # CreateDistribution e as políticas/OAC/funções não aceitam escopo por nome.
+            Effect: Allow
+            Action:
+              - cloudfront:CreateDistribution
+              - cloudfront:CreateOriginAccessControl
+              - cloudfront:GetOriginAccessControl
+              - cloudfront:GetOriginAccessControlConfig
+              - cloudfront:UpdateOriginAccessControl
+              - cloudfront:ListOriginAccessControls
+              - cloudfront:CreateResponseHeadersPolicy
+              - cloudfront:GetResponseHeadersPolicy
+              - cloudfront:GetResponseHeadersPolicyConfig
+              - cloudfront:UpdateResponseHeadersPolicy
+              - cloudfront:ListResponseHeadersPolicies
+              - cloudfront:GetCachePolicy
+              - cloudfront:GetOriginRequestPolicy
+              - cloudfront:ListCachePolicies
+              - cloudfront:ListOriginRequestPolicies
+              - cloudfront:CreateFunction
+              - cloudfront:UpdateFunction
+              - cloudfront:PublishFunction
+              - cloudfront:DescribeFunction
+              - cloudfront:GetFunction
+              - cloudfront:DeleteFunction
+              - cloudfront:DeleteResponseHeadersPolicy
+            Resource: "*"
+          - Sid: CloudFrontFlatRatePlan
+            # AWS::PricingPlanManager::Subscription (SubscribeFreePlan=true no edge.yaml).
+            Effect: Allow
+            Action:
+              - pricingplanmanager:CreateSubscription
+              - pricingplanmanager:GetSubscription
+              - pricingplanmanager:ListSubscriptions
+              - pricingplanmanager:UpdateSubscription
+              - pricingplanmanager:CancelSubscriptionChange
+              - pricingplanmanager:AssociateResourcesToSubscription
+              - cloudwatch:GetMetricData
+              - shield:ListProtections
+            Resource: "*"
+          - Sid: Wafv2
+            Effect: Allow
+            Action:
+              - wafv2:CreateWebACL
+              - wafv2:UpdateWebACL
+              - wafv2:GetWebACL
+              - wafv2:ListWebACLs
+              - wafv2:TagResource
+              - wafv2:UntagResource
+              - wafv2:ListTagsForResource
+              - wafv2:GetWebACLForResource
+            Resource:
+              - !Sub arn:${AWS::Partition}:wafv2:${AWS::Region}:${AWS::AccountId}:global/webacl/travel-*/*
+              - !Sub arn:${AWS::Partition}:wafv2:${AWS::Region}:${AWS::AccountId}:global/managedruleset/*/*
+          - Sid: Acm
+            Effect: Allow
+            Action:
+              - acm:RequestCertificate
+              - acm:DescribeCertificate
+              - acm:AddTagsToCertificate
+              - acm:ListTagsForCertificate
+              - acm:ListCertificates
+            Resource: "*"
+          - Sid: CognitoCreate
+            # CreateUserPool não aceita escopo por ARN; exige tag app=travel.
+            Effect: Allow
+            Action: cognito-idp:CreateUserPool
+            Resource: "*"
+            Condition:
+              StringEquals:
+                aws:RequestTag/app: travel
+          - Sid: CognitoManage
+            Effect: Allow
+            Action:
+              - cognito-idp:DescribeUserPool
+              - cognito-idp:UpdateUserPool
+              - cognito-idp:GetUserPoolMfaConfig
+              - cognito-idp:SetUserPoolMfaConfig
+              - cognito-idp:CreateUserPoolDomain
+              - cognito-idp:UpdateUserPoolDomain
+              - cognito-idp:CreateUserPoolClient
+              - cognito-idp:UpdateUserPoolClient
+              - cognito-idp:DescribeUserPoolClient
+              - cognito-idp:CreateIdentityProvider
+              - cognito-idp:UpdateIdentityProvider
+              - cognito-idp:DescribeIdentityProvider
+              - cognito-idp:CreateManagedLoginBranding
+              - cognito-idp:UpdateManagedLoginBranding
+              - cognito-idp:DescribeManagedLoginBranding
+              - cognito-idp:DescribeManagedLoginBrandingByClient
+              - cognito-idp:TagResource
+              - cognito-idp:UntagResource
+              - cognito-idp:ListTagsForResource
+            Resource: !Sub arn:${AWS::Partition}:cognito-idp:${AWS::Region}:${AWS::AccountId}:userpool/*
+          - Sid: CognitoDomainDescribe
+            Effect: Allow
+            Action: cognito-idp:DescribeUserPoolDomain
+            Resource: "*"
+          - Sid: Ses
+            Effect: Allow
+            Action:
+              - ses:CreateEmailIdentity
+              - ses:GetEmailIdentity
+              - ses:PutEmailIdentityDkimAttributes
+              - ses:PutEmailIdentityDkimSigningAttributes
+              - ses:PutEmailIdentityFeedbackAttributes
+              - ses:PutEmailIdentityMailFromAttributes
+              - ses:PutEmailIdentityConfigurationSetAttributes
+              - ses:TagResource
+              - ses:UntagResource
+              - ses:ListTagsForResource
+            Resource: !Sub arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/*
+
+Outputs:
+  AppBoundaryArn:
+    Description: Permissions boundary obrigatório das roles travel-*.
+    Value: !Ref AppBoundaryPolicy
+    Export:
+      Name: travel-AppBoundaryArn
+  ArtifactsBucket:
+    Description: Bucket de artefatos (zips das Lambdas em api/ e reminders/).
+    Value: !Ref ArtifactsBucket
+    Export:
+      Name: travel-ArtifactsBucket
+  DeployRoleArn:
+    Description: ARN da role de deploy para o GitHub Actions (secret/variável AWS_ROLE_ARN).
+    Value: !GetAtt DeployRole.Arn
+    Export:
+      Name: travel-DeployRoleArn
+  DeployRoleName:
+    Description: Nome da role de deploy (parâmetro DeployRoleName do budget.yaml).
+    Value: !Ref DeployRole
+  OidcProviderArn:
+    Description: ARN do provedor OIDC usado na relação de confiança.
+    Value: !If [CreateOidc, !Ref GitHubOidcProvider, !Ref ExistingOidcProviderArn]

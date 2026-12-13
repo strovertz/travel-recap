@@ -1,0 +1,185 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  travel - data: tabela DynamoDB única (sob demanda, PITR, TTL, teto de throughput)
+  e bucket privado de documentos (SSE-S3, versionado, CORS para APP_URL). Stack travel-data.
+
+Parameters:
+  AppUrl:
+    Type: String
+    Default: https://travel.spoolnet.dev
+    AllowedPattern: "^https://[^/]+$"
+    Description: Origem do app (sem barra final), usada no CORS do bucket de documentos.
+  TableName:
+    Type: String
+    Default: travel-main
+    AllowedPattern: "^travel-[A-Za-z0-9._-]+$"
+    Description: Nome da tabela DynamoDB.
+  MaxReadRequestUnits:
+    Type: Number
+    Default: 50
+    MinValue: 1
+    Description: Teto de leitura (RRU/s) sob demanda, na tabela e em cada GSI.
+  MaxWriteRequestUnits:
+    Type: Number
+    Default: 20
+    MinValue: 1
+    Description: Teto de escrita (WRU/s) sob demanda, na tabela e em cada GSI.
+
+Resources:
+  Table:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Ref TableName
+      BillingMode: PAY_PER_REQUEST
+      TableClass: STANDARD
+      DeletionProtectionEnabled: true
+      OnDemandThroughput:
+        MaxReadRequestUnits: !Ref MaxReadRequestUnits
+        MaxWriteRequestUnits: !Ref MaxWriteRequestUnits
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+        - AttributeName: GSI1PK
+          AttributeType: S
+        - AttributeName: GSI1SK
+          AttributeType: S
+        - AttributeName: GSI2PK
+          AttributeType: S
+        - AttributeName: GSI2SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: GSI1
+          KeySchema:
+            - AttributeName: GSI1PK
+              KeyType: HASH
+            - AttributeName: GSI1SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+          OnDemandThroughput:
+            MaxReadRequestUnits: !Ref MaxReadRequestUnits
+            MaxWriteRequestUnits: !Ref MaxWriteRequestUnits
+        - IndexName: GSI2
+          KeySchema:
+            - AttributeName: GSI2PK
+              KeyType: HASH
+            - AttributeName: GSI2SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+          OnDemandThroughput:
+            MaxReadRequestUnits: !Ref MaxReadRequestUnits
+            MaxWriteRequestUnits: !Ref MaxWriteRequestUnits
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: false # false = chave própria da AWS (sem custo); true usaria KMS gerenciada.
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  DocsBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub travel-docs-${AWS::AccountId}
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+            BucketKeyEnabled: true
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-noncurrent
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+          - Id: cleanup-delete-markers
+            Status: Enabled
+            ExpiredObjectDeleteMarker: true
+          - Id: abort-multipart
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+      CorsConfiguration:
+        CorsRules:
+          - Id: app-upload-download
+            AllowedOrigins:
+              - !Ref AppUrl
+            AllowedMethods:
+              - PUT
+              - GET
+              - HEAD
+            AllowedHeaders:
+              - "*"
+            ExposedHeaders:
+              - ETag
+            MaxAge: 3000
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  DocsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Bucket: !Ref DocsBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource:
+              - !GetAtt DocsBucket.Arn
+              - !Sub ${DocsBucket.Arn}/*
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+Outputs:
+  TableName:
+    Value: !Ref Table
+    Export:
+      Name: travel-TableName
+  TableArn:
+    Value: !GetAtt Table.Arn
+    Export:
+      Name: travel-TableArn
+  DocsBucket:
+    Value: !Ref DocsBucket
+    Export:
+      Name: travel-DocsBucket
+  DocsBucketArn:
+    Value: !GetAtt DocsBucket.Arn
+    Export:
+      Name: travel-DocsBucketArn

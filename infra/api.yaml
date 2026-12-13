@@ -1,0 +1,358 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  travel - api: Lambda da API (function URL AWS_IAM, atrás do CloudFront com OAC),
+  Lambda de lembretes agendada (EventBridge), roles de menor privilégio, log groups
+  de 7 dias e identidade SES opcional. Stack travel-api.
+
+Parameters:
+  ArtifactsBucket:
+    Type: String
+    Description: Bucket de artefatos (saída travel-ArtifactsBucket do bootstrap).
+  ApiCodeKey:
+    Type: String
+    AllowedPattern: "^api/.+\\.zip$"
+    Description: Chave S3 do zip da API (api/<git-sha>.zip).
+  RemindersCodeKey:
+    Type: String
+    AllowedPattern: "^reminders/.+\\.zip$"
+    Description: Chave S3 do zip dos lembretes (reminders/<git-sha>.zip).
+  AppUrl:
+    Type: String
+    Default: https://travel.spoolnet.dev
+    AllowedPattern: "^https://[^/]+$"
+    Description: URL pública do app (APP_URL), sem barra final.
+  SesFrom:
+    Type: String
+    Default: travel@spoolnet.dev
+    Description: Remetente dos e-mails (SES_FROM). Precisa pertencer a SesDomain.
+  SesDomain:
+    Type: String
+    Default: spoolnet.dev
+    Description: Domínio verificado no SES (identidade usada por SES_FROM).
+  CreateSesIdentity:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "true"
+    Description: >-
+      "true" cria a identidade de domínio SES (Easy DKIM). Use "false" se o domínio
+      já estiver verificado no SES desta conta/região.
+  MaxDocBytes:
+    Type: Number
+    Default: 10485760
+    Description: Tamanho máximo de um documento (MAX_DOC_BYTES).
+  MaxUserBytes:
+    Type: Number
+    Default: 209715200
+    Description: Cota de armazenamento por usuário (MAX_USER_BYTES).
+  ApiReservedConcurrency:
+    Type: Number
+    Default: 10
+    MinValue: 0
+    Description: Concorrência reservada da Lambda da API (freio de custo). Use 0 em contas novas cujo limite total é 10, onde nenhuma reserva é permitida.
+
+Conditions:
+  ReserveConcurrency: !Not [!Equals [!Ref ApiReservedConcurrency, 0]]
+  CreateSes: !Equals [!Ref CreateSesIdentity, "true"]
+
+Resources:
+  # ---------- SES ----------
+  SesIdentity:
+    Type: AWS::SES::EmailIdentity
+    Condition: CreateSes
+    Properties:
+      EmailIdentity: !Ref SesDomain
+      DkimSigningAttributes:
+        NextSigningKeyLength: RSA_2048_BIT
+      FeedbackAttributes:
+        EmailForwardingEnabled: true
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  # ---------- Logs ----------
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: /aws/lambda/travel-api
+      RetentionInDays: 7
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  RemindersLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: /aws/lambda/travel-reminders
+      RetentionInDays: 7
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  # ---------- Roles ----------
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: travel-api-role
+      PermissionsBoundary: !ImportValue travel-AppBoundaryArn
+      Description: Execução da Lambda travel-api.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: travel-api
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Logs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub ${ApiLogGroup.Arn}
+              - Sid: Table
+                Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:BatchGetItem
+                  - dynamodb:Query
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:DeleteItem
+                  - dynamodb:BatchWriteItem
+                  - dynamodb:ConditionCheckItem
+                Resource:
+                  - !ImportValue travel-TableArn
+                  - !Sub
+                    - ${TableArn}/index/*
+                    - TableArn: !ImportValue travel-TableArn
+              - Sid: DocsObjects
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                  - s3:DeleteObject
+                Resource: !Sub
+                  - ${DocsBucketArn}/*
+                  - DocsBucketArn: !ImportValue travel-DocsBucketArn
+              - Sid: DocsList
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !ImportValue travel-DocsBucketArn
+              - Sid: SendEmail
+                # No sandbox do SES a autorização também checa a identidade do destinatário,
+                # por isso identity/*; o remetente é travado em SES_FROM.
+                Effect: Allow
+                Action: ses:SendEmail
+                Resource: !Sub arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/*
+                Condition:
+                  StringEquals:
+                    ses:FromAddress: !Ref SesFrom
+              - Sid: DeleteCognitoUser
+                Effect: Allow
+                Action: cognito-idp:AdminDeleteUser
+                Resource: !ImportValue travel-UserPoolArn
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  RemindersRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: travel-reminders-role
+      PermissionsBoundary: !ImportValue travel-AppBoundaryArn
+      Description: Execução da Lambda travel-reminders.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: travel-reminders
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Logs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub ${RemindersLogGroup.Arn}
+              - Sid: TableRead
+                Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:BatchGetItem
+                  - dynamodb:Query
+                Resource:
+                  - !ImportValue travel-TableArn
+                  - !Sub
+                    - ${TableArn}/index/*
+                    - TableArn: !ImportValue travel-TableArn
+              - Sid: TableIdempotencyMarker
+                Effect: Allow
+                Action: dynamodb:PutItem
+                Resource: !ImportValue travel-TableArn
+              - Sid: SendEmail
+                Effect: Allow
+                Action: ses:SendEmail
+                Resource: !Sub arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/*
+                Condition:
+                  StringEquals:
+                    ses:FromAddress: !Ref SesFrom
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  # ---------- Lambdas ----------
+  ApiFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: travel-api
+      Description: travel API (router próprio, payload v2 via function URL)
+      Runtime: nodejs22.x
+      Architectures:
+        - arm64
+      Handler: index.handler
+      MemorySize: 256
+      Timeout: 10
+      ReservedConcurrentExecutions: !If [ReserveConcurrency, !Ref ApiReservedConcurrency, !Ref AWS::NoValue]
+      Role: !GetAtt ApiRole.Arn
+      Code:
+        S3Bucket: !Ref ArtifactsBucket
+        S3Key: !Ref ApiCodeKey
+      LoggingConfig:
+        LogGroup: !Ref ApiLogGroup
+        LogFormat: Text
+      Environment:
+        Variables:
+          TABLE_NAME: !ImportValue travel-TableName
+          DOCS_BUCKET: !ImportValue travel-DocsBucket
+          USER_POOL_ID: !ImportValue travel-UserPoolId
+          USER_POOL_CLIENT_ID: !ImportValue travel-UserPoolClientId
+          SES_FROM: !Ref SesFrom
+          APP_URL: !Ref AppUrl
+          AUTH_MODE: cognito
+          DB_MODE: dynamo
+          MAX_DOC_BYTES: !Ref MaxDocBytes
+          MAX_USER_BYTES: !Ref MaxUserBytes
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  ApiFunctionUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt ApiFunction.Arn
+      AuthType: AWS_IAM
+      InvokeMode: BUFFERED
+
+  RemindersFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: travel-reminders
+      Description: travel lembretes diários por e-mail (SES)
+      Runtime: nodejs22.x
+      Architectures:
+        - arm64
+      Handler: index.handler
+      MemorySize: 256
+      Timeout: 60
+      ReservedConcurrentExecutions: !If [ReserveConcurrency, 1, !Ref AWS::NoValue]
+      Role: !GetAtt RemindersRole.Arn
+      Code:
+        S3Bucket: !Ref ArtifactsBucket
+        S3Key: !Ref RemindersCodeKey
+      LoggingConfig:
+        LogGroup: !Ref RemindersLogGroup
+        LogFormat: Text
+      Environment:
+        Variables:
+          TABLE_NAME: !ImportValue travel-TableName
+          DOCS_BUCKET: !ImportValue travel-DocsBucket
+          USER_POOL_ID: !ImportValue travel-UserPoolId
+          USER_POOL_CLIENT_ID: !ImportValue travel-UserPoolClientId
+          SES_FROM: !Ref SesFrom
+          APP_URL: !Ref AppUrl
+          AUTH_MODE: cognito
+          DB_MODE: dynamo
+          MAX_DOC_BYTES: !Ref MaxDocBytes
+          MAX_USER_BYTES: !Ref MaxUserBytes
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  RemindersSchedule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: travel-reminders-daily
+      Description: Lembretes diários às 12:00 UTC (09:00 em São Paulo).
+      ScheduleExpression: cron(0 12 * * ? *)
+      State: ENABLED
+      Targets:
+        - Id: reminders
+          Arn: !GetAtt RemindersFunction.Arn
+          RetryPolicy:
+            MaximumRetryAttempts: 2
+            MaximumEventAgeInSeconds: 3600
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  RemindersSchedulePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref RemindersFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !GetAtt RemindersSchedule.Arn
+
+# A permissão para o CloudFront (OAC) invocar a function URL fica no edge.yaml,
+# depois da distribuição, com SourceArn da distribuição.
+
+Outputs:
+  FunctionUrlDomain:
+    Description: Domínio da function URL (origem /api/* no CloudFront), sem https:// e sem barra.
+    Value: !Select [2, !Split ["/", !GetAtt ApiFunctionUrl.FunctionUrl]]
+    Export:
+      Name: travel-FunctionUrlDomain
+  ApiFunctionArn:
+    Value: !GetAtt ApiFunction.Arn
+    Export:
+      Name: travel-ApiFunctionArn
+  RemindersFunctionArn:
+    Value: !GetAtt RemindersFunction.Arn
+  SesDkimRecords:
+    Condition: CreateSes
+    Description: CNAMEs DKIM a criar no DNS do domínio (nome=valor).
+    Value: !Join
+      - " | "
+      - - !Sub "${SesIdentity.DkimDNSTokenName1}=${SesIdentity.DkimDNSTokenValue1}"
+        - !Sub "${SesIdentity.DkimDNSTokenName2}=${SesIdentity.DkimDNSTokenValue2}"
+        - !Sub "${SesIdentity.DkimDNSTokenName3}=${SesIdentity.DkimDNSTokenValue3}"

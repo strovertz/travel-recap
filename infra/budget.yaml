@@ -1,0 +1,220 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  travel - budget: orçamento mensal de US$ 10 com alertas por e-mail (SNS) e budget
+  action que anexa uma política de deny à role de deploy ao atingir 100% do gasto real.
+  Deploy manual por um admin (stack travel-budget), depois do bootstrap.
+
+Parameters:
+  AlertEmail:
+    Type: String
+    AllowedPattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    Description: E-mail que recebe os alertas (confirmar a inscrição SNS no e-mail recebido).
+  BudgetLimitUsd:
+    Type: Number
+    Default: 10
+    MinValue: 1
+    Description: Limite mensal em US$.
+  DeployRoleName:
+    Type: String
+    Default: travel-deploy
+    Description: Nome da role de deploy criada pelo bootstrap (saída DeployRoleName).
+
+Resources:
+  AlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: travel-budget-alerts
+      DisplayName: travel budget
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  AlertsTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref AlertsTopic
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowBudgetsPublish
+            Effect: Allow
+            Principal:
+              Service: budgets.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref AlertsTopic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnLike:
+                aws:SourceArn: !Sub arn:${AWS::Partition}:budgets::${AWS::AccountId}:*
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: sns:Publish
+            Resource: !Ref AlertsTopic
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  AlertsEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref AlertsTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    DependsOn: AlertsTopicPolicy
+    Properties:
+      Budget:
+        BudgetName: travel-monthly
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: !Ref BudgetLimitUsd
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 50
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: SNS
+              Address: !Ref AlertsTopic
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 80
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: SNS
+              Address: !Ref AlertsTopic
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: SNS
+              Address: !Ref AlertsTopic
+        - Notification:
+            NotificationType: FORECASTED
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: SNS
+              Address: !Ref AlertsTopic
+      ResourceTags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  # Política aplicada à role de deploy quando o gasto real chega a 100%:
+  # nega tudo, exceto leitura (para diagnóstico).
+  DenyAllExceptReadPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: travel-budget-deny
+      Description: Aplicada pela budget action - nega tudo exceto leitura.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyAllExceptRead
+            Effect: Deny
+            NotAction:
+              - sts:GetCallerIdentity
+              - cloudformation:Describe*
+              - cloudformation:List*
+              - cloudformation:Get*
+              - s3:Get*
+              - s3:List*
+              - lambda:Get*
+              - lambda:List*
+              - cloudfront:Get*
+              - cloudfront:List*
+              - logs:Describe*
+              - logs:Get*
+              - logs:FilterLogEvents
+              - iam:Get*
+              - iam:List*
+              - dynamodb:Describe*
+              - dynamodb:List*
+              - cognito-idp:Describe*
+              - cognito-idp:List*
+              - budgets:View*
+              - ce:Get*
+            Resource: "*"
+
+  BudgetActionExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: travel-budget-action
+      Description: Role usada pelo AWS Budgets para anexar/desanexar a política de deny.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: budgets.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      Policies:
+        - PolicyName: attach-deny-to-deploy-role
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - iam:AttachRolePolicy
+                  - iam:DetachRolePolicy
+                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/${DeployRoleName}
+                Condition:
+                  ArnEquals:
+                    iam:PolicyARN: !Ref DenyAllExceptReadPolicy
+      Tags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+  DenyDeployAction:
+    Type: AWS::Budgets::BudgetsAction
+    Properties:
+      BudgetName: !Ref MonthlyBudget
+      NotificationType: ACTUAL
+      ActionType: APPLY_IAM_POLICY
+      ActionThreshold:
+        Type: PERCENTAGE
+        Value: 100
+      ApprovalModel: AUTOMATIC
+      ExecutionRoleArn: !GetAtt BudgetActionExecutionRole.Arn
+      Definition:
+        IamActionDefinition:
+          PolicyArn: !Ref DenyAllExceptReadPolicy
+          Roles:
+            - !Ref DeployRoleName
+      Subscribers:
+        - Type: SNS
+          Address: !Ref AlertsTopic
+      ResourceTags:
+        - Key: app
+          Value: travel
+        - Key: cost-center
+          Value: personal
+
+Outputs:
+  AlertsTopicArn:
+    Description: Tópico SNS dos alertas de orçamento.
+    Value: !Ref AlertsTopic
+  DenyPolicyArn:
+    Description: Política anexada à role de deploy em 100% (desanexar manualmente após revisar).
+    Value: !Ref DenyAllExceptReadPolicy
