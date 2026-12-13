@@ -104,6 +104,10 @@ São 25, em seis grupos. Cada uma mostra o progresso até ser desbloqueada.
 
 As travessias (Equador, linha de data, Greenwich e círculo polar) são medidas sobre o caminho real de grande círculo, então um GRU → HND que passa pelo Ártico conta.
 
+**Compartilhar conquistas:** toque numa conquista desbloqueada para gerar um story só dela (selo, nome, descrição e a sua marca), ou use **Compartilhar conquistas** para o quadro com as 25. Os dois saem em 1080×1920, com botões de compartilhar, WhatsApp, Instagram e salvar. O quadro também está na tela de conquistas do Wrapped.
+
+<p><img src="docs/conquistas-quadro.png" alt="Quadro de conquistas" width="260"> <img src="docs/conquista-unica.png" alt="Story de uma conquista" width="260"></p>
+
 <img src="docs/conquistas.png" alt="Grade das 25 conquistas" width="100%">
 
 ## Como escrever a rota
