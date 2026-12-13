@@ -141,7 +141,10 @@ Os scripts `scripts/logo_*` regeram tudo.
 
 O botão **Gerar vídeo**, na última tela do Wrapped, desenha cada quadro num `<canvas>` e codifica em H.264 com a API WebCodecs ([mp4-muxer](https://github.com/Vanilagy/mp4-muxer) monta o arquivo). São 14 s a 30 fps, que ficam prontos em poucos segundos. Em navegadores sem WebCodecs, o app grava o canvas em tempo real com `MediaRecorder` (WebM ou MP4).
 
-**Postar como Stories** transforma cada tela do Wrapped numa imagem 1080×1920 (8 ou 9). No celular, um botão leva story por story ("Compartilhar story 1 de 9" → Instagram › Story → volta e toca de novo), marcando as já enviadas; também dá pra mandar todas de uma vez. No computador, salva uma por clique ou todas em `.zip`.
+**Postar como Stories** transforma cada tela do Wrapped numa imagem 1080×1920 (8 ou 9), cada uma com um visual tirado dos seus dados: mapa com as rotas, voltas na Terra e barra até a Lua, barras com os voos mais longos, mapa dos países, rotas saindo do aeroporto casa, o voo mais longo e o arco até o lugar mais longe, e os selos das conquistas. Tudo dentro da área segura dos Stories.
+
+<img src="docs/stories.png" alt="Os stories do Wrapped" width="100%">
+ No celular, um botão leva story por story ("Compartilhar story 1 de 9" → Instagram › Story → volta e toca de novo), marcando as já enviadas; também dá pra mandar todas de uma vez. No computador, salva uma por clique ou todas em `.zip`.
 
 Depois de gerado, o botão vira **Salvar vídeo** e baixa no clique. Os botões **WhatsApp** e **Instagram** usam o menu de compartilhar do celular (Web Share API) com o arquivo anexado. No computador, o WhatsApp abre o WhatsApp Web com a mensagem pronta e o arquivo é baixado pra anexar. O Instagram não aceita posts direto de sites, então ali o arquivo é baixado com as instruções pra postar pelo celular.
 
