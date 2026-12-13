@@ -217,3 +217,25 @@ Fora do claude.ai esses recursos simplesmente não aparecem, e todo o resto func
 - Mapa: [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas)
 - Nomes de países: [i18n-iso-countries](https://github.com/michaelwittig/node-i18n-iso-countries)
 - Tipografia: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) e [Inter](https://rsms.me/inter/)
+
+## App de gestão de viagens (AWS)
+
+Na branch `feat/aws-trip-manager` o recap ganha um irmão: um app para planejar viagens em grupo (trechos, passagens, hospedagens, roteiro, despesas divididas, documentos, checklists e lembretes por e-mail), publicado em `https://travel.spoolnet.dev`. O recap continua o mesmo, agora em `/recap/`, e abre direto a rota de uma viagem do app com `/recap/#trip=<base64url de {"name","year","route"}>` (como rascunho, sem salvar).
+
+| Camada | Serviço |
+| --- | --- |
+| Front (`web/`) | HTML + ES modules sem build, PWA, PT-BR/EN-US, servido do S3 |
+| Borda | CloudFront no plano flat-rate Free, WAF, certificado ACM |
+| API (`api/`) | uma Lambda Node.js 22 (arm64) atrás de function URL com OAC, em `/api/*` |
+| Dados | DynamoDB tabela única sob demanda + S3 privado para documentos (URLs pré-assinadas) |
+| Login | Cognito Essentials (login gerenciado, PKCE, Google opcional) |
+| E-mail | SES para convites e lembretes (Lambda agendada pelo EventBridge) |
+| Infra (`infra/`) | CloudFormation: `bootstrap`, `budget`, `data`, `auth`, `api`, `edge` |
+| CI/CD (`.github/workflows/`) | `ci.yml` em PRs (testes, cfn-lint, checkov, gitleaks); `deploy.yml` em `main` via OIDC, com smoke test e rollback da API |
+
+Teto de custo de US$ 10/mês com budget e alertas; o uso estimado vai de ≈ US$ 0,02 (pessoal) a ≈ US$ 1,52 (pico). Contrato de implementação em [`CONTRACT.md`](CONTRACT.md).
+
+- [Runbook: primeiro deploy, operação, rollback, teardown e dev local](docs/aws/README.md)
+- [Estimativa de custo](docs/aws/cost.md)
+
+Rodar localmente (API em memória, sem AWS): `scripts/deploy/local-dev.sh` e abrir `http://localhost:8787`.

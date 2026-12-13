@@ -750,6 +750,13 @@ const spanTxt=T=>T.span[0]===T.span[1]?`${T.span[0]}`:`${T.span[0]}–${T.span[1
 function go(anim=true){if(yearSel){const ts=yearTrips(yearSel);trip=build(ts.map(t=>t.route).join('\n'));trip.count=ts.length;trip.names=ts.map(t=>t.name);const yy=ts.map(t=>t.year||NOW_Y);trip.span=[Math.min(...yy),Math.max(...yy)]}else trip=build($('#route').value);render();bgKey='';if(anim)animate();else{prog=1;draw()}}
 
 const pack=t=>({id:t.id,name:String(t.name||'').slice(0,80),route:String(t.route||'').slice(0,4000),year:+t.year||NOW_Y,ts:+t.ts||0});
+// #trip=<base64url(JSON {name,year,route})> (enviado pelo app de gestão): abre como rascunho, sem salvar, e limpa o hash
+function hashTrip(){const m=/^#trip=([A-Za-z0-9_-]{1,24000})=*$/.exec(location.hash);if(!m)return null;
+  try{const b=m[1].replace(/-/g,'+').replace(/_/g,'/'),bin=atob(b+'='.repeat((4-b.length%4)%4)),o=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));
+    if(!o||typeof o!=='object'||typeof o.route!=='string'||!o.route.trim())return null;const y=Math.trunc(+o.year);
+    return {id:'t'+Date.now(),name:String(o.name??'').slice(0,80),route:o.route.slice(0,4000),year:y>=1900&&y<=2100?y:NOW_Y}}
+  catch(e){return null}finally{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
+addEventListener('hashchange',()=>{if(!FEAT.length)return;const d=hashTrip();if(d)open(d)});
 const okId=id=>typeof id==='string'&&/^[A-Za-z0-9_.~:@+-]{1,100}$/.test(id)&&id!=='.'&&id!=='..';
 let lastSync='',cloud=null,synced=new Map(),wq=Promise.resolve();
 function syncMsg(st){const e=$('#syncS');e.className=st==='err'?'err':cloud?'on':'';lastSync=st;e.textContent=st==='err'?t('sErr'):st==='load'?t('sLoad'):cloud?t('sCloud'):t('sLocal')}
@@ -871,7 +878,7 @@ $('#insBtn').onclick=async()=>{const b=$('#insBtn'),out=$('#insOut');if(!trip?.s
     CTRY=A.countries;for(const a of A.airports){AP.set(a[0],a);for(const k of new Set([norm(a[2]),norm(String(a[2]).split(/[(/,]/)[0])]))if(k){if(!CITY.has(k))CITY.set(k,[]);CITY.get(k).push(a)}}
     FEAT=topojson.feature(Wd,Wd.objects.countries).features.filter(f=>f.id!=='010');LANDFC={type:'FeatureCollection',features:FEAT};
     $('#load').remove();await document.fonts.ready;C=colors();
-    if(trips.length)open(trips[0]);else{cur={id:'t'+Date.now(),name:PRESETS()[0][0],route:PRESETS()[0][1],sample:true,preset:0};$('#route').value=cur.route;$('#name').value=cur.name;$('#year').value=NOW_Y;fit();drawTrips();go()}
+    const draft=hashTrip();if(draft)open(draft);else if(trips.length)open(trips[0]);else{cur={id:'t'+Date.now(),name:PRESETS()[0][0],route:PRESETS()[0][1],sample:true,preset:0};$('#route').value=cur.route;$('#name').value=cur.name;$('#year').value=NOW_Y;fit();drawTrips();go()}
   }catch(e){console.error(e);$('#load').textContent=t('loadErr',e.message||e)}
   if(window.claude?.use){claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});claude.use('assets').then(a=>{assets=a}).catch(()=>{});
     claude.use('sample').then(s=>{sample=s;if(s){$('#insS').hidden=false;if(unresolved.length&&trip)render()}}).catch(()=>{});cloudInit()}

@@ -1,0 +1,105 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: api (test + build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Conferir zips
+        run: |
+          for z in dist/api.zip dist/reminders.zip; do
+            test -s "$z" || { echo "::error::$z não foi gerado"; exit 1; }
+            unzip -l "$z" | grep -q ' index.mjs$' || { echo "::error::$z sem index.mjs"; exit 1; }
+          done
+      - uses: actions/upload-artifact@v5
+        with:
+          name: api-dist-${{ github.sha }}
+          path: |
+            api/dist/api.zip
+            api/dist/reminders.zip
+          retention-days: 7
+          if-no-files-found: error
+
+  infra:
+    name: infra (cfn-lint + checkov)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --disable-pip-version-check cfn-lint checkov
+      - name: cfn-lint
+        run: cfn-lint --regions us-east-1 -- infra/*.yaml
+      - name: checkov
+        # soft_fail desligado: qualquer achado não listado em .checkov.yaml quebra o build.
+        run: checkov --config-file .checkov.yaml -d infra --framework cloudformation --compact --quiet
+      - name: shellcheck (scripts/deploy)
+        run: shellcheck scripts/deploy/*.sh
+
+  secrets:
+    name: secrets (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
+
+  web:
+    name: web (sintaxe JS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: node --check em web/js/**/*.js e web/sw.js
+        run: |
+          shopt -s globstar nullglob
+          files=(web/js/**/*.js web/sw.js)
+          [ ${#files[@]} -gt 0 ] || { echo "::error::nenhum JS em web/"; exit 1; }
+          fail=0
+          for f in "${files[@]}"; do
+            case "$f" in web/sw.js) node --check "$f" ;; *) node --input-type=module --check < "$f" ;; esac || { echo "::error file=$f::erro de sintaxe"; fail=1; }
+          done
+          echo "${#files[@]} arquivos verificados"
+          exit $fail
+      - name: config.json e manifest são JSON válidos
+        run: |
+          for f in web/manifest.webmanifest web/config.json; do
+            [ -f "$f" ] || continue
+            node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f"
+          done

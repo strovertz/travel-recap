@@ -1,0 +1,207 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      skip_stacks:
+        description: "Pular as stacks e publicar só o site"
+        type: boolean
+        default: false
+
+permissions:
+  id-token: write
+  contents: read
+
+# Nunca dois deploys ao mesmo tempo, e nunca cancelar um deploy no meio (stack ficaria em *_IN_PROGRESS).
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  AWS_PAGER: ""
+  DOMAIN: ${{ vars.DOMAIN || 'travel.spoolnet.dev' }}
+  SES_FROM: ${{ vars.SES_FROM || 'travel@spoolnet.dev' }}
+  PARAMS_FILE: infra/params/prod.json
+  SSM_LAST_GOOD_API: /travel/last-good-api-key
+  SSM_LAST_GOOD_REMINDERS: /travel/last-good-reminders-key
+
+jobs:
+  deploy:
+    name: deploy (prod)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: prod
+      url: https://${{ vars.DOMAIN || 'travel.spoolnet.dev' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+
+      - name: Build da API
+        working-directory: api
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+          ls -l dist/api.zip dist/reminders.zip
+
+      - name: Credenciais AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: travel-deploy-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Resolver bucket de artefatos e chaves
+        id: keys
+        env:
+          ARTIFACTS_BUCKET_VAR: ${{ vars.ARTIFACTS_BUCKET }}
+        run: |
+          bucket="$ARTIFACTS_BUCKET_VAR"
+          if [ -z "$bucket" ]; then
+            bucket=$(aws cloudformation list-exports --query "Exports[?Name=='travel-ArtifactsBucket'].Value | [0]" --output text)
+          fi
+          if [ -z "$bucket" ] || [ "$bucket" = None ]; then echo "::error::bucket de artefatos não encontrado (rode scripts/deploy/bootstrap.sh)"; exit 1; fi
+          prev_api=$(aws ssm get-parameter --name "$SSM_LAST_GOOD_API" --query Parameter.Value --output text 2>/dev/null || true)
+          prev_rem=$(aws ssm get-parameter --name "$SSM_LAST_GOOD_REMINDERS" --query Parameter.Value --output text 2>/dev/null || true)
+          {
+            echo "bucket=$bucket"
+            echo "api_key=api/${GITHUB_SHA}.zip"
+            echo "reminders_key=reminders/${GITHUB_SHA}.zip"
+            echo "prev_api_key=$prev_api"
+            echo "prev_reminders_key=$prev_rem"
+          } >> "$GITHUB_OUTPUT"
+          echo "Última versão boa da API: ${prev_api:-<nenhuma>}"
+
+      - name: Enviar zips para o bucket de artefatos
+        env:
+          BUCKET: ${{ steps.keys.outputs.bucket }}
+          API_KEY: ${{ steps.keys.outputs.api_key }}
+          REMINDERS_KEY: ${{ steps.keys.outputs.reminders_key }}
+        run: |
+          aws s3 cp --only-show-errors api/dist/api.zip "s3://$BUCKET/$API_KEY"
+          aws s3 cp --only-show-errors api/dist/reminders.zip "s3://$BUCKET/$REMINDERS_KEY"
+
+      - name: Stack data
+        if: ${{ !inputs.skip_stacks }}
+        env:
+          TEMPLATE_BUCKET: ${{ steps.keys.outputs.bucket }}
+        run: scripts/deploy/deploy-stack.sh travel-data infra/data.yaml "AppUrl=https://$DOMAIN"
+
+      - name: Stack auth
+        if: ${{ !inputs.skip_stacks }}
+        env:
+          TEMPLATE_BUCKET: ${{ steps.keys.outputs.bucket }}
+          COGNITO_DOMAIN_PREFIX: ${{ vars.COGNITO_DOMAIN_PREFIX }}
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+        run: |
+          extra=()
+          # Sobrescreve o valor de exemplo COGNITO_DOMAIN_PREFIX de infra/params/prod.json, se a variável existir.
+          if [ -n "$COGNITO_DOMAIN_PREFIX" ]; then extra+=("DomainPrefix=$COGNITO_DOMAIN_PREFIX"); fi
+          if [ -n "$GOOGLE_CLIENT_ID" ]; then
+            extra+=("GoogleClientId=$GOOGLE_CLIENT_ID" "GoogleClientSecret=$GOOGLE_CLIENT_SECRET")
+          fi
+          scripts/deploy/deploy-stack.sh travel-auth infra/auth.yaml "AppUrl=https://$DOMAIN" "${extra[@]}"
+
+      - name: Stack api
+        id: api
+        if: ${{ !inputs.skip_stacks }}
+        env:
+          TEMPLATE_BUCKET: ${{ steps.keys.outputs.bucket }}
+          BUCKET: ${{ steps.keys.outputs.bucket }}
+          API_KEY: ${{ steps.keys.outputs.api_key }}
+          REMINDERS_KEY: ${{ steps.keys.outputs.reminders_key }}
+        run: |
+          scripts/deploy/deploy-stack.sh travel-api infra/api.yaml \
+            "ArtifactsBucket=$BUCKET" "ApiCodeKey=$API_KEY" "RemindersCodeKey=$REMINDERS_KEY" \
+            "AppUrl=https://$DOMAIN" "SesFrom=$SES_FROM"
+
+      - name: Stack edge
+        if: ${{ !inputs.skip_stacks }}
+        env:
+          TEMPLATE_BUCKET: ${{ steps.keys.outputs.bucket }}
+        run: scripts/deploy/deploy-stack.sh travel-edge infra/edge.yaml "DomainName=$DOMAIN" "AppUrl=https://$DOMAIN"
+
+      - name: Montar site (web/ + recap/) e config.json
+        run: |
+          scripts/deploy/stage-site.sh "$RUNNER_TEMP/site"
+          scripts/deploy/web-config.sh "$RUNNER_TEMP/site/config.json"
+
+      - name: Publicar no S3 e invalidar CloudFront
+        id: publish
+        run: |
+          exp() { aws cloudformation list-exports --query "Exports[?Name=='$1'].Value | [0]" --output text; }
+          site_bucket=$(exp travel-SiteBucket); dist_id=$(exp travel-DistributionId)
+          scripts/deploy/sync-site.sh "$RUNNER_TEMP/site" "$site_bucket"
+          aws cloudfront create-invalidation --distribution-id "$dist_id" \
+            --paths / /index.html /config.json /sw.js /manifest.webmanifest /recap/ /recap/index.html \
+            --query Invalidation.Id --output text
+
+      - name: Smoke test
+        id: smoke
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if body=$(curl -fsS --max-time 15 "https://$DOMAIN/api/health") && echo "$body" | jq -e '.ok == true' >/dev/null; then
+              echo "ok: $body"; exit 0
+            fi
+            echo "tentativa $i falhou; aguardando"; sleep 10
+          done
+          echo "::error::smoke test falhou em https://$DOMAIN/api/health"; exit 1
+
+      - name: Registrar versão boa da API
+        if: ${{ success() }}
+        env:
+          API_KEY: ${{ steps.keys.outputs.api_key }}
+          REMINDERS_KEY: ${{ steps.keys.outputs.reminders_key }}
+        run: |
+          aws ssm put-parameter --name "$SSM_LAST_GOOD_API" --type String --overwrite --value "$API_KEY" >/dev/null
+          aws ssm put-parameter --name "$SSM_LAST_GOOD_REMINDERS" --type String --overwrite --value "$REMINDERS_KEY" >/dev/null
+          echo "Versão boa registrada: $API_KEY"
+
+      # rollback-stack só vale para updates que falharam; aqui o update terminou mas a API não responde.
+      # Então reimplantamos a stack api com o último ApiCodeKey que passou no smoke test.
+      - name: Rollback da API para a última versão boa
+        if: ${{ failure() && steps.smoke.outcome == 'failure' }}
+        env:
+          TEMPLATE_BUCKET: ${{ steps.keys.outputs.bucket }}
+          BUCKET: ${{ steps.keys.outputs.bucket }}
+          PREV_API: ${{ steps.keys.outputs.prev_api_key }}
+          PREV_REMINDERS: ${{ steps.keys.outputs.prev_reminders_key }}
+          API_KEY: ${{ steps.keys.outputs.api_key }}
+        run: |
+          if [ -z "$PREV_API" ] || [ "$PREV_API" = "$API_KEY" ]; then
+            echo "::error::sem versão anterior boa para voltar (primeiro deploy?). Corrija e faça novo deploy."; exit 1
+          fi
+          scripts/deploy/deploy-stack.sh travel-api infra/api.yaml \
+            "ArtifactsBucket=$BUCKET" "ApiCodeKey=$PREV_API" "RemindersCodeKey=${PREV_REMINDERS:-$PREV_API}" \
+            "AppUrl=https://$DOMAIN" "SesFrom=$SES_FROM"
+          sleep 5
+          if curl -fsS --max-time 15 "https://$DOMAIN/api/health"; then
+            echo "::warning::API voltou para $PREV_API. O deploy de ${GITHUB_SHA} continua marcado como falho."
+          else
+            echo "::error::rollback aplicado mas a API ainda não responde; ver docs/aws/README.md (Rollback)"
+          fi
+          exit 1
+
+      - name: Resumo
+        if: ${{ always() }}
+        env:
+          API_KEY: ${{ steps.keys.outputs.api_key }}
+          SMOKE: ${{ steps.smoke.outcome }}
+        run: |
+          {
+            echo "### Deploy prod"
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Código da API: \`${API_KEY:-?}\`"
+            echo "- Smoke test: ${SMOKE:-não executado}"
+            echo "- URL: https://$DOMAIN"
+          } >> "$GITHUB_STEP_SUMMARY"
